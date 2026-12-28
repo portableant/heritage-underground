@@ -14,7 +14,8 @@
     "build:docs": "vite build",
     "preview": "vite preview --outDir docs",
     "prepare-nhle": "node scripts/prepare-nhle.js",
-    "build:presets": "node scripts/build-presets.js"
+    "build:presets": "node scripts/build-presets.js",
+    "build:og": "node scripts/generate-og-image.js"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

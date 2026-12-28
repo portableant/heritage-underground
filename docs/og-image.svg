@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="og-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="rgba(18,32,54,0.055)" stroke-width="1" />
+    </pattern>
+    <linearGradient id="left-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FAF8F3" stop-opacity="1" />
+      <stop offset="82%" stop-color="#FAF8F3" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#FAF8F3" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="0" y="0" width="1200" height="630" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Classic Beck Cream Map Paper -->
+    <rect x="0" y="0" width="1200" height="630" fill="#FAF8F3" />
+    <rect x="0" y="0" width="1200" height="630" fill="url(#og-grid)" />
+
+    <!-- Right-hand Live Harry Beck Schematic Map -->
+    <svg x="515" y="18" width="675" height="594" viewBox="-8.0 12.0 1784.0 1268.0" preserveAspectRatio="xMidYMid meet">
+      <path d="M 817.0 760.0 L 1036.0 760.0 Q 1064.0 760.0 1083.8 779.8 L 1120.2 816.2 Q 1140.0 836.0 1168.0 836.0 L 1193.4 836.0 Q 1216.0 836.0 1232.0 820.0 L 1242.7 809.3 Q 1254.0 798.0 1270.0 798.0 L 1280.7 798.0 Q 1292.0 798.0 1300.0 806.0 L 1303.0 809.0 Q 1311.0 817.0 1322.3 817.0 L 1383.4 817.0 Q 1406.0 817.0 1422.0 801.0 L 1428.0 795.0 Q 1444.0 779.0 1466.6 779.0 L 1615.0 779.0" fill="none" stroke="#CBE6F5" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 703.0 646.0 L 703.0 729.7 Q 703.0 741.0 695.0 749.0 L 692.0 752.0 Q 684.0 760.0 672.7 760.0 L 613.0 760.0 Q 589.0 760.0 572.0 777.0 L 491.9 857.1 Q 475.0 874.0 475.0 897.9 L 475.0 908.4 Q 475.0 931.0 459.0 947.0 L 448.3 957.7 Q 437.0 969.0 421.0 969.0 L 399.0 969.0" fill="none" stroke="#CBE6F5" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1083.0 380.0 L 1105.4 402.4 Q 1121.0 418.0 1143.0 418.0 L 1425.0 418.0" fill="none" stroke="#CBE6F5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 418.0 456.0 L 516.0 456.0 Q 532.0 456.0 543.3 467.3 L 596.7 520.7 Q 608.0 532.0 608.0 548.0 L 608.0 568.2 Q 608.0 570.0 606.7 568.7 L 606.3 568.3 Q 605.0 567.0 606.3 565.7 L 669.0 503.0 Q 679.8 492.2 679.8 477.0 L 679.8 457.8 Q 679.8 456.0 681.5 456.0 L 682.2 456.0 Q 684.0 456.0 684.0 454.2 L 684.0 206.0 Q 684.0 190.0 672.7 178.7 L 657.3 163.3 Q 646.0 152.0 662.0 152.0 L 706.0 152.0 Q 722.0 152.0 733.3 163.3 L 748.7 178.7 Q 760.0 190.0 776.0 190.0 L 820.0 190.0 Q 836.0 190.0 847.3 178.7 L 862.7 163.3 Q 874.0 152.0 890.0 152.0 L 896.0 152.0 Q 912.0 152.0 923.3 163.3 L 979.7 219.7 Q 991.0 231.0 979.7 242.3 L 878.3 343.7 Q 877.0 345.0 875.7 343.7 L 875.3 343.3 Q 874.0 342.0 872.7 343.3 L 771.3 444.7 Q 760.0 456.0 760.0 472.0 L 760.0 554.0 Q 760.0 570.0 771.3 581.3 L 824.7 634.7 Q 836.0 646.0 852.0 646.0 L 896.0 646.0 Q 912.0 646.0 923.3 634.7 L 976.7 581.3 Q 988.0 570.0 988.0 554.0 L 988.0 510.0 Q 988.0 494.0 976.7 482.7 L 961.3 467.3 Q 950.0 456.0 966.0 456.0 L 1200.0 456.0 Q 1216.0 456.0 1227.3 467.3 L 1318.7 558.7 Q 1330.0 570.0 1341.3 558.7 L 1356.7 543.3 Q 1368.0 532.0 1368.0 516.0 L 1368.0 472.0 Q 1368.0 456.0 1384.0 456.0 L 1390.0 456.0 Q 1406.0 456.0 1417.3 467.3 L 1470.7 520.7 Q 1482.0 532.0 1482.0 548.0 L 1482.0 744.0 Q 1482.0 760.0 1470.7 771.3 L 1445.3 796.7 Q 1444.0 798.0 1444.0 796.2 L 1444.0 795.5 Q 1444.0 793.8 1442.2 793.8 L 1332.5 793.8 Q 1330.0 793.8 1331.8 795.5 L 1332.5 796.2 Q 1334.3 798.0 1334.3 800.5 L 1334.3 856.2 Q 1334.3 872.2 1345.6 883.6 L 1368.5 906.5 Q 1371.0 909.0 1368.5 911.5 L 1367.5 912.5 Q 1365.0 915.0 1367.5 917.5 L 1392.9 942.9 Q 1404.2 954.3 1420.2 954.3 L 1518.2 954.3 Q 1520.0 954.3 1520.0 952.5 L 1520.0 951.8 Q 1520.0 950.0 1518.7 951.3 L 1417.3 1052.7 Q 1406.0 1064.0 1390.0 1064.0 L 1255.8 1064.0 Q 1254.0 1064.0 1255.3 1062.7 L 1255.7 1062.3 Q 1257.0 1061.0 1255.7 1059.7 L 1145.3 949.3 Q 1143.0 947.0 1140.0 948.3 L 1138.8 948.7 Q 1135.8 950.0 1135.8 946.7 L 1135.8 926.2 Q 1135.8 910.2 1147.1 898.9 L 1210.7 835.3 Q 1213.0 833.0 1216.0 834.3 L 1217.2 834.7 Q 1220.3 836.0 1220.3 832.7 L 1220.3 723.8 Q 1220.3 722.0 1218.5 722.0 L 1217.8 722.0 Q 1216.0 722.0 1214.7 720.7 L 1189.3 695.3 Q 1178.0 684.0 1162.0 684.0 L 1118.0 684.0 Q 1102.0 684.0 1102.0 700.0 L 1102.0 782.0 Q 1102.0 798.0 1086.0 798.0 L 1080.0 798.0 Q 1064.0 798.0 1052.7 786.7 L 999.3 733.3 Q 988.0 722.0 976.7 733.3 L 695.3 1014.7 Q 684.0 1026.0 672.7 1014.7 L 657.3 999.3 Q 646.0 988.0 646.0 972.0 L 646.0 852.0 Q 646.0 836.0 634.7 824.7 L 608.0 798.0" fill="none" stroke="#FAF8F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 418.0 456.0 L 516.0 456.0 Q 532.0 456.0 543.3 467.3 L 596.7 520.7 Q 608.0 532.0 608.0 548.0 L 608.0 568.2 Q 608.0 570.0 606.7 568.7 L 606.3 568.3 Q 605.0 567.0 606.3 565.7 L 669.0 503.0 Q 679.8 492.2 679.8 477.0 L 679.8 457.8 Q 679.8 456.0 681.5 456.0 L 682.2 456.0 Q 684.0 456.0 684.0 454.2 L 684.0 206.0 Q 684.0 190.0 672.7 178.7 L 657.3 163.3 Q 646.0 152.0 662.0 152.0 L 706.0 152.0 Q 722.0 152.0 733.3 163.3 L 748.7 178.7 Q 760.0 190.0 776.0 190.0 L 820.0 190.0 Q 836.0 190.0 847.3 178.7 L 862.7 163.3 Q 874.0 152.0 890.0 152.0 L 896.0 152.0 Q 912.0 152.0 923.3 163.3 L 979.7 219.7 Q 991.0 231.0 979.7 242.3 L 878.3 343.7 Q 877.0 345.0 875.7 343.7 L 875.3 343.3 Q 874.0 342.0 872.7 343.3 L 771.3 444.7 Q 760.0 456.0 760.0 472.0 L 760.0 554.0 Q 760.0 570.0 771.3 581.3 L 824.7 634.7 Q 836.0 646.0 852.0 646.0 L 896.0 646.0 Q 912.0 646.0 923.3 634.7 L 976.7 581.3 Q 988.0 570.0 988.0 554.0 L 988.0 510.0 Q 988.0 494.0 976.7 482.7 L 961.3 467.3 Q 950.0 456.0 966.0 456.0 L 1200.0 456.0 Q 1216.0 456.0 1227.3 467.3 L 1318.7 558.7 Q 1330.0 570.0 1341.3 558.7 L 1356.7 543.3 Q 1368.0 532.0 1368.0 516.0 L 1368.0 472.0 Q 1368.0 456.0 1384.0 456.0 L 1390.0 456.0 Q 1406.0 456.0 1417.3 467.3 L 1470.7 520.7 Q 1482.0 532.0 1482.0 548.0 L 1482.0 744.0 Q 1482.0 760.0 1470.7 771.3 L 1445.3 796.7 Q 1444.0 798.0 1444.0 796.2 L 1444.0 795.5 Q 1444.0 793.8 1442.2 793.8 L 1332.5 793.8 Q 1330.0 793.8 1331.8 795.5 L 1332.5 796.2 Q 1334.3 798.0 1334.3 800.5 L 1334.3 856.2 Q 1334.3 872.2 1345.6 883.6 L 1368.5 906.5 Q 1371.0 909.0 1368.5 911.5 L 1367.5 912.5 Q 1365.0 915.0 1367.5 917.5 L 1392.9 942.9 Q 1404.2 954.3 1420.2 954.3 L 1518.2 954.3 Q 1520.0 954.3 1520.0 952.5 L 1520.0 951.8 Q 1520.0 950.0 1518.7 951.3 L 1417.3 1052.7 Q 1406.0 1064.0 1390.0 1064.0 L 1255.8 1064.0 Q 1254.0 1064.0 1255.3 1062.7 L 1255.7 1062.3 Q 1257.0 1061.0 1255.7 1059.7 L 1145.3 949.3 Q 1143.0 947.0 1140.0 948.3 L 1138.8 948.7 Q 1135.8 950.0 1135.8 946.7 L 1135.8 926.2 Q 1135.8 910.2 1147.1 898.9 L 1210.7 835.3 Q 1213.0 833.0 1216.0 834.3 L 1217.2 834.7 Q 1220.3 836.0 1220.3 832.7 L 1220.3 723.8 Q 1220.3 722.0 1218.5 722.0 L 1217.8 722.0 Q 1216.0 722.0 1214.7 720.7 L 1189.3 695.3 Q 1178.0 684.0 1162.0 684.0 L 1118.0 684.0 Q 1102.0 684.0 1102.0 700.0 L 1102.0 782.0 Q 1102.0 798.0 1086.0 798.0 L 1080.0 798.0 Q 1064.0 798.0 1052.7 786.7 L 999.3 733.3 Q 988.0 722.0 976.7 733.3 L 695.3 1014.7 Q 684.0 1026.0 672.7 1014.7 L 657.3 999.3 Q 646.0 988.0 646.0 972.0 L 646.0 852.0 Q 646.0 836.0 634.7 824.7 L 608.0 798.0" fill="none" stroke="#DC241F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+
+      <path d="M 228.0 1140.0 L 444.7 923.3 Q 456.0 912.0 472.0 912.0 L 706.0 912.0 Q 722.0 912.0 733.3 923.3 L 938.7 1128.7 Q 950.0 1140.0 966.0 1140.0 L 1048.0 1140.0 Q 1064.0 1140.0 1075.3 1128.7 L 1242.7 961.3 Q 1254.0 950.0 1254.0 934.0 L 1254.0 586.0 Q 1254.0 570.0 1242.7 558.7 L 1037.3 353.3 Q 1026.0 342.0 1010.0 342.0 L 966.0 342.0 Q 950.0 342.0 938.7 353.3 L 836.0 456.0" fill="none" stroke="#FAF8F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 228.0 1140.0 L 444.7 923.3 Q 456.0 912.0 472.0 912.0 L 706.0 912.0 Q 722.0 912.0 733.3 923.3 L 938.7 1128.7 Q 950.0 1140.0 966.0 1140.0 L 1048.0 1140.0 Q 1064.0 1140.0 1075.3 1128.7 L 1242.7 961.3 Q 1254.0 950.0 1254.0 934.0 L 1254.0 586.0 Q 1254.0 570.0 1242.7 558.7 L 1037.3 353.3 Q 1026.0 342.0 1010.0 342.0 L 966.0 342.0 Q 950.0 342.0 938.7 353.3 L 836.0 456.0" fill="none" stroke="#003688" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+
+      <path d="M 228.0 1140.0 L 630.0 1140.0 Q 646.0 1140.0 646.0 1124.0 L 646.0 624.0 Q 646.0 608.0 634.7 596.7 L 619.3 581.3 Q 608.0 570.0 592.0 570.0 L 510.0 570.0 Q 494.0 570.0 494.0 554.0 L 494.0 510.0 Q 494.0 494.0 505.3 482.7 L 520.7 467.3 Q 532.0 456.0 532.0 440.0 L 532.0 320.0 Q 532.0 304.0 520.7 292.7 L 495.3 267.3 Q 494.0 266.0 494.0 264.2 L 494.0 263.5 Q 494.0 261.8 495.8 261.8 L 644.2 261.8 Q 646.0 261.8 646.0 263.5 L 646.0 264.2 Q 646.0 266.0 646.0 264.2 L 646.0 168.0 Q 646.0 152.0 662.0 152.0 L 858.0 152.0 Q 874.0 152.0 874.0 168.0 L 874.0 744.0 Q 874.0 760.0 862.7 771.3 L 799.3 834.7 Q 798.0 836.0 796.2 836.0 L 795.5 836.0 Q 793.8 836.0 793.8 837.8 L 793.8 948.2 Q 793.8 950.0 795.5 950.0 L 796.2 950.0 Q 798.0 950.0 799.3 951.3 L 862.7 1014.7 Q 874.0 1026.0 890.0 1026.0 L 1390.0 1026.0 Q 1406.0 1026.0 1417.3 1037.3 L 1432.7 1052.7 Q 1444.0 1064.0 1460.0 1064.0 L 1542.0 1064.0 Q 1558.0 1064.0 1558.0 1048.0 L 1558.0 1004.0 Q 1558.0 988.0 1546.7 976.7 L 1455.3 885.3 Q 1444.0 874.0 1444.0 858.0 L 1444.0 799.8 Q 1444.0 798.0 1444.0 799.8 L 1444.0 800.5 Q 1444.0 802.3 1442.2 802.3 L 1346.0 802.3 Q 1330.0 802.3 1330.0 786.3 L 1330.0 700.0 Q 1330.0 684.0 1341.3 672.7 L 1356.7 657.3 Q 1368.0 646.0 1384.0 646.0 L 1542.0 646.0 Q 1558.0 646.0 1569.3 634.7 L 1596.0 608.0" fill="none" stroke="#FAF8F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 228.0 1140.0 L 630.0 1140.0 Q 646.0 1140.0 646.0 1124.0 L 646.0 624.0 Q 646.0 608.0 634.7 596.7 L 619.3 581.3 Q 608.0 570.0 592.0 570.0 L 510.0 570.0 Q 494.0 570.0 494.0 554.0 L 494.0 510.0 Q 494.0 494.0 505.3 482.7 L 520.7 467.3 Q 532.0 456.0 532.0 440.0 L 532.0 320.0 Q 532.0 304.0 520.7 292.7 L 495.3 267.3 Q 494.0 266.0 494.0 264.2 L 494.0 263.5 Q 494.0 261.8 495.8 261.8 L 644.2 261.8 Q 646.0 261.8 646.0 263.5 L 646.0 264.2 Q 646.0 266.0 646.0 264.2 L 646.0 168.0 Q 646.0 152.0 662.0 152.0 L 858.0 152.0 Q 874.0 152.0 874.0 168.0 L 874.0 744.0 Q 874.0 760.0 862.7 771.3 L 799.3 834.7 Q 798.0 836.0 796.2 836.0 L 795.5 836.0 Q 793.8 836.0 793.8 837.8 L 793.8 948.2 Q 793.8 950.0 795.5 950.0 L 796.2 950.0 Q 798.0 950.0 799.3 951.3 L 862.7 1014.7 Q 874.0 1026.0 890.0 1026.0 L 1390.0 1026.0 Q 1406.0 1026.0 1417.3 1037.3 L 1432.7 1052.7 Q 1444.0 1064.0 1460.0 1064.0 L 1542.0 1064.0 Q 1558.0 1064.0 1558.0 1048.0 L 1558.0 1004.0 Q 1558.0 988.0 1546.7 976.7 L 1455.3 885.3 Q 1444.0 874.0 1444.0 858.0 L 1444.0 799.8 Q 1444.0 798.0 1444.0 799.8 L 1444.0 800.5 Q 1444.0 802.3 1442.2 802.3 L 1346.0 802.3 Q 1330.0 802.3 1330.0 786.3 L 1330.0 700.0 Q 1330.0 684.0 1341.3 672.7 L 1356.7 657.3 Q 1368.0 646.0 1384.0 646.0 L 1542.0 646.0 Q 1558.0 646.0 1569.3 634.7 L 1596.0 608.0" fill="none" stroke="#00782A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+
+      <path d="M 684.0 1026.0 L 862.7 847.3 Q 874.0 836.0 874.0 820.0 L 874.0 662.0 Q 874.0 646.0 890.0 646.0 L 896.0 646.0 Q 912.0 646.0 923.3 657.3 L 976.7 710.7 Q 988.0 722.0 1004.0 722.0 L 1048.0 722.0 Q 1064.0 722.0 1075.3 710.7 L 1090.7 695.3 Q 1102.0 684.0 1113.3 695.3 L 1204.7 786.7 Q 1216.0 798.0 1216.0 814.0 L 1216.0 834.2 Q 1216.0 836.0 1217.8 836.0 L 1218.5 836.0 Q 1220.3 836.0 1220.3 837.8 L 1220.3 859.8 Q 1220.3 875.8 1208.9 887.1 L 1144.8 951.2 Q 1143.0 953.0 1140.5 953.0 L 1139.5 953.0 Q 1137.0 953.0 1138.8 954.8 L 1249.7 1065.7 Q 1251.0 1067.0 1252.3 1065.7 L 1252.7 1065.3 Q 1254.0 1064.0 1254.0 1062.2 L 1254.0 966.0 Q 1254.0 950.0 1265.3 938.7 L 1280.7 923.3 Q 1292.0 912.0 1308.0 912.0 L 1352.0 912.0 Q 1368.0 912.0 1379.3 900.7 L 1470.7 809.3 Q 1482.0 798.0 1482.0 782.0 L 1482.0 548.0 Q 1482.0 532.0 1470.7 520.7 L 1417.3 467.3 Q 1406.0 456.0 1390.0 456.0 L 966.0 456.0 Q 950.0 456.0 938.7 444.7 L 885.3 391.3 Q 874.0 380.0 874.0 364.0 L 874.0 320.0 Q 874.0 304.0 862.7 292.7 L 771.3 201.3 Q 760.0 190.0 760.0 206.0 L 760.0 570.0" fill="none" stroke="#FAF8F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 684.0 1026.0 L 862.7 847.3 Q 874.0 836.0 874.0 820.0 L 874.0 662.0 Q 874.0 646.0 890.0 646.0 L 896.0 646.0 Q 912.0 646.0 923.3 657.3 L 976.7 710.7 Q 988.0 722.0 1004.0 722.0 L 1048.0 722.0 Q 1064.0 722.0 1075.3 710.7 L 1090.7 695.3 Q 1102.0 684.0 1113.3 695.3 L 1204.7 786.7 Q 1216.0 798.0 1216.0 814.0 L 1216.0 834.2 Q 1216.0 836.0 1217.8 836.0 L 1218.5 836.0 Q 1220.3 836.0 1220.3 837.8 L 1220.3 859.8 Q 1220.3 875.8 1208.9 887.1 L 1144.8 951.2 Q 1143.0 953.0 1140.5 953.0 L 1139.5 953.0 Q 1137.0 953.0 1138.8 954.8 L 1249.7 1065.7 Q 1251.0 1067.0 1252.3 1065.7 L 1252.7 1065.3 Q 1254.0 1064.0 1254.0 1062.2 L 1254.0 966.0 Q 1254.0 950.0 1265.3 938.7 L 1280.7 923.3 Q 1292.0 912.0 1308.0 912.0 L 1352.0 912.0 Q 1368.0 912.0 1379.3 900.7 L 1470.7 809.3 Q 1482.0 798.0 1482.0 782.0 L 1482.0 548.0 Q 1482.0 532.0 1470.7 520.7 L 1417.3 467.3 Q 1406.0 456.0 1390.0 456.0 L 966.0 456.0 Q 950.0 456.0 938.7 444.7 L 885.3 391.3 Q 874.0 380.0 874.0 364.0 L 874.0 320.0 Q 874.0 304.0 862.7 292.7 L 771.3 201.3 Q 760.0 190.0 760.0 206.0 L 760.0 570.0" fill="none" stroke="#009B8D" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+
+      <path d="M 532.0 1026.0 L 710.7 847.3 Q 722.0 836.0 722.0 820.0 L 722.0 358.0 Q 722.0 342.0 733.3 330.7 L 748.7 315.3 Q 760.0 304.0 776.0 304.0 L 1086.0 304.0 Q 1102.0 304.0 1113.3 315.3 L 1128.7 330.7 Q 1140.0 342.0 1140.0 358.0 L 1140.0 364.0 Q 1140.0 380.0 1128.7 391.3 L 1075.3 444.7 Q 1064.0 456.0 1064.0 472.0 L 1064.0 516.0 Q 1064.0 532.0 1075.3 543.3 L 1128.7 596.7 Q 1140.0 608.0 1156.0 608.0 L 1200.0 608.0 Q 1216.0 608.0 1216.0 624.0 L 1216.0 668.0 Q 1216.0 684.0 1204.7 695.3 L 999.3 900.7 Q 988.0 912.0 999.3 923.3 L 1128.7 1052.7 Q 1140.0 1064.0 1156.0 1064.0 L 1444.0 1064.0" fill="none" stroke="#FAF8F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 532.0 1026.0 L 710.7 847.3 Q 722.0 836.0 722.0 820.0 L 722.0 358.0 Q 722.0 342.0 733.3 330.7 L 748.7 315.3 Q 760.0 304.0 776.0 304.0 L 1086.0 304.0 Q 1102.0 304.0 1113.3 315.3 L 1128.7 330.7 Q 1140.0 342.0 1140.0 358.0 L 1140.0 364.0 Q 1140.0 380.0 1128.7 391.3 L 1075.3 444.7 Q 1064.0 456.0 1064.0 472.0 L 1064.0 516.0 Q 1064.0 532.0 1075.3 543.3 L 1128.7 596.7 Q 1140.0 608.0 1156.0 608.0 L 1200.0 608.0 Q 1216.0 608.0 1216.0 624.0 L 1216.0 668.0 Q 1216.0 684.0 1204.7 695.3 L 999.3 900.7 Q 988.0 912.0 999.3 923.3 L 1128.7 1052.7 Q 1140.0 1064.0 1156.0 1064.0 L 1444.0 1064.0" fill="none" stroke="#D49200" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+
+      <path d="M 152.0 1026.0 L 216.7 1090.7 Q 228.0 1102.0 244.0 1102.0 L 1010.0 1102.0 Q 1026.0 1102.0 1037.3 1090.7 L 1280.7 847.3 Q 1292.0 836.0 1308.0 836.0 L 1580.0 836.0 Q 1596.0 836.0 1596.0 820.0 L 1596.0 776.0 Q 1596.0 760.0 1584.7 748.7 L 1265.3 429.3 Q 1254.0 418.0 1254.0 402.0 L 1254.0 358.0 Q 1254.0 342.0 1242.7 330.7 L 1151.3 239.3 Q 1140.0 228.0 1124.0 228.0 L 1102.0 228.0" fill="none" stroke="#FAF8F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 152.0 1026.0 L 216.7 1090.7 Q 228.0 1102.0 244.0 1102.0 L 1010.0 1102.0 Q 1026.0 1102.0 1037.3 1090.7 L 1280.7 847.3 Q 1292.0 836.0 1308.0 836.0 L 1580.0 836.0 Q 1596.0 836.0 1596.0 820.0 L 1596.0 776.0 Q 1596.0 760.0 1584.7 748.7 L 1265.3 429.3 Q 1254.0 418.0 1254.0 402.0 L 1254.0 358.0 Q 1254.0 342.0 1242.7 330.7 L 1151.3 239.3 Q 1140.0 228.0 1124.0 228.0 L 1102.0 228.0" fill="none" stroke="#0E7490" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+
+      <path d="M 228.0 1140.0 L 444.7 923.3 Q 456.0 912.0 472.0 912.0 L 744.0 912.0 Q 760.0 912.0 771.3 923.3 L 796.7 948.7 Q 798.0 950.0 799.8 950.0 L 800.5 950.0 Q 802.3 950.0 802.3 948.2 L 802.3 837.8 Q 802.3 836.0 800.5 836.0 L 799.8 836.0 Q 798.0 836.0 798.0 834.2 L 798.0 776.0 Q 798.0 760.0 786.7 748.7 L 609.3 571.3 Q 608.0 570.0 609.8 570.0 L 610.5 570.0 Q 612.3 570.0 612.3 568.2 L 612.3 549.0 Q 612.3 533.8 623.0 523.0 L 675.7 470.3 Q 687.0 459.0 675.7 447.7 L 495.3 267.3 Q 494.0 266.0 494.0 267.8 L 494.0 268.5 Q 494.0 270.3 495.8 270.3 L 644.2 270.3 Q 646.0 270.3 646.0 268.5 L 646.0 267.8 Q 646.0 266.0 647.8 266.0 L 934.0 266.0 Q 950.0 266.0 961.3 254.7 L 986.7 229.3 Q 988.0 228.0 986.7 226.7 L 986.3 226.3 Q 985.0 225.0 983.7 226.3 L 872.3 337.7 Q 871.0 339.0 872.3 340.3 L 872.7 340.7 Q 874.0 342.0 872.7 343.3 L 847.3 368.7 Q 836.0 380.0 836.0 396.0 L 836.0 440.0 Q 836.0 456.0 847.3 467.3 L 938.7 558.7 Q 950.0 570.0 966.0 570.0 L 972.0 570.0 Q 988.0 570.0 988.0 586.0 L 988.0 706.0 Q 988.0 722.0 1004.0 722.0 L 1214.2 722.0 Q 1216.0 722.0 1214.2 722.0 L 1213.5 722.0 Q 1211.8 722.0 1211.8 723.8 L 1211.8 820.0 Q 1211.8 836.0 1227.8 836.0 L 1276.0 836.0 Q 1292.0 836.0 1303.3 824.7 L 1328.7 799.3 Q 1330.0 798.0 1328.7 799.3 L 1328.3 799.7 Q 1327.0 801.0 1328.3 802.3 L 1352.4 826.4 Q 1363.8 837.8 1363.8 853.8 L 1363.8 908.7 Q 1363.8 912.0 1366.8 910.7 L 1368.0 910.3 Q 1371.0 909.0 1373.3 911.3 L 1396.4 934.4 Q 1407.8 945.8 1423.8 945.8 L 1520.0 945.8" fill="none" stroke="#FAF8F3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 228.0 1140.0 L 444.7 923.3 Q 456.0 912.0 472.0 912.0 L 744.0 912.0 Q 760.0 912.0 771.3 923.3 L 796.7 948.7 Q 798.0 950.0 799.8 950.0 L 800.5 950.0 Q 802.3 950.0 802.3 948.2 L 802.3 837.8 Q 802.3 836.0 800.5 836.0 L 799.8 836.0 Q 798.0 836.0 798.0 834.2 L 798.0 776.0 Q 798.0 760.0 786.7 748.7 L 609.3 571.3 Q 608.0 570.0 609.8 570.0 L 610.5 570.0 Q 612.3 570.0 612.3 568.2 L 612.3 549.0 Q 612.3 533.8 623.0 523.0 L 675.7 470.3 Q 687.0 459.0 675.7 447.7 L 495.3 267.3 Q 494.0 266.0 494.0 267.8 L 494.0 268.5 Q 494.0 270.3 495.8 270.3 L 644.2 270.3 Q 646.0 270.3 646.0 268.5 L 646.0 267.8 Q 646.0 266.0 647.8 266.0 L 934.0 266.0 Q 950.0 266.0 961.3 254.7 L 986.7 229.3 Q 988.0 228.0 986.7 226.7 L 986.3 226.3 Q 985.0 225.0 983.7 226.3 L 872.3 337.7 Q 871.0 339.0 872.3 340.3 L 872.7 340.7 Q 874.0 342.0 872.7 343.3 L 847.3 368.7 Q 836.0 380.0 836.0 396.0 L 836.0 440.0 Q 836.0 456.0 847.3 467.3 L 938.7 558.7 Q 950.0 570.0 966.0 570.0 L 972.0 570.0 Q 988.0 570.0 988.0 586.0 L 988.0 706.0 Q 988.0 722.0 1004.0 722.0 L 1214.2 722.0 Q 1216.0 722.0 1214.2 722.0 L 1213.5 722.0 Q 1211.8 722.0 1211.8 723.8 L 1211.8 820.0 Q 1211.8 836.0 1227.8 836.0 L 1276.0 836.0 Q 1292.0 836.0 1303.3 824.7 L 1328.7 799.3 Q 1330.0 798.0 1328.7 799.3 L 1328.3 799.7 Q 1327.0 801.0 1328.3 802.3 L 1352.4 826.4 Q 1363.8 837.8 1363.8 853.8 L 1363.8 908.7 Q 1363.8 912.0 1366.8 910.7 L 1368.0 910.3 Q 1371.0 909.0 1373.3 911.3 L 1396.4 934.4 Q 1407.8 945.8 1423.8 945.8 L 1520.0 945.8" fill="none" stroke="#751056" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+      
+<circle cx="1330" cy="798" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1330" cy="798" r="3" fill="#DC241F" />
+<text x="1330" y="780" text-anchor="middle" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Tower of London</text>
+
+<circle cx="1216" cy="722" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1216" cy="722" r="3" fill="#DC241F" />
+
+
+<circle cx="1216" cy="836" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1216" cy="836" r="3" fill="#DC241F" />
+
+
+<circle cx="1368" cy="912" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1368" cy="912" r="3" fill="#DC241F" />
+
+
+<line x1="1330" y1="570" x2="1330.0" y2="558.0" stroke="#DC241F" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1330" cy="570" r="4.8" fill="#FFFFFF" stroke="#DC241F" stroke-width="2.8" />
+
+
+<circle cx="1140" cy="950" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1140" cy="950" r="3" fill="#DC241F" />
+
+<circle cx="1254" cy="950" r="16" fill="rgba(239,68,68,0.22)" />
+         <rect x="1242.5" y="938.5" width="23" height="23" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 1254 950)" />
+<circle cx="1254" cy="950" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1254" cy="950" r="3" fill="#003688" />
+
+
+<line x1="1330" y1="684" x2="1341.1" y2="688.6" stroke="#00782A" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1330" cy="684" r="4.8" fill="#FFFFFF" stroke="#00782A" stroke-width="2.8" />
+
+
+<line x1="950" y1="1140" x2="945.4" y2="1151.1" stroke="#003688" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="950" cy="1140" r="4.8" fill="#FFFFFF" stroke="#003688" stroke-width="2.8" />
+
+<circle cx="1444" cy="798" r="16" fill="rgba(239,68,68,0.22)" />
+         <rect x="1432.5" y="786.5" width="23" height="23" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 1444 798)" />
+<circle cx="1444" cy="798" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1444" cy="798" r="3" fill="#DC241F" />
+
+
+<circle cx="1520" cy="950" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1520" cy="950" r="3" fill="#DC241F" />
+<text x="1538" y="954" text-anchor="start" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Canterbury Cathedral</text>
+
+<circle cx="1444" cy="1064" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1444" cy="1064" r="3" fill="#00782A" />
+
+<circle cx="1596" cy="836" r="13" fill="rgba(239,68,68,0.22)" />
+         <rect x="1587" y="827" width="18" height="18" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 1596 836)" />
+<line x1="1596" y1="836" x2="1604.5" y2="844.5" stroke="#0E7490" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1596" cy="836" r="4.8" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.8" />
+
+
+<line x1="1064" y1="1064" x2="1055.5" y2="1055.5" stroke="#0E7490" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1064" cy="1064" r="4.8" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.8" />
+
+
+<circle cx="988" cy="722" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="988" cy="722" r="3" fill="#DC241F" />
+<text x="988" y="751" text-anchor="middle" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Blenheim Palace</text>
+
+<circle cx="1102" cy="684" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1102" cy="684" r="3" fill="#DC241F" />
+
+
+<line x1="950" y1="1026" x2="950.0" y2="1014.0" stroke="#00782A" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="950" cy="1026" r="4.8" fill="#FFFFFF" stroke="#00782A" stroke-width="2.8" />
+
+<circle cx="1558" cy="1064" r="13" fill="rgba(239,68,68,0.22)" />
+         <rect x="1549" y="1055" width="18" height="18" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 1558 1064)" />
+<line x1="1558" y1="1064" x2="1566.5" y2="1072.5" stroke="#00782A" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1558" cy="1064" r="4.8" fill="#FFFFFF" stroke="#00782A" stroke-width="2.8" />
+
+
+<circle cx="1254" cy="1064" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1254" cy="1064" r="3" fill="#DC241F" />
+
+<circle cx="988" cy="912" r="13" fill="rgba(239,68,68,0.22)" />
+         <rect x="979" y="903" width="18" height="18" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 988 912)" />
+<line x1="988" y1="912" x2="976.0" y2="912.0" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="988" cy="912" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+
+<circle cx="798" cy="950" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="798" cy="950" r="3" fill="#00782A" />
+<text x="816" y="954" text-anchor="start" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Stonehenge</text>
+
+<circle cx="798" cy="836" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="798" cy="836" r="3" fill="#00782A" />
+
+
+<circle cx="646" cy="912" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="646" cy="912" r="3" fill="#DC241F" />
+<text x="630" y="896" text-anchor="end" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">City of Bath</text>
+
+<circle cx="684" cy="1026" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="684" cy="1026" r="3" fill="#DC241F" />
+
+
+<line x1="608" y1="798" x2="599.5" y2="806.5" stroke="#DC241F" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="608" cy="798" r="4.8" fill="#FFFFFF" stroke="#DC241F" stroke-width="2.8" />
+
+<circle cx="494" cy="912" r="13" fill="rgba(239,68,68,0.22)" />
+         <rect x="485" y="903" width="18" height="18" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 494 912)" />
+<line x1="494" y1="912" x2="494.0" y2="924.0" stroke="#003688" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="494" cy="912" r="4.8" fill="#FFFFFF" stroke="#003688" stroke-width="2.8" />
+<text x="494" y="937" text-anchor="middle" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Birnbeck Pier</text>
+
+<line x1="646" y1="1140" x2="654.5" y2="1148.5" stroke="#00782A" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="646" cy="1140" r="4.8" fill="#FFFFFF" stroke="#00782A" stroke-width="2.8" />
+
+
+<line x1="532" y1="1026" x2="523.5" y2="1017.5" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="532" cy="1026" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+
+<line x1="152" y1="1026" x2="160.5" y2="1017.5" stroke="#0E7490" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="152" cy="1026" r="4.8" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.8" />
+
+
+<circle cx="228" cy="1140" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="228" cy="1140" r="3" fill="#003688" />
+<text x="210" y="1144" text-anchor="end" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Botallack &amp; Tin Coast</text>
+
+<line x1="380" y1="1102" x2="380.0" y2="1090.0" stroke="#0E7490" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="380" cy="1102" r="4.8" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.8" />
+
+<circle cx="722" cy="722" r="13" fill="rgba(239,68,68,0.22)" />
+         <rect x="713" y="713" width="18" height="18" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 722 722)" />
+<line x1="722" y1="722" x2="734.0" y2="722.0" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="722" cy="722" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+
+<line x1="1368" y1="456" x2="1359.5" y2="447.5" stroke="#DC241F" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1368" cy="456" r="4.8" fill="#FFFFFF" stroke="#DC241F" stroke-width="2.8" />
+<text x="1368" y="442" text-anchor="middle" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Ely Cathedral</text>
+
+<line x1="1596" y1="608" x2="1604.5" y2="616.5" stroke="#00782A" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1596" cy="608" r="4.8" fill="#FFFFFF" stroke="#00782A" stroke-width="2.8" />
+
+
+<line x1="1444" y1="646" x2="1444.0" y2="658.0" stroke="#00782A" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1444" cy="646" r="4.8" fill="#FFFFFF" stroke="#00782A" stroke-width="2.8" />
+
+<circle cx="1558" cy="722" r="13" fill="rgba(239,68,68,0.22)" />
+         <rect x="1549" y="713" width="18" height="18" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 1558 722)" />
+<line x1="1558" y1="722" x2="1566.5" y2="713.5" stroke="#0E7490" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1558" cy="722" r="4.8" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.8" />
+
+
+<circle cx="1482" cy="532" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="1482" cy="532" r="3" fill="#DC241F" />
+
+
+<circle cx="608" cy="570" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="608" cy="570" r="3" fill="#DC241F" />
+<text x="626" y="574" text-anchor="start" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Ironbridge Gorge</text>
+
+<line x1="1102" y1="570" x2="1110.5" y2="561.5" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1102" cy="570" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+
+<circle cx="760" cy="570" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="760" cy="570" r="3" fill="#DC241F" />
+
+
+<circle cx="988" cy="570" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="988" cy="570" r="3" fill="#DC241F" />
+
+
+<line x1="1102" y1="798" x2="1110.5" y2="806.5" stroke="#DC241F" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1102" cy="798" r="4.8" fill="#FFFFFF" stroke="#DC241F" stroke-width="2.8" />
+
+
+<line x1="494" y1="570" x2="485.5" y2="578.5" stroke="#00782A" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="494" cy="570" r="4.8" fill="#FFFFFF" stroke="#00782A" stroke-width="2.8" />
+
+
+<line x1="1216" y1="608" x2="1224.5" y2="599.5" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1216" cy="608" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+
+<circle cx="874" cy="646" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="874" cy="646" r="3" fill="#DC241F" />
+
+
+<circle cx="874" cy="342" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="874" cy="342" r="3" fill="#DC241F" />
+<text x="890" y="369" text-anchor="start" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Fountains Abbey</text>
+
+<circle cx="836" cy="456" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="836" cy="456" r="3" fill="#003688" />
+
+
+<line x1="1178" y1="456" x2="1178.0" y2="444.0" stroke="#DC241F" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1178" cy="456" r="4.8" fill="#FFFFFF" stroke="#DC241F" stroke-width="2.8" />
+
+
+<line x1="1064" y1="456" x2="1075.1" y2="460.6" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1064" cy="456" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+<circle cx="950" cy="456" r="16" fill="rgba(239,68,68,0.22)" />
+         <rect x="938.5" y="444.5" width="23" height="23" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 950 456)" />
+<circle cx="950" cy="456" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="950" cy="456" r="3" fill="#DC241F" />
+
+
+<line x1="1254" y1="342" x2="1265.1" y2="337.4" stroke="#0E7490" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1254" cy="342" r="4.8" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.8" />
+<text x="1268" y="346" text-anchor="start" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Filey Bay Wreck</text>
+
+<circle cx="684" cy="456" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="684" cy="456" r="3" fill="#DC241F" />
+<text x="702" y="460" text-anchor="start" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Jodrell Bank</text>
+
+<circle cx="494" cy="266" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="494" cy="266" r="3" fill="#00782A" />
+
+
+<line x1="418" y1="456" x2="418.0" y2="468.0" stroke="#DC241F" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="418" cy="456" r="4.8" fill="#FFFFFF" stroke="#DC241F" stroke-width="2.8" />
+
+
+<line x1="1102" y1="228" x2="1102.0" y2="216.0" stroke="#0E7490" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1102" cy="228" r="4.8" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.8" />
+
+
+<circle cx="532" cy="456" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="532" cy="456" r="3" fill="#DC241F" />
+
+
+<circle cx="646" cy="266" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="646" cy="266" r="3" fill="#00782A" />
+<text x="630" y="250" text-anchor="end" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Hadrian’s Wall</text>
+
+<circle cx="988" cy="228" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="988" cy="228" r="3" fill="#DC241F" />
+<text x="970" y="232" text-anchor="end" fill="#122036" font-size="16" font-weight="800" paint-order="stroke" stroke="#FAF8F3" stroke-width="6.5" stroke-linejoin="round" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Durham Cathedral</text>
+
+<circle cx="646" cy="152" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="646" cy="152" r="3" fill="#DC241F" />
+
+
+<line x1="760" y1="304" x2="755.4" y2="292.9" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="760" cy="304" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+<circle cx="874" cy="152" r="16" fill="rgba(239,68,68,0.22)" />
+         <rect x="862.5" y="140.5" width="23" height="23" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 874 152)" />
+<circle cx="874" cy="152" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="874" cy="152" r="3" fill="#DC241F" />
+
+
+<circle cx="760" cy="190" r="9" fill="#FFFFFF" stroke="#122036" stroke-width="3.4" />
+         <circle cx="760" cy="190" r="3" fill="#DC241F" />
+
+<circle cx="1026" cy="342" r="13" fill="rgba(239,68,68,0.22)" />
+         <rect x="1017" y="333" width="18" height="18" rx="2.5" fill="none" stroke="#DC2626" stroke-width="2.4" transform="rotate(45 1026 342)" />
+<line x1="1026" y1="342" x2="1030.6" y2="330.9" stroke="#003688" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1026" cy="342" r="4.8" fill="#FFFFFF" stroke="#003688" stroke-width="2.8" />
+
+
+<line x1="1140" y1="342" x2="1128.9" y2="346.6" stroke="#D49200" stroke-width="4.6" stroke-linecap="round" />
+         <circle cx="1140" cy="342" r="4.8" fill="#FFFFFF" stroke="#D49200" stroke-width="2.8" />
+
+    </svg>
+
+    <!-- Soft backdrop fade behind editorial column -->
+    <rect x="0" y="0" width="565" height="630" fill="url(#left-fade)" />
+
+    <!-- Left Top Accent Bar (London Underground Multi-Line Stripe) -->
+    <rect x="0" y="0" width="240" height="7" fill="#DC241F" />
+    <rect x="240" y="0" width="240" height="7" fill="#003688" />
+    <rect x="480" y="0" width="240" height="7" fill="#00782A" />
+    <rect x="720" y="0" width="240" height="7" fill="#D49200" />
+    <rect x="960" y="0" width="240" height="7" fill="#751056" />
+
+    <!-- Authentic NHLE Underground Roundel Emblem -->
+    <g transform="translate(60, 56)">
+      <circle cx="42" cy="36" r="28" fill="none" stroke="#DC241F" stroke-width="11" />
+      <rect x="2" y="25.5" width="80" height="21" rx="4.5" fill="#003688" />
+      <text x="42" y="40.5" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="800" letter-spacing="1.6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">NHLE</text>
+    </g>
+
+    <!-- Kicker Badge -->
+    <rect x="160" y="75" width="234" height="28" rx="14" fill="#EEF2F9" stroke="#D3DDF0" stroke-width="1.2" />
+    <text x="277" y="93.5" text-anchor="middle" fill="#003688" font-size="11.5" font-weight="800" letter-spacing="1.1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">HISTORIC ENGLAND SCHEMATIC</text>
+
+    <!-- Main Title -->
+    <text x="60" y="196" fill="#122036" font-size="52" font-weight="800" letter-spacing="-1.4" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Heritage</text>
+    <text x="60" y="252" fill="#003688" font-size="52" font-weight="800" letter-spacing="-1.4" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Underground</text>
+
+    <!-- Concise Value Proposition -->
+    <text x="60" y="298" fill="#475569" font-size="18.5" font-weight="600" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Interactive Harry Beck–style transit map of the</text>
+    <text x="60" y="324" fill="#475569" font-size="18.5" font-weight="600" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">National Heritage List for England &amp; Heritage at Risk.</text>
+
+    <!-- 7 Heritage Lines Pills -->
+    
+    <g transform="translate(60, 376)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="1.2" />
+      <rect x="10" y="10" width="22" height="8" rx="4" fill="#DC241F" />
+      <text x="42" y="18.5" fill="#122036" font-size="12.5" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Grade I</text>
+    </g>
+  
+
+    <g transform="translate(284, 376)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="1.2" />
+      <rect x="10" y="10" width="22" height="8" rx="4" fill="#003688" />
+      <text x="42" y="18.5" fill="#122036" font-size="12.5" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Grade II*</text>
+    </g>
+  
+
+    <g transform="translate(60, 414)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="1.2" />
+      <rect x="10" y="10" width="22" height="8" rx="4" fill="#00782A" />
+      <text x="42" y="18.5" fill="#122036" font-size="12.5" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Scheduled</text>
+    </g>
+  
+
+    <g transform="translate(284, 414)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="1.2" />
+      <rect x="10" y="10" width="22" height="8" rx="4" fill="#009B8D" />
+      <text x="42" y="18.5" fill="#122036" font-size="12.5" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Parks &amp; Gardens</text>
+    </g>
+  
+
+    <g transform="translate(60, 452)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="1.2" />
+      <rect x="10" y="10" width="22" height="8" rx="4" fill="#D49200" />
+      <text x="42" y="18.5" fill="#122036" font-size="12.5" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Battlefields</text>
+    </g>
+  
+
+    <g transform="translate(284, 452)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="1.2" />
+      <rect x="10" y="10" width="22" height="8" rx="4" fill="#0E7490" />
+      <text x="42" y="18.5" fill="#122036" font-size="12.5" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Wrecks</text>
+    </g>
+  
+
+    <g transform="translate(60, 490)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="1.2" />
+      <rect x="10" y="10" width="22" height="8" rx="4" fill="#751056" />
+      <text x="42" y="18.5" fill="#122036" font-size="12.5" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">World Heritage</text>
+    </g>
+  
+
+    <!-- Bottom Attribution & Capability Strip -->
+    <line x1="60" y1="554" x2="505" y2="554" stroke="#E2DDD2" stroke-width="1.5" />
+    <text x="60" y="582" fill="#64748B" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      111 VERIFIED NHLE SITES · BECK + MAPLIBRE · LIVE API
+    </text>
+
+    <!-- Crisp Poster Border -->
+    <rect x="14" y="14" width="1172" height="602" rx="14" fill="none" stroke="rgba(18,32,54,0.12)" stroke-width="1.5" />
+  </g>
+</svg>
