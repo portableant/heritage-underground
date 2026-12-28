@@ -1,0 +1,36 @@
+{
+  "name": "nhle-tube-map",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Interactive Harry Beck-style London Underground schematic transit map for Historic England's National Heritage List for England (NHLE).",
+  "license": "MIT",
+  "type": "module",
+  "browserslist": [
+    "defaults"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:docs": "vite build",
+    "preview": "vite preview --outDir docs",
+    "prepare-nhle": "node scripts/prepare-nhle.js",
+    "build:presets": "node scripts/build-presets.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "maplibre-gl": "^6.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "fsevents@2.3.3": true
+  }
+}

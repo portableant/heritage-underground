@@ -1,0 +1,415 @@
+[
+  {
+    "listEntry": "1000097",
+    "name": "Stonehenge & Avebury Ritual Landscape",
+    "shortName": "Stonehenge",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "prehistoric",
+    "dateText": "c. 3000–1600 BC",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Amesbury",
+    "region": "South West",
+    "ngr": "SU 12564 41293",
+    "lat": 51.1789,
+    "lng": -1.8262,
+    "atRisk": false,
+    "summary": "The most architecturally sophisticated prehistoric stone circle in the world, aligned to the solstice axis and linked via the Avenue to hundreds of Neolithic barrows, the Cursus, and Durrington Walls across Salisbury Plain. Sarsen trilithons and Welsh bluestones demonstrate astonishing prehistoric engineering."
+  },
+  {
+    "listEntry": "1015546",
+    "name": "Avebury Henge & Stone Circles",
+    "shortName": "Avebury Henge",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "prehistoric",
+    "dateText": "c. 2850–2200 BC",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Avebury",
+    "region": "South West",
+    "ngr": "SU 10247 69967",
+    "lat": 51.4286,
+    "lng": -1.8542,
+    "atRisk": false,
+    "summary": "The largest megalithic stone circle in Europe, enclosing part of the village of Avebury within a colossal chalk bank and ditch, linked by the West Kennet Avenue to The Sanctuary and overshadowed nearby by Silbury Hill and West Kennet Long Barrow."
+  },
+  {
+    "listEntry": "1000103",
+    "name": "City of Bath & Roman Baths",
+    "shortName": "City of Bath",
+    "designations": [
+      "grade-i",
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "I",
+    "period": "roman",
+    "dateText": "c. AD 70 & 1728–1790",
+    "county": "Somerset",
+    "district": "Bath and North East Somerset",
+    "parish": "Non-Civil Parish",
+    "region": "South West",
+    "ngr": "ST 74693 64413",
+    "lat": 51.3811,
+    "lng": -2.3595,
+    "atRisk": false,
+    "summary": "Built around Britain’s only natural hot thermal springs, Bath unites the sacred Roman temple and bathing complex of Aquae Sulis with John Wood the Elder and Younger’s Palladian Georgian townscapes—including the Circus and Royal Crescent—constructed in honey-coloured Bath limestone."
+  },
+  {
+    "listEntry": "1000471",
+    "name": "Stourhead Landscape Garden",
+    "shortName": "Stourhead",
+    "designations": [
+      "grade-i",
+      "park-garden"
+    ],
+    "grade": "I",
+    "period": "georgian",
+    "dateText": "1741–1772",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Stourton with Gasper",
+    "region": "South West",
+    "ngr": "ST 76395 34825",
+    "lat": 51.1066,
+    "lng": -2.3177,
+    "atRisk": false,
+    "summary": "Created by banker Henry Hoare II around a dammed spring-fed lake, Stourhead orchestrates classical vistas modelled on paintings by Claude Lorrain—linking the Pantheon, Temple of Flora, Palladian Bridge, and Grotto into an allegorical circuit inspired by Virgil’s Aeneid."
+  },
+  {
+    "listEntry": "1205734",
+    "name": "Clifton Suspension Bridge",
+    "shortName": "Clifton Bridge",
+    "designations": [
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "victorian-modern",
+    "dateText": "1831–1864",
+    "county": "Bristol",
+    "district": "Bristol, City of",
+    "parish": "Non-Civil Parish",
+    "region": "South West",
+    "ngr": "ST 56469 73071",
+    "lat": 51.4549,
+    "lng": -2.6278,
+    "atRisk": false,
+    "summary": "Spanning 214 metres across the sheer limestone Avon Gorge 75 metres above high water, Isambard Kingdom Brunel’s Egyptian-pylon suspension bridge was completed posthumously by William Henry Barlow and John Hawkshaw in 1864 using wrought-iron chains recycled from Hungerford Bridge."
+  },
+  {
+    "listEntry": "1129718",
+    "name": "Birnbeck Pier, Weston-super-Mare",
+    "shortName": "Birnbeck Pier",
+    "designations": [
+      "grade-ii-star"
+    ],
+    "grade": "II*",
+    "period": "victorian-modern",
+    "dateText": "1867",
+    "county": "Somerset",
+    "district": "North Somerset",
+    "parish": "Weston-super-Mare",
+    "region": "South West",
+    "ngr": "ST 30703 62481",
+    "lat": 51.3563,
+    "lng": -2.9936,
+    "atRisk": true,
+    "riskNote": "Priority Category A site on the Heritage at Risk Register due to severe tidal corrosion of iron trestles and decking.",
+    "summary": "Designed by Eugenius Birch and opened in 1867, Birnbeck Pier is the only pier in Britain linking the mainland directly to a rocky offshore island. Closed since 1994, its rare cast-iron deck, lifeboat slipway, and Victorian pavilions are the focus of a major rescue restoration."
+  },
+  {
+    "listEntry": "1015775",
+    "name": "Maiden Castle Hillfort",
+    "shortName": "Maiden Castle",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "prehistoric",
+    "dateText": "c. 600 BC–AD 43",
+    "county": "Dorset",
+    "district": "Dorset",
+    "parish": "Winterborne Monkton",
+    "region": "South West",
+    "ngr": "SY 66891 88459",
+    "lat": 50.6941,
+    "lng": -2.4685,
+    "atRisk": false,
+    "summary": "One of the largest and most complex Iron Age multivallate hillforts in Europe, enclosing 19 hectares behind triple ramparts and labyrinthine eastern hornworks built over an earlier Neolithic causewayed enclosure and bank barrow."
+  },
+  {
+    "listEntry": "1000032",
+    "name": "Battle of Sedgemoor (1685)",
+    "shortName": "Battle of Sedgemoor",
+    "designations": [
+      "battlefield"
+    ],
+    "grade": "Battlefield",
+    "period": "tudor-stuart",
+    "dateText": "6 July 1685",
+    "county": "Somerset",
+    "district": "Somerset",
+    "parish": "Westonzoyland",
+    "region": "South West",
+    "ngr": "ST 35039 35908",
+    "lat": 51.1169,
+    "lng": -2.9114,
+    "atRisk": false,
+    "summary": "Widely regarded as the last pitched battle fought on English soil, where James II’s Royal army defeated the Duke of Monmouth’s nocturnal assault across the Bussex Rhine drainage ditch on the Somerset Levels."
+  },
+  {
+    "listEntry": "1000078",
+    "name": "HMS Colossus Wreck (Isles of Scilly)",
+    "shortName": "HMS Colossus Wreck",
+    "designations": [
+      "protected-wreck"
+    ],
+    "grade": "Protected Wreck",
+    "period": "georgian",
+    "dateText": "1787 (wrecked 1798)",
+    "county": "Cornwall",
+    "district": "Isles of Scilly",
+    "parish": "St Mary’s (Offshore)",
+    "region": "South West",
+    "ngr": "SV 88425 11553",
+    "lat": 49.9255,
+    "lng": -6.3408,
+    "atRisk": false,
+    "summary": "A 74-gun Royal Navy warship returning from Nelson’s Mediterranean fleet with Sir William Hamilton’s famed collection of ancient Greek vases when wrecked off Samson in December 1798. Notable for carved stern timberwork and an underwater archaeological dive trail."
+  },
+  {
+    "listEntry": "1000105",
+    "name": "Cornwall & West Devon Mining Landscape",
+    "shortName": "Botallack & Tin Coast",
+    "designations": [
+      "grade-ii-star",
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "II*",
+    "period": "georgian",
+    "dateText": "1700–1914",
+    "county": "Cornwall",
+    "district": "Cornwall",
+    "parish": "St Just",
+    "region": "South West",
+    "ngr": "SW 36397 34289",
+    "lat": 50.1419,
+    "lng": -5.6897,
+    "atRisk": false,
+    "summary": "Dramatic cliff-edge Cornish beam-engine houses at Botallack and Levant testify to the deep-lode copper and tin mining innovations that supplied two-thirds of the world’s copper in the early 19th century and exported Cornish mining technology across the globe."
+  },
+  {
+    "listEntry": "1000065",
+    "name": "Cattewater Wreck (Plymouth Sound)",
+    "shortName": "Cattewater Wreck",
+    "designations": [
+      "protected-wreck"
+    ],
+    "grade": "Protected Wreck",
+    "period": "tudor-stuart",
+    "dateText": "c. 1530",
+    "county": "Devon",
+    "district": "Plymouth",
+    "parish": "Offshore (Plymouth Sound)",
+    "region": "South West",
+    "ngr": "SX 48725 53519",
+    "lat": 50.3602,
+    "lng": -4.1229,
+    "atRisk": false,
+    "summary": "The first shipwreck ever designated under the Protection of Wrecks Act 1973, preserving the carvel-built oak keel, frames, and wrought-iron swivel guns of an armed early-16th-century merchantman in the mouth of the River Plym."
+  },
+  {
+    "listEntry": "1000039",
+    "name": "Battle of Tewkesbury (1471)",
+    "shortName": "Battle of Tewkesbury",
+    "designations": [
+      "battlefield"
+    ],
+    "grade": "Battlefield",
+    "period": "medieval",
+    "dateText": "4 May 1471",
+    "county": "Gloucestershire",
+    "district": "Tewkesbury",
+    "parish": "Tewkesbury",
+    "region": "South West",
+    "ngr": "SO 88988 31323",
+    "lat": 51.9841,
+    "lng": -2.1605,
+    "atRisk": true,
+    "riskNote": "Historic meadow approaches (\"Bloody Meadow\") face encroaching suburban infrastructure pressure.",
+    "summary": "A decisive Wars of the Roses battle beside Tewkesbury Abbey where Yorkist forces under Edward IV routed the Lancastrians, killing Edward of Westminster, Prince of Wales, and securing Yorkist rule for twelve years."
+  },
+  {
+    "listEntry": "1023581",
+    "name": "Salisbury Cathedral",
+    "shortName": "Salisbury Cathedral",
+    "designations": [
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1220–1320",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Salisbury",
+    "region": "South West",
+    "ngr": "SU 14302 29533",
+    "lat": 51.0649,
+    "lng": -1.7975,
+    "atRisk": false,
+    "summary": "Built in a single unified Early English Gothic campaign in just 38 years, crowned by Britain’s tallest medieval stone spire (123 metres) and preserving the finest surviving original 1215 copy of Magna Carta."
+  },
+  {
+    "listEntry": "1382901",
+    "name": "Wells Cathedral",
+    "shortName": "Wells Cathedral",
+    "designations": [
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1175–1490",
+    "county": "Somerset",
+    "district": "Somerset",
+    "parish": "Wells",
+    "region": "South West",
+    "ngr": "ST 55148 45885",
+    "lat": 51.2103,
+    "lng": -2.6435,
+    "atRisk": false,
+    "summary": "Celebrated for its sculptural West Front gallery of 300 medieval figures, the sculptural scissor arches bracing the crossing tower, the sweeping Chapter House staircase, and the 14th-century astronomical clock."
+  },
+  {
+    "listEntry": "1021077",
+    "name": "Glastonbury Abbey",
+    "shortName": "Glastonbury Abbey",
+    "designations": [
+      "grade-i",
+      "scheduled-monument"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "c. 712–1539",
+    "county": "Somerset",
+    "district": "Somerset",
+    "parish": "Glastonbury",
+    "region": "South West",
+    "ngr": "ST 50138 38721",
+    "lat": 51.1456,
+    "lng": -2.7145,
+    "atRisk": false,
+    "summary": "Once the wealthiest Benedictine abbey in England after Westminster and steeped in Arthurian legend, preserving the Romanesque Lady Chapel, towering crossing piers, and the remarkably intact octagonal Abbot’s Kitchen."
+  },
+  {
+    "listEntry": "1011487",
+    "name": "Corfe Castle",
+    "shortName": "Corfe Castle",
+    "designations": [
+      "grade-i",
+      "scheduled-monument"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "c. 1080–1646",
+    "county": "Dorset",
+    "district": "Dorset",
+    "parish": "Corfe Castle",
+    "region": "South West",
+    "ngr": "SY 95881 82314",
+    "lat": 50.6401,
+    "lng": -2.0592,
+    "atRisk": false,
+    "summary": "Dramatically perched atop a natural chalk hill guarding a gap in the Purbeck Hills, this Norman royal keep and curtain fortress was slighted by gunpowder in 1646 following Lady Mary Bankes’s Civil War defence."
+  },
+  {
+    "listEntry": "1014793",
+    "name": "Tintagel Castle & Island",
+    "shortName": "Tintagel Castle",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "medieval",
+    "dateText": "c. AD 450 & 1233",
+    "county": "Cornwall",
+    "district": "Cornwall",
+    "parish": "Tintagel",
+    "region": "South West",
+    "ngr": "SX 04984 89124",
+    "lat": 50.6675,
+    "lng": -4.7586,
+    "atRisk": true,
+    "riskNote": "Atlantic cliff erosion threatening early medieval Atlantic-trade settlement terraces on the headland.",
+    "summary": "Wave-lashed Cornish slate headland uniting a high-status post-Roman stronghold importing Mediterranean wine and pottery with Richard, Earl of Cornwall’s 13th-century cliffside castle inspired by Arthurian romance."
+  },
+  {
+    "listEntry": "1333352",
+    "name": "Exeter Cathedral",
+    "shortName": "Exeter Cathedral",
+    "designations": [
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1112–1400",
+    "county": "Devon",
+    "district": "Exeter",
+    "parish": "Non-Civil Parish",
+    "region": "South West",
+    "ngr": "SX 92115 92550",
+    "lat": 50.7225,
+    "lng": -3.5298,
+    "atRisk": false,
+    "summary": "Home to the longest uninterrupted stretch of medieval Gothic tierceron stone vaulting in the world, framed between twin Norman transeptal towers and fronted by an ornate 14th-century sculpted image screen."
+  },
+  {
+    "listEntry": "1000439",
+    "name": "Longleat House & Landscape Park",
+    "shortName": "Longleat",
+    "designations": [
+      "grade-i",
+      "park-garden"
+    ],
+    "grade": "I",
+    "period": "tudor-stuart",
+    "dateText": "1568–1580",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Horningsham",
+    "region": "South West",
+    "ngr": "ST 82013 43098",
+    "lat": 51.1859,
+    "lng": -2.2747,
+    "atRisk": false,
+    "summary": "Designed by Robert Smythson for Sir John Thynne, Longleat is widely hailed as the archetype of the Elizabethan Renaissance prodigy house, framed by Capability Brown’s sweeping Wiltshire valley parkland and lakes."
+  },
+  {
+    "listEntry": "1378526",
+    "name": "Royal William Victualling Yard, Plymouth",
+    "shortName": "Royal William Yard",
+    "designations": [
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "georgian",
+    "dateText": "1825–1835",
+    "county": "Devon",
+    "district": "Plymouth",
+    "parish": "Non-Civil Parish",
+    "region": "South West",
+    "ngr": "SX 45951 53405",
+    "lat": 50.3612,
+    "lng": -4.1653,
+    "atRisk": false,
+    "summary": "Sir John Rennie’s monumental naval supply complex carved from Plymouth limestone and Dartmoor granite on the Tamar peninsula—the largest collection of Grade I listed military buildings in Europe."
+  }
+]

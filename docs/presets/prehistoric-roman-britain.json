@@ -1,0 +1,414 @@
+[
+  {
+    "listEntry": "1002063",
+    "name": "London Roman Wall (Tower Hill)",
+    "shortName": "Londinium Wall",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "roman",
+    "dateText": "c. AD 200",
+    "county": "Greater London",
+    "district": "Tower Hamlets",
+    "parish": "Non-Civil Parish",
+    "region": "London",
+    "ngr": "TQ 33609 80741",
+    "lat": 51.5105,
+    "lng": -0.0758,
+    "atRisk": false,
+    "summary": "Standing over 10 metres high at Tower Hill, this surviving stretch of the Roman defensive landward wall of Londinium displays distinctive Kentish ragstone courses bonded with red Roman tile tiles beneath a later medieval crenellated parapet."
+  },
+  {
+    "listEntry": "1005829",
+    "name": "Fishbourne Roman Palace",
+    "shortName": "Fishbourne Palace",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "roman",
+    "dateText": "c. AD 75–270",
+    "county": "West Sussex",
+    "district": "Chichester",
+    "parish": "Fishbourne",
+    "region": "South East",
+    "ngr": "SU 83812 04616",
+    "lat": 50.8364,
+    "lng": -0.8114,
+    "atRisk": false,
+    "summary": "The largest known Roman residence north of the Alps, built around AD 75—likely for the client king Togidubnus—featuring formal Mediterranean courtyard gardens and the richest collection of in-situ first-century geometric and figurative mosaics in Britain, including Cupid riding a dolphin."
+  },
+  {
+    "listEntry": "1018784",
+    "name": "Reculver Roman Fort & Abbey",
+    "shortName": "Reculver Fort",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "roman",
+    "dateText": "c. AD 210 & 669",
+    "county": "Kent",
+    "district": "Canterbury",
+    "parish": "Herne Bay",
+    "region": "South East",
+    "ngr": "TR 22778 69284",
+    "lat": 51.3792,
+    "lng": 1.1995,
+    "atRisk": true,
+    "riskNote": "Cliff-top coastal erosion and salt-spray weathering affecting the Saxon shore masonry and twin Norman towers.",
+    "summary": "One of the earliest Saxon Shore forts (Regulbium), guarding the northern mouth of the Wantsum Channel, enclosing the 7th-century Anglo-Saxon minster whose twin 12th-century stone towers remain a vital maritime navigation mark on the North Kent coast."
+  },
+  {
+    "listEntry": "1000097",
+    "name": "Stonehenge & Avebury Ritual Landscape",
+    "shortName": "Stonehenge",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "prehistoric",
+    "dateText": "c. 3000–1600 BC",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Amesbury",
+    "region": "South West",
+    "ngr": "SU 12564 41293",
+    "lat": 51.1789,
+    "lng": -1.8262,
+    "atRisk": false,
+    "summary": "The most architecturally sophisticated prehistoric stone circle in the world, aligned to the solstice axis and linked via the Avenue to hundreds of Neolithic barrows, the Cursus, and Durrington Walls across Salisbury Plain. Sarsen trilithons and Welsh bluestones demonstrate astonishing prehistoric engineering."
+  },
+  {
+    "listEntry": "1015546",
+    "name": "Avebury Henge & Stone Circles",
+    "shortName": "Avebury Henge",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "prehistoric",
+    "dateText": "c. 2850–2200 BC",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Avebury",
+    "region": "South West",
+    "ngr": "SU 10247 69967",
+    "lat": 51.4286,
+    "lng": -1.8542,
+    "atRisk": false,
+    "summary": "The largest megalithic stone circle in Europe, enclosing part of the village of Avebury within a colossal chalk bank and ditch, linked by the West Kennet Avenue to The Sanctuary and overshadowed nearby by Silbury Hill and West Kennet Long Barrow."
+  },
+  {
+    "listEntry": "1000103",
+    "name": "City of Bath & Roman Baths",
+    "shortName": "City of Bath",
+    "designations": [
+      "grade-i",
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "I",
+    "period": "roman",
+    "dateText": "c. AD 70 & 1728–1790",
+    "county": "Somerset",
+    "district": "Bath and North East Somerset",
+    "parish": "Non-Civil Parish",
+    "region": "South West",
+    "ngr": "ST 74693 64413",
+    "lat": 51.3811,
+    "lng": -2.3595,
+    "atRisk": false,
+    "summary": "Built around Britain’s only natural hot thermal springs, Bath unites the sacred Roman temple and bathing complex of Aquae Sulis with John Wood the Elder and Younger’s Palladian Georgian townscapes—including the Circus and Royal Crescent—constructed in honey-coloured Bath limestone."
+  },
+  {
+    "listEntry": "1015775",
+    "name": "Maiden Castle Hillfort",
+    "shortName": "Maiden Castle",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "prehistoric",
+    "dateText": "c. 600 BC–AD 43",
+    "county": "Dorset",
+    "district": "Dorset",
+    "parish": "Winterborne Monkton",
+    "region": "South West",
+    "ngr": "SY 66891 88459",
+    "lat": 50.6941,
+    "lng": -2.4685,
+    "atRisk": false,
+    "summary": "One of the largest and most complex Iron Age multivallate hillforts in Europe, enclosing 19 hectares behind triple ramparts and labyrinthine eastern hornworks built over an earlier Neolithic causewayed enclosure and bank barrow."
+  },
+  {
+    "listEntry": "1003619",
+    "name": "Grime’s Graves Flint Mines",
+    "shortName": "Grime’s Graves",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "prehistoric",
+    "dateText": "c. 2600–2200 BC",
+    "county": "Norfolk",
+    "district": "Breckland",
+    "parish": "Weeting-with-Broomhill",
+    "region": "East of England",
+    "ngr": "TL 81698 89878",
+    "lat": 52.4716,
+    "lng": 0.6736,
+    "atRisk": false,
+    "summary": "Over 430 grassed-over Neolithic shafts pockmark the Breckland heath where prehistoric miners dug up to 13 metres through chalk using red-deer antler picks to reach the prized dark “floorstone” flint seam."
+  },
+  {
+    "listEntry": "1003705",
+    "name": "Wroxeter Roman City (Viroconium)",
+    "shortName": "Wroxeter Roman City",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "roman",
+    "dateText": "c. AD 58–400",
+    "county": "Shropshire",
+    "district": "Shropshire",
+    "parish": "Wroxeter and Uppington",
+    "region": "West Midlands",
+    "ngr": "SJ 56571 08746",
+    "lat": 52.6744,
+    "lng": -2.6447,
+    "atRisk": false,
+    "summary": "Once the fourth-largest city in Roman Britain (Viroconium Cornoviorum), now preserved beneath unbuilt farmland beside the Severn. Dominated by the “Old Work”, the largest free-standing Roman wall fragment surviving in England, marking the entrance to the public bathhouse basilica."
+  },
+  {
+    "listEntry": "1000102",
+    "name": "English Lake District (Castlerigg Stone Circle)",
+    "shortName": "Castlerigg & Lakes",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "prehistoric",
+    "dateText": "c. 3000 BC",
+    "county": "Cumbria",
+    "district": "Cumberland",
+    "parish": "St John’s Castlerigg",
+    "region": "North West",
+    "ngr": "NY 2917 2362",
+    "lat": 54.6037,
+    "lng": -3.0981,
+    "atRisk": false,
+    "summary": "Set on a natural plateau ringed by Helvellyn, Skiddaw, and Blencathra inside the Lake District World Heritage agro-pastoral landscape, Castlerigg’s 38 standing stones form one of Britain’s earliest and most atmospheric Neolithic stone circles, closely linked with Langdale stone-axe trade routes."
+  },
+  {
+    "listEntry": "1004638",
+    "name": "Chester Roman Amphitheatre & Walls",
+    "shortName": "Chester Amphitheatre",
+    "designations": [
+      "scheduled-monument",
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "roman",
+    "dateText": "c. AD 79–350",
+    "county": "Cheshire",
+    "district": "Cheshire West and Chester",
+    "parish": "Non-Civil Parish",
+    "region": "North West",
+    "ngr": "SJ 40833 66148",
+    "lat": 53.1892,
+    "lng": -2.8869,
+    "atRisk": false,
+    "summary": "The largest stone Roman amphitheatre discovered in Britain, serving the Twentieth Legion Valeria Victrix stationed at Deva alongside the country’s most complete circuit of Roman and medieval defensive city walls."
+  },
+  {
+    "listEntry": "1018585",
+    "name": "Hadrian’s Wall: Housesteads Roman Fort",
+    "shortName": "Hadrian’s Wall",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "roman",
+    "dateText": "c. AD 124–400",
+    "county": "Northumberland",
+    "district": "Northumberland",
+    "parish": "Bardon Mill",
+    "region": "North East",
+    "ngr": "NY 78838 68489",
+    "lat": 55.0131,
+    "lng": -2.3312,
+    "atRisk": false,
+    "summary": "Perched dramatically on the Whin Sill escarpment along the 73-mile frontier built by Emperor Hadrian from AD 122, Housesteads (Vercovicium) preserves the most complete Roman auxiliary stone fort plan in Britain, including barracks, hospital, granaries, and famous communal latrines."
+  },
+  {
+    "listEntry": "1014820",
+    "name": "Vindolanda Roman Fort & Frontier",
+    "shortName": "Vindolanda",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "roman",
+    "dateText": "c. AD 85–400",
+    "county": "Northumberland",
+    "district": "Northumberland",
+    "parish": "Bardon Mill",
+    "region": "North East",
+    "ngr": "NY 76344 66400",
+    "lat": 54.9912,
+    "lng": -2.3607,
+    "atRisk": false,
+    "summary": "An extraordinary multi-phase Roman auxiliary fort and civilian vicus just south of Hadrian’s Wall where anaerobic waterlogged soils preserved the world-famous Vindolanda ink writing tablets—Britain’s oldest surviving handwritten documents."
+  },
+  {
+    "listEntry": "1014642",
+    "name": "Richborough Roman Fort & Amphitheatre",
+    "shortName": "Richborough Fort",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "roman",
+    "dateText": "AD 43–410",
+    "county": "Kent",
+    "district": "Dover",
+    "parish": "Ash",
+    "region": "South East",
+    "ngr": "TR 32178 60189",
+    "lat": 51.2932,
+    "lng": 1.3316,
+    "atRisk": false,
+    "summary": "The symbolic gateway to Roman Britain (Rutupiae) where Emperor Claudius’s invasion fleet landed in AD 43, crowned by the cruciform concrete foundation of a colossal marble triumphal arch later enclosed within towering Saxon Shore walls."
+  },
+  {
+    "listEntry": "1008445",
+    "name": "Silbury Hill",
+    "shortName": "Silbury Hill",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "prehistoric",
+    "dateText": "c. 2400 BC",
+    "county": "Wiltshire",
+    "district": "Wiltshire",
+    "parish": "Avebury",
+    "region": "South West",
+    "ngr": "SU 09950 68539",
+    "lat": 51.4156,
+    "lng": -1.8573,
+    "atRisk": false,
+    "summary": "At 39.3 metres tall, Silbury Hill is the largest prehistoric artificial mound in Europe—built in layered chalk terraces contemporary with the Egyptian pyramids inside the Avebury World Heritage ritual landscape."
+  },
+  {
+    "listEntry": "1015698",
+    "name": "Portchester Castle & Roman Fort",
+    "shortName": "Portchester Fort",
+    "designations": [
+      "grade-i",
+      "scheduled-monument"
+    ],
+    "grade": "I",
+    "period": "roman",
+    "dateText": "c. AD 285 & 1120",
+    "county": "Hampshire",
+    "district": "Fareham",
+    "parish": "Non-Civil Parish",
+    "region": "South East",
+    "ngr": "SU 62446 04604",
+    "lat": 50.8371,
+    "lng": -1.1152,
+    "atRisk": false,
+    "summary": "The best-preserved Roman Saxon Shore fortress north of the Alps, with 6-metre-high flint walls and D-shaped bastions still encircling a Norman royal keep, medieval parish church, and Napoleonic prisoner-of-war barracks."
+  },
+  {
+    "listEntry": "1003515",
+    "name": "Verulamium Roman City & Theatre",
+    "shortName": "Verulamium",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "roman",
+    "dateText": "c. AD 50–410",
+    "county": "Hertfordshire",
+    "district": "St Albans",
+    "parish": "Non-Civil Parish",
+    "region": "East of England",
+    "ngr": "TL 13631 07392",
+    "lat": 51.7524,
+    "lng": -0.3567,
+    "atRisk": false,
+    "summary": "The third-largest city of Roman Britain and its first municipium, preserving Britain’s only visible Roman theatre with a stage, an intact mosaic hypocaust floor, and massive flint-and-tile city wall bastions beside the River Ver."
+  },
+  {
+    "listEntry": "1011087",
+    "name": "Arbor Low Henge & Gib Hill",
+    "shortName": "Arbor Low Henge",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "prehistoric",
+    "dateText": "c. 2500 BC",
+    "county": "Derbyshire",
+    "district": "Derbyshire Dales",
+    "parish": "Middleton and Smerrill",
+    "region": "East Midlands",
+    "ngr": "SK 16039 63549",
+    "lat": 53.1689,
+    "lng": -1.7617,
+    "atRisk": false,
+    "summary": "Known as the “Stonehenge of the Peak”, this dramatic high-moorland Neolithic limestone henge encloses roughly fifty recumbent white limestone slabs arranged in a ring around a central cove, linked by an earthwork bank to Gib Hill barrow."
+  },
+  {
+    "listEntry": "1018400",
+    "name": "Rollright Stones (King’s Men)",
+    "shortName": "Rollright Stones",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "prehistoric",
+    "dateText": "c. 3800–1500 BC",
+    "county": "Oxfordshire",
+    "district": "West Oxfordshire",
+    "parish": "Little Rollright",
+    "region": "South East",
+    "ngr": "SP 29930 30840",
+    "lat": 51.9756,
+    "lng": -1.5705,
+    "atRisk": false,
+    "summary": "A three-part megalithic ensemble straddling the Oxfordshire–Warwickshire ridge—comprising the Neolithic Whispering Knights portal dolmen, the Bronze Age King’s Men stone circle of weathered oolitic limestone, and the solitary King Stone."
+  },
+  {
+    "listEntry": "1015268",
+    "name": "Caister-on-Sea Roman Saxon Shore Fort",
+    "shortName": "Caister Roman Fort",
+    "designations": [
+      "scheduled-monument"
+    ],
+    "grade": "Scheduled",
+    "period": "roman",
+    "dateText": "c. AD 200–390",
+    "county": "Norfolk",
+    "district": "Great Yarmouth",
+    "parish": "Caister-on-Sea",
+    "region": "East of England",
+    "ngr": "TG 51669 12296",
+    "lat": 52.6501,
+    "lng": 1.7204,
+    "atRisk": true,
+    "riskNote": "Exposed flint-and-mortar Roman rampart walls suffering weathering and urban encroachment pressures.",
+    "summary": "Key Roman naval base and Saxon Shore fortress guarding the northern mouth of the Great Estuary opposite Burgh Castle, preserving stone gatehouse footings, hypocausted barrack ranges, and defensive ditches."
+  }
+]

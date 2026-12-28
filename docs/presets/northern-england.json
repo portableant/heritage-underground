@@ -1,0 +1,461 @@
+[
+  {
+    "listEntry": "1000093",
+    "name": "Studley Royal Park & Fountains Abbey",
+    "shortName": "Fountains Abbey",
+    "designations": [
+      "grade-i",
+      "scheduled-monument",
+      "park-garden",
+      "world-heritage"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1132 & 1718–1768",
+    "county": "North Yorkshire",
+    "district": "North Yorkshire",
+    "parish": "Lindrick with Studley Royal",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SE 2746 6827",
+    "lat": 54.1098,
+    "lng": -1.5818,
+    "atRisk": false,
+    "summary": "A breathtaking dialogue between medieval monasticism and Georgian garden design: the soaring Cistercian ruins of Fountains Abbey (founded 1132) serve as the dramatic focal point for John and William Aislabie’s formal moon ponds, canals, and classical follies along the River Skell."
+  },
+  {
+    "listEntry": "1000099",
+    "name": "Saltaire Model Industrial Village",
+    "shortName": "Saltaire",
+    "designations": [
+      "grade-ii-star",
+      "world-heritage"
+    ],
+    "grade": "II*",
+    "period": "victorian-modern",
+    "dateText": "1851–1876",
+    "county": "West Yorkshire",
+    "district": "Bradford",
+    "parish": "Shipley",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SE 14384 38274",
+    "lat": 53.8371,
+    "lng": -1.7903,
+    "atRisk": false,
+    "summary": "Founded by textile philanthropist Sir Titus Salt alongside the Leeds and Liverpool Canal, Saltaire is an extraordinarily complete Victorian model town combining the Italianate Salts Mill with neat stone worker terraces, wash-houses, school, hospital, and Congregational church."
+  },
+  {
+    "listEntry": "1257222",
+    "name": "York Minster",
+    "shortName": "York Minster",
+    "designations": [
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1220–1472",
+    "county": "North Yorkshire",
+    "district": "York",
+    "parish": "Non-Civil Parish",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SE 60323 52180",
+    "lat": 53.9623,
+    "lng": -1.0819,
+    "atRisk": false,
+    "summary": "One of Northern Europe’s grandest Gothic cathedrals, standing directly over the Roman principia of Eboracum. Famous for its vast Great East Window (1405–08)—the largest expanse of medieval stained glass in Britain—and the Early English Five Sisters lancets."
+  },
+  {
+    "listEntry": "1000020",
+    "name": "Battle of Marston Moor (1644)",
+    "shortName": "Marston Moor",
+    "designations": [
+      "battlefield"
+    ],
+    "grade": "Battlefield",
+    "period": "tudor-stuart",
+    "dateText": "2 July 1644",
+    "county": "North Yorkshire",
+    "district": "North Yorkshire",
+    "parish": "Long Marston",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SE 48727 52446",
+    "lat": 53.9628,
+    "lng": -1.2611,
+    "atRisk": false,
+    "summary": "The largest battle ever fought in the English Civil Wars, pitting roughly 45,000 combined Parliamentarian and Scottish Covenanter troops against Prince Rupert’s Royalists across the open ditch line west of York, breaking Royalist control of northern England."
+  },
+  {
+    "listEntry": "1132769",
+    "name": "Wentworth Woodhouse",
+    "shortName": "Wentworth Woodhouse",
+    "designations": [
+      "grade-i",
+      "park-garden"
+    ],
+    "grade": "I",
+    "period": "georgian",
+    "dateText": "1725–1750",
+    "county": "South Yorkshire",
+    "district": "Rotherham",
+    "parish": "Wentworth",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SK 39608 97659",
+    "lat": 53.4757,
+    "lng": -1.4041,
+    "atRisk": true,
+    "riskNote": "Major phased roof, stonework, and camellia house conservation following historic opencast coal subsidence.",
+    "summary": "Boasting the longest country-house facade in England (185 metres), Henry Flitcroft’s grand Palladian East Front conceals an earlier Baroque West Front. Once devastated by post-war coal mining right up to its lawns, it is now undergoing one of Britain’s largest heritage restorations."
+  },
+  {
+    "listEntry": "1000075",
+    "name": "Filey Bay Protected Wreck",
+    "shortName": "Filey Bay Wreck",
+    "designations": [
+      "protected-wreck"
+    ],
+    "grade": "Protected Wreck",
+    "period": "georgian",
+    "dateText": "1779",
+    "county": "East Riding of Yorkshire",
+    "district": "East Riding of Yorkshire",
+    "parish": "Offshore (Flamborough Head)",
+    "region": "Yorkshire and the Humber",
+    "ngr": "TA 2580 7040",
+    "lat": 54.19169,
+    "lng": -0.22469,
+    "atRisk": false,
+    "summary": "Maritime heritage zone off the dramatic chalk cliffs of Flamborough Head, associated with the celebrated 1779 naval engagement between John Paul Jones’s Bonhomme Richard and HMS Serapis and protected North Sea historic wreck remains."
+  },
+  {
+    "listEntry": "1466112",
+    "name": "Jodrell Bank Observatory (Lovell Telescope)",
+    "shortName": "Jodrell Bank",
+    "designations": [
+      "grade-i",
+      "world-heritage"
+    ],
+    "grade": "I",
+    "period": "victorian-modern",
+    "dateText": "1945–1957",
+    "county": "Cheshire",
+    "district": "Cheshire East",
+    "parish": "Lower Withington",
+    "region": "North West",
+    "ngr": "SJ 80078 66095",
+    "lat": 53.2367,
+    "lng": -2.3071,
+    "atRisk": false,
+    "summary": "Pioneered by Sir Bernard Lovell in 1945 and dominated by the 76-metre Grade I steerable parabolic Lovell Telescope (1957), Jodrell Bank is the world’s earliest surviving radio astronomy observatory still in active scientific operation, having tracked Sputnik 1 and Apollo 11."
+  },
+  {
+    "listEntry": "1000102",
+    "name": "English Lake District (Castlerigg Stone Circle)",
+    "shortName": "Castlerigg & Lakes",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "prehistoric",
+    "dateText": "c. 3000 BC",
+    "county": "Cumbria",
+    "district": "Cumberland",
+    "parish": "St John’s Castlerigg",
+    "region": "North West",
+    "ngr": "NY 2917 2362",
+    "lat": 54.6037,
+    "lng": -3.0981,
+    "atRisk": false,
+    "summary": "Set on a natural plateau ringed by Helvellyn, Skiddaw, and Blencathra inside the Lake District World Heritage agro-pastoral landscape, Castlerigg’s 38 standing stones form one of Britain’s earliest and most atmospheric Neolithic stone circles, closely linked with Langdale stone-axe trade routes."
+  },
+  {
+    "listEntry": "1068409",
+    "name": "Royal Albert Dock, Liverpool",
+    "shortName": "Albert Dock",
+    "designations": [
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "victorian-modern",
+    "dateText": "1841–1846",
+    "county": "Merseyside",
+    "district": "Liverpool",
+    "parish": "Non-Civil Parish",
+    "region": "North West",
+    "ngr": "SJ 34056 89591",
+    "lat": 53.4006,
+    "lng": -2.9922,
+    "atRisk": false,
+    "summary": "Designed by Jesse Hartley and Philip Hardwick, the Royal Albert Dock was the first non-combustible enclosed dock warehouse complex in the world—built entirely of cast iron, brick, and granite without structural timber, creating the largest single collection of Grade I listed buildings in England."
+  },
+  {
+    "listEntry": "1000077",
+    "name": "Seaton Carew Protected Wreck",
+    "shortName": "Seaton Carew Wreck",
+    "designations": [
+      "protected-wreck"
+    ],
+    "grade": "Protected Wreck",
+    "period": "georgian",
+    "dateText": "Late 18th / early 19th century",
+    "county": "County Durham",
+    "district": "Hartlepool",
+    "parish": "Intertidal (Tees Bay)",
+    "region": "North East",
+    "ngr": "NZ 52990 29572",
+    "lat": 54.65846,
+    "lng": -1.18013,
+    "atRisk": false,
+    "summary": "Designated under the Protection of Wrecks Act in Tees Bay, the remarkably well-preserved wooden hull of a late-18th or early-19th-century north-east coast collier brig emerges intermittently from the intertidal sands at Seaton Carew, illuminating Britain’s coastal coal trade."
+  },
+  {
+    "listEntry": "1004638",
+    "name": "Chester Roman Amphitheatre & Walls",
+    "shortName": "Chester Amphitheatre",
+    "designations": [
+      "scheduled-monument",
+      "grade-i"
+    ],
+    "grade": "I",
+    "period": "roman",
+    "dateText": "c. AD 79–350",
+    "county": "Cheshire",
+    "district": "Cheshire West and Chester",
+    "parish": "Non-Civil Parish",
+    "region": "North West",
+    "ngr": "SJ 40833 66148",
+    "lat": 53.1892,
+    "lng": -2.8869,
+    "atRisk": false,
+    "summary": "The largest stone Roman amphitheatre discovered in Britain, serving the Twentieth Legion Valeria Victrix stationed at Deva alongside the country’s most complete circuit of Roman and medieval defensive city walls."
+  },
+  {
+    "listEntry": "1018585",
+    "name": "Hadrian’s Wall: Housesteads Roman Fort",
+    "shortName": "Hadrian’s Wall",
+    "designations": [
+      "scheduled-monument",
+      "world-heritage"
+    ],
+    "grade": "WHS",
+    "period": "roman",
+    "dateText": "c. AD 124–400",
+    "county": "Northumberland",
+    "district": "Northumberland",
+    "parish": "Bardon Mill",
+    "region": "North East",
+    "ngr": "NY 78838 68489",
+    "lat": 55.0131,
+    "lng": -2.3312,
+    "atRisk": false,
+    "summary": "Perched dramatically on the Whin Sill escarpment along the 73-mile frontier built by Emperor Hadrian from AD 122, Housesteads (Vercovicium) preserves the most complete Roman auxiliary stone fort plan in Britain, including barracks, hospital, granaries, and famous communal latrines."
+  },
+  {
+    "listEntry": "1000089",
+    "name": "Durham Castle & Cathedral",
+    "shortName": "Durham Cathedral",
+    "designations": [
+      "grade-i",
+      "world-heritage"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1093–1133",
+    "county": "County Durham",
+    "district": "County Durham",
+    "parish": "City of Durham",
+    "region": "North East",
+    "ngr": "NZ 27280 42027",
+    "lat": 54.7732,
+    "lng": -1.5764,
+    "atRisk": false,
+    "summary": "Crowning a wooded rocky peninsula looped by the River Wear, Durham Cathedral is the supreme monument of Norman Romanesque architecture in Europe—pioneering pointed stone rib-vaulting decades before Gothic emerged in France, housing the shrines of St Cuthbert and the Venerable Bede."
+  },
+  {
+    "listEntry": "1011650",
+    "name": "Lindisfarne Priory (Holy Island)",
+    "shortName": "Lindisfarne Priory",
+    "designations": [
+      "grade-i",
+      "scheduled-monument"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "AD 635 & c. 1150",
+    "county": "Northumberland",
+    "district": "Northumberland",
+    "parish": "Holy Island",
+    "region": "North East",
+    "ngr": "NU 12618 41732",
+    "lat": 55.6691,
+    "lng": -1.8002,
+    "atRisk": false,
+    "summary": "Cradle of Northumbrian Christianity founded by St Aidan in AD 635 and birthplace of the illuminated Lindisfarne Gospels. Today’s dramatic red sandstone ruins—including the soaring Rainbow Arch—belong to the 12th-century Benedictine priory built by Durham monks."
+  },
+  {
+    "listEntry": "1000011",
+    "name": "Battle of Flodden (1513)",
+    "shortName": "Battle of Flodden",
+    "designations": [
+      "battlefield"
+    ],
+    "grade": "Battlefield",
+    "period": "tudor-stuart",
+    "dateText": "9 September 1513",
+    "county": "Northumberland",
+    "district": "Northumberland",
+    "parish": "Ford",
+    "region": "North East",
+    "ngr": "NT 89469 36989",
+    "lat": 55.6272,
+    "lng": -2.1674,
+    "atRisk": false,
+    "summary": "The largest battle ever fought between the Kingdoms of England and Scotland, where the Earl of Surrey’s Tudor billmen outmanoeuvred King James IV’s Scottish pike phalanxes across Branxton Hill; James IV became the last British monarch killed in battle."
+  },
+  {
+    "listEntry": "1007507",
+    "name": "Dunstanburgh Castle",
+    "shortName": "Dunstanburgh Castle",
+    "designations": [
+      "grade-i",
+      "scheduled-monument"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1313–1384",
+    "county": "Northumberland",
+    "district": "Northumberland",
+    "parish": "Craster",
+    "region": "North East",
+    "ngr": "NU 25765 21694",
+    "lat": 55.4894,
+    "lng": -1.5948,
+    "atRisk": true,
+    "riskNote": "Severe North Sea storm surges and basalt headland erosion impacting curtain wall footings.",
+    "summary": "Built on a remote basalt headland by Thomas, Earl of Lancaster, and later strengthened by John of Gaunt during the Wars of the Roses, Dunstanburgh’s twin-towered Lilburn and Gatehouse keep form Northumberland’s most haunting coastal silhouette."
+  },
+  {
+    "listEntry": "1001046",
+    "name": "Cragside House & Gardens",
+    "shortName": "Cragside",
+    "designations": [
+      "grade-i",
+      "park-garden"
+    ],
+    "grade": "I",
+    "period": "victorian-modern",
+    "dateText": "1869–1885",
+    "county": "Northumberland",
+    "district": "Northumberland",
+    "parish": "Cartington",
+    "region": "North East",
+    "ngr": "NU 07339 02528",
+    "lat": 55.3133,
+    "lng": -1.8869,
+    "atRisk": false,
+    "summary": "Richard Norman Shaw’s theatrical Tudor-Revival hillside mansion created for inventor and industrialist Lord Armstrong. In 1878 Cragside became the first house in the world lit by hydroelectricity, powered by artificial lakes carved into its rugged rhododendron-clad rock garden."
+  },
+  {
+    "listEntry": "1139267",
+    "name": "Middlesbrough Transporter Bridge",
+    "shortName": "Transporter Bridge",
+    "designations": [
+      "grade-ii-star"
+    ],
+    "grade": "II*",
+    "period": "victorian-modern",
+    "dateText": "1911",
+    "county": "North Yorkshire",
+    "district": "Middlesbrough",
+    "parish": "Non-Civil Parish",
+    "region": "North East",
+    "ngr": "NZ 49991 21297",
+    "lat": 54.5844,
+    "lng": -1.2279,
+    "atRisk": true,
+    "riskNote": "Structural steel truss fatigue and gondola suspension cable refurbishment under review.",
+    "summary": "Opened in 1911 and spanning 174 metres across the River Tees, this towering cantilevered steel transporter bridge is the longest remaining bridge of its type in the world—carrying vehicles and passengers suspended in an airborne gondola high above shipping lanes."
+  },
+  {
+    "listEntry": "1000040",
+    "name": "Battle of Towton (1461)",
+    "shortName": "Battle of Towton",
+    "designations": [
+      "battlefield"
+    ],
+    "grade": "Battlefield",
+    "period": "medieval",
+    "dateText": "29 March 1461",
+    "county": "North Yorkshire",
+    "district": "North Yorkshire",
+    "parish": "Towton",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SE 47858 36728",
+    "lat": 53.8414,
+    "lng": -1.2733,
+    "atRisk": false,
+    "summary": "Fought in a blinding Palm Sunday snowstorm on the limestone plateau between Saxton and Towton, this ferocious clash of the Wars of the Roses is believed to have been the bloodiest single day’s battle ever fought on English soil, winning the crown for Edward IV."
+  },
+  {
+    "listEntry": "1012065",
+    "name": "Rievaulx Abbey",
+    "shortName": "Rievaulx Abbey",
+    "designations": [
+      "grade-i",
+      "scheduled-monument"
+    ],
+    "grade": "I",
+    "period": "medieval",
+    "dateText": "1132–1538",
+    "county": "North Yorkshire",
+    "district": "North Yorkshire",
+    "parish": "Rievaulx",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SE 57633 84241",
+    "lat": 54.2572,
+    "lng": -1.1167,
+    "atRisk": false,
+    "summary": "Founded in a secluded North York Moors valley in 1132 as the first Cistercian abbey in northern England, famed for its soaring Early English presbytery arcades and dramatic placement beneath Duncombe Park’s classical terrace."
+  },
+  {
+    "listEntry": "1001059",
+    "name": "Castle Howard & Landscape Park",
+    "shortName": "Castle Howard",
+    "designations": [
+      "grade-i",
+      "park-garden"
+    ],
+    "grade": "I",
+    "period": "tudor-stuart",
+    "dateText": "1699–1759",
+    "county": "North Yorkshire",
+    "district": "North Yorkshire",
+    "parish": "Henderskelfe",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SE 71473 70728",
+    "lat": 54.1213,
+    "lng": -0.9056,
+    "atRisk": false,
+    "summary": "Sir John Vanbrugh and Nicholas Hawksmoor’s theatrical English Baroque palace crowned by a painted lantern dome and set across a vast Howardian Hills landscape punctuated by the Temple of the Four Winds and Hawksmoor’s monumental Mausoleum."
+  },
+  {
+    "listEntry": "1132228",
+    "name": "Ribblehead Viaduct (Batty Moss)",
+    "shortName": "Ribblehead Viaduct",
+    "designations": [
+      "grade-ii-star",
+      "scheduled-monument"
+    ],
+    "grade": "II*",
+    "period": "victorian-modern",
+    "dateText": "1870–1875",
+    "county": "North Yorkshire",
+    "district": "North Yorkshire",
+    "parish": "Ingleton",
+    "region": "Yorkshire and the Humber",
+    "ngr": "SD 75944 79471",
+    "lat": 54.2099,
+    "lng": -2.3702,
+    "atRisk": false,
+    "summary": "Twenty-four limestone-and-brick arches sweeping 400 metres across windswept Batty Moss on the Settle–Carlisle Railway, accompanied by the scheduled archaeological remains of the navvy shantytowns that built it."
+  }
+]
