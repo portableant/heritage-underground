@@ -13,6 +13,8 @@ export function StationNode({
   isDimmed,
   isHovered,
   isSelected,
+  isVisited,
+  morphProgress = 0,
   isDark,
   showLabels,
   onHover,
@@ -26,6 +28,10 @@ export function StationNode({
   const ringFill = isDark ? '#0B1220' : '#FFFFFF';
   const labelFill = isDark ? '#F1F5F9' : '#122036';
   const haloStroke = isDark ? '#0B1220' : '#FAF8F3';
+
+  // Interpolate smoothly between Harry Beck schematic (x, y) and linear geographic (geoX, geoY) during view morph
+  const morphDx = morphProgress > 0 ? ((station.geoX ?? station.x) - station.x) * morphProgress : 0;
+  const morphDy = morphProgress > 0 ? ((station.geoY ?? station.y) - station.y) * morphProgress : 0;
 
   const labelStyle = {
     fontFamily:
@@ -54,6 +60,9 @@ export function StationNode({
       tabIndex={isVisible ? 0 : -1}
       aria-label={`${station.name}, NHLE ${station.listEntry}, Grade ${station.grade}${station.atRisk ? ', Heritage at Risk' : ''}`}
       data-station-id={station.id}
+      transform={
+        morphProgress > 0 ? `translate(${morphDx.toFixed(1)} ${morphDy.toFixed(1)})` : undefined
+      }
       className="cursor-pointer outline-none focus-visible:outline-none group"
       style={{
         opacity,
@@ -171,6 +180,24 @@ export function StationNode({
             fill={ringFill}
             stroke={primaryColor}
             strokeWidth={2.7}
+          />
+        </g>
+      )}
+
+      {/* Heritage Passport Visited Checkmark Badge */}
+      {isVisited && isVisible && (
+        <g
+          transform={`translate(${station.x + (station.isInterchange ? 9 : 7)}, ${station.y - (station.isInterchange ? 9 : 7)})`}
+          pointerEvents="none"
+        >
+          <circle cx="0" cy="0" r="5.5" fill="#10B981" stroke={haloStroke} strokeWidth="1.8" />
+          <path
+            d="M -2.4 0.2 L -0.7 1.9 L 2.5 -1.6"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </g>
       )}

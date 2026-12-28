@@ -66,21 +66,31 @@ function createBeckProjector(stations) {
   const innerW = CANVAS_WIDTH - PADDING_X * 2;
   const innerH = CANVAS_HEIGHT - PADDING_Y * 2;
 
-  return (lat, lng) => {
-    const linX = (lng - minLng) / lngSpan;
-    const linY = 1 - (lat - minLat) / latSpan; // North is up
+  return {
+    project: (lat, lng) => {
+      const linX = (lng - minLng) / lngSpan;
+      const linY = 1 - (lat - minLat) / latSpan; // North is up
 
-    const rankX = quantileOf(lng, sortedLng);
-    const rankY = 1 - quantileOf(lat, sortedLat);
+      const rankX = quantileOf(lng, sortedLng);
+      const rankY = 1 - quantileOf(lat, sortedLat);
 
-    // 48% geographic linear, 52% quantile expansion for authentic Beck proportions
-    const u = 0.48 * linX + 0.52 * rankX;
-    const v = 0.48 * linY + 0.52 * rankY;
+      // 48% geographic linear, 52% quantile expansion for authentic Beck proportions
+      const u = 0.48 * linX + 0.52 * rankX;
+      const v = 0.48 * linY + 0.52 * rankY;
 
-    return {
-      x: PADDING_X + u * innerW,
-      y: PADDING_Y + v * innerH,
-    };
+      return {
+        x: PADDING_X + u * innerW,
+        y: PADDING_Y + v * innerH,
+      };
+    },
+    projectLinear: (lat, lng) => {
+      const linX = (lng - minLng) / lngSpan;
+      const linY = 1 - (lat - minLat) / latSpan;
+      return {
+        x: PADDING_X + linX * innerW,
+        y: PADDING_Y + linY * innerH,
+      };
+    },
   };
 }
 
@@ -583,7 +593,7 @@ export function computeBeckSchematic(stations, mode = 'designation') {
   }
 
   // 1. Project & snap every station cleanly onto the Beck grid
-  const project = createBeckProjector(stations);
+  const { project, projectLinear } = createBeckProjector(stations);
   const nodePositions = snapStationsToGrid(stations, project);
   const allNodeCoords = Array.from(nodePositions.values());
 
@@ -858,10 +868,14 @@ export function computeBeckSchematic(stations, mode = 'designation') {
       next: m.nextId ? stationById.get(m.nextId) : null,
     }));
 
+    const geoPt = projectLinear(s.lat, s.lng);
+
     return {
       ...s,
       x: pos.x,
       y: pos.y,
+      geoX: geoPt.x,
+      geoY: geoPt.y,
       gx: pos.gx,
       gy: pos.gy,
       activeLineIds,

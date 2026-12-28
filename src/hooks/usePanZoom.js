@@ -10,9 +10,17 @@ const MAX_ZOOM = 5.5;
  * - Touch 1-finger pan & 2-finger pinch-zoom
  * - Smooth rAF-animated fitToBounds, zoomToPoint, zoomIn, zoomOut, resetView
  */
-export function usePanZoom({ contentWidth, contentHeight, initialBounds }) {
+export function usePanZoom({
+  contentWidth,
+  contentHeight,
+  initialBounds,
+  leftInset = 0,
+  rightInset = 0,
+}) {
   const containerRef = useRef(null);
   const rafRef = useRef(null);
+  const insetsRef = useRef({ left: leftInset, right: rightInset });
+  insetsRef.current = { left: leftInset, right: rightInset };
 
   // Viewport transform in SVG coordinate space: viewBox = (vb.x, vb.y, vb.w, vb.h)
   const [viewBox, setViewBox] = useState(() => ({
@@ -88,12 +96,24 @@ export function usePanZoom({ contentWidth, contentHeight, initialBounds }) {
       const bh = Math.max(200, b.maxY - b.minY);
       const cx = (b.minX + b.maxX) / 2;
       const cy = (b.minY + b.maxY) / 2;
-      const aspect = getAspectRatio();
 
-      // Add subtle visual breathing margin for floating chrome
-      const padFactor = 1.08;
-      let targetW = bw * padFactor;
-      let targetH = bh * padFactor;
+      const el = containerRef.current;
+      const viewW = el?.clientWidth || 1280;
+      const viewH = el?.clientHeight || 800;
+      const aspect = viewW / viewH;
+
+      // Account for open desktop FilterRail / StationDrawer so England sits dead-center in visible canvas
+      const leftPx = viewW >= 1024 ? insetsRef.current.left : 0;
+      const rightPx = viewW >= 1024 ? insetsRef.current.right : 0;
+      const availW = Math.max(320, viewW - leftPx - rightPx);
+      const availFractionX = availW / viewW;
+
+      const padFactor = 1.1;
+      const neededWForBounds = (bw * padFactor) / availFractionX;
+      const neededHForBounds = bh * padFactor;
+
+      let targetW = neededWForBounds;
+      let targetH = neededHForBounds;
 
       if (targetW / targetH > aspect) {
         targetH = targetW / aspect;
@@ -101,14 +121,18 @@ export function usePanZoom({ contentWidth, contentHeight, initialBounds }) {
         targetW = targetH * aspect;
       }
 
+      // Shift viewBox center so the network center aligns with the center of the unobstructed area
+      const visualCenterRelX = (leftPx + availW / 2) / viewW;
+      const shiftX = (0.5 - visualCenterRelX) * targetW;
+
       return {
-        x: cx - targetW / 2,
+        x: cx - targetW / 2 + shiftX,
         y: cy - targetH / 2,
         w: targetW,
         h: targetH,
       };
     },
-    [contentWidth, contentHeight, getAspectRatio]
+    [contentWidth, contentHeight]
   );
 
   const fitToBounds = useCallback(

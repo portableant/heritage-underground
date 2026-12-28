@@ -1,0 +1,25 @@
+{
+  "name": "NHLE Heritage Underground",
+  "short_name": "Heritage Tube",
+  "description": "Interactive Harry Beck–style schematic transit map and MapLibre viewer for Historic England's National Heritage List for England (NHLE).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF8F3",
+  "theme_color": "#003688",
+  "categories": ["education", "navigation", "travel"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}

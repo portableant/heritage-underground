@@ -166,6 +166,26 @@ export function getLineColor(lineId, isDark = false) {
   return isDark ? line.darkColor : line.color;
 }
 
+export const LINE_PATTERNS = {
+  'grade-i': '',
+  'grade-ii-star': '14 7',
+  'scheduled-monument': '4 6',
+  'park-garden': '14 5 3 5',
+  battlefield: '8 5',
+  'protected-wreck': '18 6 4 6',
+  'world-heritage': '2 5',
+  prehistoric: '4 6',
+  roman: '',
+  medieval: '14 7',
+  'tudor-stuart': '14 5 3 5',
+  georgian: '8 5',
+  'victorian-modern': '2 5',
+};
+
+export function getLinePattern(lineId) {
+  return LINE_PATTERNS[lineId] || '';
+}
+
 export const RISK_COLORS = {
   light: {
     stroke: '#D97706',

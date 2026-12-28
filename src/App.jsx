@@ -11,8 +11,9 @@ import { AlertCircle, CheckCircle2, X, Loader2 } from 'lucide-react';
 import { useNhleData } from './hooks/useNhleData.js';
 import { useSchematicLayout } from './hooks/useSchematicLayout.js';
 import { usePanZoom } from './hooks/usePanZoom.js';
+import { useVisitedSites } from './hooks/useVisitedSites.js';
 import { readUrlState, writeUrlState, getShareableUrl } from './hooks/useUrlState.js';
-import { getLinesForMode } from './utils/colours.js';
+import { getLinesForMode, PERIOD_LINES } from './utils/colours.js';
 import { planHeritageJourney } from './utils/journeyPlanner.js';
 import { buildPosterSvg } from './utils/posterExport.js';
 import { TubeMapCanvas } from './components/TubeMapCanvas.jsx';
@@ -21,6 +22,7 @@ import { FilterRail } from './components/FilterRail.jsx';
 import { StationDrawer } from './components/StationDrawer.jsx';
 import { LegendPanel } from './components/LegendPanel.jsx';
 import { MapControls } from './components/MapControls.jsx';
+import { TimelineScrubber } from './components/TimelineScrubber.jsx';
 
 const GeoMapCanvas = lazy(() => import('./components/GeoMapCanvas.jsx'));
 
@@ -39,19 +41,35 @@ export default function App() {
     loadPreset,
     loadLiveHistoricEngland,
     loadLiveHeritageAtRisk,
+    loadByPostcodeOrPlace,
     loadFromFile,
     resetToSample,
     clearError,
   } = useNhleData();
 
-  // Theme & view state (initialised from deep-link URL hash if present)
+  // Heritage Passport (localStorage visited tracker)
+  const {
+    visitedIds,
+    toggleVisited,
+    isVisited,
+    exportPassportJson,
+    clearPassport,
+  } = useVisitedSites();
+
+  // Theme, display & projection state (initialised from deep-link URL hash if present)
   const [isDark, setIsDark] = useState(() => initialUrl.theme === 'dark');
   const [showGrid, setShowGrid] = useState(true);
+  const [colorblindMode, setColorblindMode] = useState(false);
   const [viewMode, setViewMode] = useState(() => initialUrl.view || 'beck'); // 'beck' | 'map'
+  const [morphProgress, setMorphProgress] = useState(0); // 0 = Beck, 1 = Geo morph
   const [mapZoomPercent, setMapZoomPercent] = useState(100);
 
   // Layout mode: 'designation' | 'period'
   const [mode, setMode] = useState(() => initialUrl.mode || 'designation');
+
+  // Historical Timeline Scrubber state (active in 'period' mode)
+  const [timelineEraIndex, setTimelineEraIndex] = useState(PERIOD_LINES.length - 1);
+  const [timelinePlaying, setTimelinePlaying] = useState(false);
 
   // Filter state
   const [enabledLines, setEnabledLines] = useState(
@@ -85,6 +103,7 @@ export default function App() {
   const geoMapRef = useRef(null);
   const fileInputRef = useRef(null);
   const searchInputRef = useRef(null);
+  const morphRafRef = useRef(null);
 
   const showToast = useCallback((message) => {
     setToast(message);
@@ -143,12 +162,81 @@ export default function App() {
   // Compute Harry Beck schematic layout
   const layout = useSchematicLayout(records, mode);
 
-  // Smooth SVG pan/zoom
+  // Sidebar-aware SVG pan/zoom: frames England cleanly beside open desktop FilterRail / StationDrawer
   const panZoom = usePanZoom({
     contentWidth: layout.width,
     contentHeight: layout.height,
     initialBounds: layout.bounds,
+    leftInset: isFilterOpen ? 356 : 0,
+    rightInset: selectedStationId ? 420 : 0,
   });
+
+  // Smooth animated morph transition when switching between Beck Schematic <-> MapLibre Geo
+  const handleViewModeChange = useCallback(
+    (targetView) => {
+      if (targetView === viewMode) return;
+      if (morphRafRef.current) {
+        cancelAnimationFrame(morphRafRef.current);
+        morphRafRef.current = null;
+      }
+
+      if (targetView === 'map') {
+        // Animate stations smoothly from Beck grid (0) -> linear geographic positions (1), then mount MapLibre
+        const start = performance.now();
+        const duration = 340;
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          setMorphProgress(ease);
+          if (t < 1) {
+            morphRafRef.current = requestAnimationFrame(step);
+          } else {
+            morphRafRef.current = null;
+            setViewMode('map');
+            setMorphProgress(0);
+          }
+        };
+        morphRafRef.current = requestAnimationFrame(step);
+      } else {
+        // Switch back to Beck SVG starting at geographic morph (1) -> snap smoothly to Beck grid (0)
+        setViewMode('beck');
+        setMorphProgress(1);
+        const start = performance.now();
+        const duration = 380;
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          setMorphProgress(1 - ease);
+          if (t < 1) {
+            morphRafRef.current = requestAnimationFrame(step);
+          } else {
+            morphRafRef.current = null;
+            setMorphProgress(0);
+          }
+        };
+        morphRafRef.current = requestAnimationFrame(step);
+      }
+    },
+    [viewMode]
+  );
+
+  useEffect(
+    () => () => {
+      if (morphRafRef.current) cancelAnimationFrame(morphRafRef.current);
+    },
+    []
+  );
+
+  // Sync timeline scrubber with enabled period lines when in 'period' mode
+  const handleTimelineEraChange = useCallback((nextOrUpdater) => {
+    setTimelineEraIndex((prev) => {
+      const nextIdx =
+        typeof nextOrUpdater === 'function' ? nextOrUpdater(prev) : nextOrUpdater;
+      const activeIds = PERIOD_LINES.slice(0, nextIdx + 1).map((p) => p.id);
+      setEnabledLines(new Set(activeIds));
+      return nextIdx;
+    });
+  }, []);
 
   // Compute active Heritage Journey route
   const activeJourney = useMemo(() => {
@@ -159,6 +247,8 @@ export default function App() {
   // Switch layout mode cleanly and enable all lines in the new mode
   const handleModeChange = useCallback((nextMode) => {
     setMode(nextMode);
+    setTimelinePlaying(false);
+    setTimelineEraIndex(PERIOD_LINES.length - 1);
     setEnabledLines(new Set(getLinesForMode(nextMode).map((l) => l.id)));
     setHoveredLineId(null);
   }, []);
@@ -272,13 +362,16 @@ export default function App() {
     }
   }, [showToast]);
 
-  const handleStartJourneyFrom = useCallback((station) => {
-    if (!station) return;
-    setJourneyFromId(station.id);
-    setJourneyOpen(true);
-    setIsFilterOpen(true);
-    showToast(`Journey origin set to ${station.shortName || station.name}`);
-  }, [showToast]);
+  const handleStartJourneyFrom = useCallback(
+    (station) => {
+      if (!station) return;
+      setJourneyFromId(station.id);
+      setJourneyOpen(true);
+      setIsFilterOpen(true);
+      showToast(`Journey origin set to ${station.shortName || station.name}`);
+    },
+    [showToast]
+  );
 
   // Reset filter selections & smoothly fit viewport after loading any new dataset
   const onDatasetLoaded = useCallback(
@@ -289,6 +382,8 @@ export default function App() {
       setInterchangesOnly(false);
       setJourneyFromId(null);
       setJourneyToId(null);
+      setTimelinePlaying(false);
+      setTimelineEraIndex(PERIOD_LINES.length - 1);
       setEnabledLines(new Set(getLinesForMode(mode).map((l) => l.id)));
       showToast(message);
       setTimeout(() => {
@@ -329,6 +424,31 @@ export default function App() {
     [loadLiveHeritageAtRisk, onDatasetLoaded]
   );
 
+  const handleFetchByPostcode = useCallback(
+    async (options) => {
+      const res = await loadByPostcodeOrPlace(options);
+      if (res && res.ok) {
+        onDatasetLoaded(`Built local tube map for ${res.label} (${res.count} sites)`);
+      }
+    },
+    [loadByPostcodeOrPlace, onDatasetLoaded]
+  );
+
+  const handleFetchMapBounds = useCallback(
+    async (bbox) => {
+      const res = await loadLiveHistoricEngland({
+        customBbox: bbox,
+        customLabel: 'Map Viewport',
+        layerIds: ['grade-i', 'grade-ii-star', 'scheduled-monument', 'park-garden', 'world-heritage'],
+        maxTotal: 65,
+      });
+      if (res && res.ok) {
+        onDatasetLoaded(`Loaded ${res.count} live NHLE sites in current map view`);
+      }
+    },
+    [loadLiveHistoricEngland, onDatasetLoaded]
+  );
+
   const handleFileUpload = useCallback(
     async (file) => {
       const res = await loadFromFile(file);
@@ -344,7 +464,7 @@ export default function App() {
     onDatasetLoaded('Restored England Highlights dataset');
   }, [resetToSample, onDatasetLoaded]);
 
-  // Poster-grade standalone SVG export (with Title Cartouche, North Compass, Legend & OGL v3.0 Attribution)
+  // Poster-grade standalone SVG export
   const handleExportSvg = useCallback(() => {
     if (viewMode !== 'beck' || !svgRef.current) {
       showToast('Switch to Beck Schematic view to export a print poster SVG');
@@ -419,7 +539,7 @@ export default function App() {
     img.src = url;
   }, [viewMode, layout, mode, enabledLines, sourceLabel, stats, isDark, showToast]);
 
-  // Unified zoom & fit handlers for both Beck SVG and MapLibre Geo views
+  // Unified zoom & fit handlers
   const handleZoomIn = useCallback(() => {
     if (viewMode === 'map') geoMapRef.current?.zoomIn();
     else panZoom.zoomIn();
@@ -435,7 +555,7 @@ export default function App() {
     else panZoom.fitToBounds(layout.bounds, true);
   }, [viewMode, panZoom, layout.bounds]);
 
-  // Global keyboard shortcuts: /, Cmd/Ctrl+K, +, -, 0, R, F, Esc
+  // Global keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {
       const target = e.target;
@@ -486,6 +606,7 @@ export default function App() {
 
   // Line filter helpers
   const toggleLine = useCallback((lineId) => {
+    setTimelinePlaying(false);
     setEnabledLines((prev) => {
       const next = new Set(prev);
       if (next.has(lineId)) next.delete(lineId);
@@ -495,14 +616,18 @@ export default function App() {
   }, []);
 
   const soloLine = useCallback((lineId) => {
+    setTimelinePlaying(false);
     setEnabledLines(new Set([lineId]));
   }, []);
 
   const enableAllLines = useCallback(() => {
+    setTimelinePlaying(false);
+    setTimelineEraIndex(PERIOD_LINES.length - 1);
     setEnabledLines(new Set(getLinesForMode(mode).map((l) => l.id)));
   }, [mode]);
 
   const disableAllLines = useCallback(() => {
+    setTimelinePlaying(false);
     setEnabledLines(new Set());
   }, []);
 
@@ -537,6 +662,9 @@ export default function App() {
           hoveredLineId={hoveredLineId}
           hoveredStation={hoveredStation}
           activeJourney={activeJourney}
+          visitedIds={visitedIds}
+          colorblindMode={colorblindMode}
+          morphProgress={morphProgress}
           isDark={isDark}
           showGrid={showGrid}
           onHoverLine={setHoveredLineId}
@@ -567,9 +695,11 @@ export default function App() {
             selectedStation={selectedStation}
             activeJourney={activeJourney}
             isDark={isDark}
+            isLoadingData={isLoadingData}
             onSelectStation={handleSelectStation}
             onClearSelection={() => setSelectedStationId(null)}
             onZoomChange={setMapZoomPercent}
+            onFetchCurrentBounds={handleFetchMapBounds}
           />
         </Suspense>
       )}
@@ -583,7 +713,7 @@ export default function App() {
         isCustomData={isCustomData}
         sourceLabel={sourceLabel}
         onToggleFilter={() => setIsFilterOpen((v) => !v)}
-        onViewModeChange={setViewMode}
+        onViewModeChange={handleViewModeChange}
         onOpenSearch={handleOpenSearch}
         onCopyShareLink={handleCopyShareLink}
         onTriggerUpload={() => fileInputRef.current?.click()}
@@ -626,6 +756,7 @@ export default function App() {
         onSelectPreset={handleSelectPreset}
         onFetchLiveNhle={handleFetchLiveNhle}
         onFetchLiveHar={handleFetchLiveHar}
+        onFetchByPostcode={handleFetchByPostcode}
         onTriggerUpload={() => fileInputRef.current?.click()}
         onResetSample={handleResetSample}
         journeyOpen={journeyOpen}
@@ -643,13 +774,35 @@ export default function App() {
           setJourneyFromId(null);
           setJourneyToId(null);
         }}
+        visitedIds={visitedIds}
+        onExportPassport={() => {
+          exportPassportJson();
+          showToast('Exported Heritage Passport JSON');
+        }}
+        onClearPassport={() => {
+          clearPassport();
+          showToast('Cleared Heritage Passport');
+        }}
       />
+
+      {/* Interactive Historical Timeline Scrubber (visible in By Period mode on Beck view) */}
+      {mode === 'period' && viewMode === 'beck' && (
+        <TimelineScrubber
+          activeEraIndex={timelineEraIndex}
+          isPlaying={timelinePlaying}
+          isDark={isDark}
+          onEraIndexChange={handleTimelineEraChange}
+          onTogglePlay={setTimelinePlaying}
+          onResetAll={enableAllLines}
+        />
+      )}
 
       {/* Compact Schematic Legend Panel (visible when FilterRail is closed on desktop) */}
       {!isFilterOpen && (
         <LegendPanel
           lines={layout.lines}
           enabledLines={enabledLines}
+          colorblindMode={colorblindMode}
           isDark={isDark}
           mode={mode}
           onHoverLine={setHoveredLineId}
@@ -657,10 +810,16 @@ export default function App() {
         />
       )}
 
-      {/* Slide-Over Station Inspector Drawer (with Wikimedia Photo & MapLibre Statutory Polygon Inset) */}
+      {/* Slide-Over Station Inspector Drawer */}
       <StationDrawer
         station={selectedStation}
         isDark={isDark}
+        isVisited={selectedStation ? isVisited(selectedStation.listEntry) : false}
+        onToggleVisited={(id) => {
+          const wasVisited = isVisited(id);
+          toggleVisited(id);
+          showToast(wasVisited ? 'Removed from Heritage Passport' : 'Stamped in Heritage Passport!');
+        }}
         onClose={() => setSelectedStationId(null)}
         onSelectStation={(nb) => {
           const full = layout.stations.find((s) => s.id === nb.id);
@@ -671,16 +830,23 @@ export default function App() {
         onCopyShareLink={handleCopyShareLink}
       />
 
-      {/* Bottom-Right Map Controls (Zoom, Fit, Poster SVG/PNG Export, Theme, Shortcuts) */}
+      {/* Bottom-Right Map Controls */}
       <MapControls
         zoomPercent={viewMode === 'map' ? mapZoomPercent : panZoom.zoomPercent}
         isDark={isDark}
         showGrid={showGrid}
+        colorblindMode={colorblindMode}
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onFitToNetwork={handleFitToNetwork}
         onToggleTheme={() => setIsDark((d) => !d)}
         onToggleGrid={() => setShowGrid((g) => !g)}
+        onToggleColorblind={() => {
+          setColorblindMode((v) => {
+            showToast(!v ? 'Colorblind-safe line patterns enabled' : 'Colorblind-safe line patterns disabled');
+            return !v;
+          });
+        }}
         onExportSvg={handleExportSvg}
         onExportPng={handleExportPng}
       />

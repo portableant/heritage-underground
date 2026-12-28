@@ -6,6 +6,7 @@ import {
   fetchLiveNhleFeatureServer,
   fetchLiveHeritageAtRisk,
 } from '../utils/historicEnglandApi.js';
+import { resolveUkLocation } from '../utils/postcodesApi.js';
 
 const INITIAL_SAMPLE = SAMPLE_NHLE_DATA.map((rec, idx) => normaliseNhleRecord(rec, idx));
 
@@ -144,6 +145,59 @@ export function useNhleData() {
     [cancelInFlight]
   );
 
+  const loadByPostcodeOrPlace = useCallback(
+    async ({
+      query,
+      radiusKm = 5,
+      layerIds = ['grade-i', 'grade-ii-star', 'scheduled-monument', 'park-garden', 'world-heritage'],
+      harOnly = false,
+    }) => {
+      cancelInFlight();
+      const controller = new AbortController();
+      abortRef.current = controller;
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const loc = await resolveUkLocation(query, radiusKm, controller.signal);
+        const result = harOnly
+          ? await fetchLiveHeritageAtRisk({
+              customBbox: loc.bbox,
+              customLabel: `${loc.label} (${radiusKm} km)`,
+              customCounty: loc.county,
+              customRegion: loc.region,
+              maxTotal: 55,
+              signal: controller.signal,
+            })
+          : await fetchLiveNhleFeatureServer({
+              customBbox: loc.bbox,
+              customLabel: `${loc.label} (${radiusKm} km)`,
+              customCounty: loc.county,
+              customRegion: loc.region,
+              layerIds,
+              maxTotal: 65,
+              signal: controller.signal,
+            });
+        setRecords(result.records);
+        setActivePresetId('live-local');
+        setSourceLabel(result.sourceLabel);
+        setSourceType('live');
+        setIsLoading(false);
+        return { ok: true, label: loc.label, count: result.records.length };
+      } catch (err) {
+        if (err?.name === 'AbortError') return false;
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Could not build local heritage tube map for that location.'
+        );
+        setIsLoading(false);
+        return false;
+      }
+    },
+    [cancelInFlight]
+  );
+
   const loadFromFile = useCallback(
     async (file) => {
       if (!file) return false;
@@ -238,6 +292,7 @@ export function useNhleData() {
     loadPreset,
     loadLiveHistoricEngland,
     loadLiveHeritageAtRisk,
+    loadByPostcodeOrPlace,
     loadFromFile,
     loadFromUrl,
     resetToSample,

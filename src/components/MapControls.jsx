@@ -10,6 +10,7 @@ import {
   Grid3X3,
   Keyboard,
   X,
+  Eye,
 } from 'lucide-react';
 
 /**
@@ -21,11 +22,13 @@ export function MapControls({
   zoomPercent,
   isDark,
   showGrid,
+  colorblindMode,
   onZoomIn,
   onZoomOut,
   onFitToNetwork,
   onToggleTheme,
   onToggleGrid,
+  onToggleColorblind,
   onExportSvg,
   onExportPng,
 }) {
@@ -96,6 +99,25 @@ export function MapControls({
         </button>
 
         <span className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
+
+        <button
+          type="button"
+          onClick={onToggleColorblind}
+          title={
+            colorblindMode
+              ? 'Disable colorblind-safe line patterns'
+              : 'Enable colorblind-safe dash/dot line patterns'
+          }
+          aria-label="Toggle colorblind-safe line patterns"
+          aria-pressed={colorblindMode}
+          className={`focus-ring rounded-xl p-1.5 transition ${
+            colorblindMode
+              ? 'bg-blue-100 text-blue-800 dark:bg-sky-900/60 dark:text-sky-300'
+              : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
+          }`}
+        >
+          <Eye className="h-4 w-4" />
+        </button>
 
         <button
           type="button"

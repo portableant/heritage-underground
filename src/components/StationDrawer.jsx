@@ -15,6 +15,8 @@ import {
   Route,
   Share2,
   Camera,
+  CheckCircle2,
+  Circle,
 } from 'lucide-react';
 import { LINE_LOOKUP, getLineColor } from '../utils/colours.js';
 import { fetchStationMedia } from '../utils/wikidataMedia.js';
@@ -34,6 +36,8 @@ const SUMMARY_COLLAPSE_THRESHOLD = 300;
 export function StationDrawer({
   station,
   isDark,
+  isVisited,
+  onToggleVisited,
   onClose,
   onSelectStation,
   onZoomToStation,
@@ -314,16 +318,40 @@ export function StationDrawer({
           )}
         </div>
 
-        {/* Quick Actions: Plan Journey + Official NHLE Links */}
+        {/* Quick Actions: Visited Passport + Plan Journey + Official NHLE Links */}
         <div className="space-y-2">
-          <button
-            type="button"
-            onClick={() => onStartJourneyFrom?.(station)}
-            className="focus-ring flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-900 transition hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-950"
-          >
-            <Route className="h-3.5 w-3.5" />
-            Plan Heritage Journey From Here
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => onToggleVisited?.(station.listEntry)}
+              className={`focus-ring flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                isVisited
+                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              {isVisited ? (
+                <>
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  Visited
+                </>
+              ) : (
+                <>
+                  <Circle className="h-3.5 w-3.5 text-slate-400" />
+                  Mark Visited
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onStartJourneyFrom?.(station)}
+              className="focus-ring flex items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-900 transition hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-950"
+            >
+              <Route className="h-3.5 w-3.5" />
+              Plan Journey
+            </button>
+          </div>
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <a

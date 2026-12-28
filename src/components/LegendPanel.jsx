@@ -1,12 +1,20 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Map } from 'lucide-react';
-import { getLineColor } from '../utils/colours.js';
+import { getLineColor, getLinePattern } from '../utils/colours.js';
 
 /**
- * Compact collapsible Harry Beck schematic key (lines, single ticks,
+ * Compact collapsible Harry Beck schematic key (lines, pattern swatches, single ticks,
  * interchange roundels, Heritage at Risk hazard diamond, and schematic river ribbon).
  */
-export function LegendPanel({ lines, enabledLines, isDark, mode, onHoverLine, onToggleLine }) {
+export function LegendPanel({
+  lines,
+  enabledLines,
+  colorblindMode,
+  isDark,
+  mode,
+  onHoverLine,
+  onToggleLine,
+}) {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
@@ -34,6 +42,7 @@ export function LegendPanel({ lines, enabledLines, isDark, mode, onHoverLine, on
             {lines.map((line) => {
               const active = enabledLines.has(line.id);
               const color = getLineColor(line.id, isDark);
+              const dash = colorblindMode ? getLinePattern(line.id) : '';
               return (
                 <button
                   key={line.id}
@@ -48,10 +57,29 @@ export function LegendPanel({ lines, enabledLines, isDark, mode, onHoverLine, on
                   }`}
                 >
                   <span className="flex items-center gap-2 truncate">
-                    <span
-                      className="h-2 w-4 shrink-0 rounded-full"
-                      style={{ backgroundColor: color }}
-                    />
+                    <svg viewBox="0 0 24 8" className="h-2 w-6 shrink-0" aria-hidden="true">
+                      <line
+                        x1="2"
+                        y1="4"
+                        x2="22"
+                        y2="4"
+                        stroke={color}
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                      />
+                      {dash && (
+                        <line
+                          x1="2"
+                          y1="4"
+                          x2="22"
+                          y2="4"
+                          stroke={isDark ? '#0B1220' : '#FAF8F3'}
+                          strokeWidth="1.8"
+                          strokeDasharray={dash}
+                          strokeLinecap="round"
+                        />
+                      )}
+                    </svg>
                     <span className="truncate">{line.shortName}</span>
                   </span>
                   <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">

@@ -16,6 +16,9 @@ import {
   Loader2,
   ChevronDown,
   ChevronUp,
+  Navigation,
+  Award,
+  Download,
 } from 'lucide-react';
 import { getLineColor } from '../utils/colours.js';
 import { REGIONAL_PRESETS } from '../utils/regionalPresets.js';
@@ -64,6 +67,7 @@ export function FilterRail({
   onSelectPreset,
   onFetchLiveNhle,
   onFetchLiveHar,
+  onFetchByPostcode,
   onTriggerUpload,
   onResetSample,
   journeyOpen,
@@ -75,9 +79,15 @@ export function FilterRail({
   onJourneyToChange,
   onJourneySwap,
   onJourneyClear,
+  visitedIds,
+  onExportPassport,
+  onClearPassport,
 }) {
-  // Live Historic England FeatureServer query state
+  // Live Historic England FeatureServer + Postcode Local Tube Map state
   const [livePanelOpen, setLivePanelOpen] = useState(false);
+  const [passportOpen, setPassportOpen] = useState(false);
+  const [postcodeQuery, setPostcodeQuery] = useState('');
+  const [postcodeRadiusKm, setPostcodeRadiusKm] = useState(5);
   const [liveBboxId, setLiveBboxId] = useState('central-london');
   const [liveKeyword, setLiveKeyword] = useState('');
   const [liveLayerIds, setLiveLayerIds] = useState(
@@ -123,6 +133,21 @@ export function FilterRail({
       maxTotal: 65,
     });
   };
+
+  const handlePostcodeSubmit = (e) => {
+    e.preventDefault();
+    if (!postcodeQuery.trim()) return;
+    onFetchByPostcode?.({
+      query: postcodeQuery.trim(),
+      radiusKm: postcodeRadiusKm,
+      layerIds: Array.from(liveLayerIds),
+    });
+  };
+
+  const visitedInCurrent = useMemo(() => {
+    if (!visitedIds || visitedIds.size === 0) return 0;
+    return stations.filter((s) => visitedIds.has(s.listEntry)).length;
+  }, [stations, visitedIds]);
 
   if (!isOpen) return null;
 
@@ -543,7 +568,7 @@ export function FilterRail({
             </select>
           </div>
 
-          {/* 7. Live Historic England ArcGIS FeatureServer Query */}
+          {/* 7. Live Historic England API + UK Postcode Local Tube Map */}
           <div className="border-t border-slate-200/70 pt-3 dark:border-slate-800">
             <button
               type="button"
@@ -553,7 +578,7 @@ export function FilterRail({
             >
               <span className="flex items-center gap-2 font-display text-xs font-bold tracking-tight text-emerald-900 dark:text-emerald-200">
                 <Radio className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                Live Historic England API
+                Local Postcode &amp; Live NHLE API
               </span>
               {livePanelOpen ? (
                 <ChevronUp className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" />
@@ -563,13 +588,62 @@ export function FilterRail({
             </button>
 
             {livePanelOpen && (
-              <form
-                onSubmit={handleLiveSubmit}
-                className="mt-2 space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700/80 dark:bg-slate-900/60"
-              >
-                <p className="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-                  Queries Historic England’s public NHLE ArcGIS FeatureServer directly in your browser (OGL v3.0).
-                </p>
+              <div className="mt-2 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700/80 dark:bg-slate-900/60">
+                {/* UK Postcode / Town -> Instant Local Tube Map */}
+                <form onSubmit={handlePostcodeSubmit} className="space-y-2 border-b border-slate-200/80 pb-3 dark:border-slate-800">
+                  <label
+                    htmlFor="postcode-local-input"
+                    className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300"
+                  >
+                    <Navigation className="h-3 w-3" />
+                    My Local Tube Map (UK Postcode / Town)
+                  </label>
+                  <div className="flex gap-1.5">
+                    <input
+                      id="postcode-local-input"
+                      type="text"
+                      value={postcodeQuery}
+                      onChange={(e) => setPostcodeQuery(e.target.value)}
+                      placeholder="e.g. YO1 7HH, Bath, SW1A…"
+                      className="focus-ring min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-tube-ink placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                    <select
+                      aria-label="Search radius"
+                      value={postcodeRadiusKm}
+                      onChange={(e) => setPostcodeRadiusKm(Number(e.target.value))}
+                      className="focus-ring rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-tube-ink dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    >
+                      {[2, 5, 10, 20].map((km) => (
+                        <option key={km} value={km}>
+                          {km} km
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={isLoadingData || !postcodeQuery.trim()}
+                    className="focus-ring flex w-full items-center justify-center gap-1.5 rounded-lg bg-tube-ink px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                  >
+                    {isLoadingData ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Building Local Map…
+                      </>
+                    ) : (
+                      <>
+                        <Navigation className="h-3.5 w-3.5" />
+                        Generate Local Tube Map
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                {/* Preset Bounding Box + Live FeatureServer Form */}
+                <form onSubmit={handleLiveSubmit} className="space-y-2.5">
+                  <p className="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
+                    Queries Historic England’s public NHLE &amp; 2026 HAR ArcGIS FeatureServers directly (OGL v3.0).
+                  </p>
 
                 <div>
                   <label
@@ -671,7 +745,91 @@ export function FilterRail({
                     Fetch Live HAR 2026 Register
                   </button>
                 </div>
-              </form>
+                </form>
+              </div>
+            )}
+          </div>
+
+          {/* 7.5 Heritage Passport (LocalStorage Visited Tracker) */}
+          <div className="border-t border-slate-200/70 pt-3 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => setPassportOpen((v) => !v)}
+              aria-expanded={passportOpen}
+              className="focus-ring flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-left transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/60 dark:hover:bg-slate-800/80"
+            >
+              <span className="flex items-center gap-2 font-display text-xs font-bold tracking-tight text-tube-ink dark:text-slate-100">
+                <Award className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                Heritage Passport
+                <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                  {visitedInCurrent}/{stations.length}
+                </span>
+              </span>
+              {passportOpen ? (
+                <ChevronUp className="h-3.5 w-3.5 text-slate-500" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5 text-slate-500" />
+              )}
+            </button>
+
+            {passportOpen && (
+              <div className="mt-2 space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700/80 dark:bg-slate-900/60">
+                <p className="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  Click any station and press <strong>Mark Visited</strong> to stamp your personal offline Heritage Passport ({visitedIds?.size || 0} total saved locally).
+                </p>
+
+                <div className="space-y-1.5">
+                  {lines.map((line) => {
+                    if (line.stationCount === 0) return null;
+                    const lineVisited = (line.stationIds || []).filter((sid) =>
+                      visitedIds?.has(sid)
+                    ).length;
+                    const pct = Math.round((lineVisited / line.stationCount) * 100);
+                    return (
+                      <div key={line.id} className="space-y-0.5">
+                        <div className="flex items-center justify-between text-[10px] font-semibold">
+                          <span className="truncate text-slate-700 dark:text-slate-200">
+                            {line.shortName}
+                          </span>
+                          <span className="font-mono text-slate-500 dark:text-slate-400">
+                            {lineVisited}/{line.stationCount}
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                          <div
+                            className="h-full rounded-full transition-all"
+                            style={{
+                              width: `${pct}%`,
+                              backgroundColor: getLineColor(line.id, isDark),
+                            }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={onExportPassport}
+                    disabled={!visitedIds || visitedIds.size === 0}
+                    className="focus-ring inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  >
+                    <Download className="h-3 w-3" />
+                    Export JSON
+                  </button>
+                  {visitedIds && visitedIds.size > 0 && (
+                    <button
+                      type="button"
+                      onClick={onClearPassport}
+                      className="focus-ring rounded-lg px-2 py-1.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/60"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </div>
             )}
           </div>
 

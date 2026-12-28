@@ -21,6 +21,9 @@ export function TubeMapCanvas({
   hoveredLineId,
   hoveredStation,
   activeJourney,
+  visitedIds,
+  colorblindMode,
+  morphProgress = 0,
   isDark,
   showGrid,
   onHoverLine,
@@ -207,21 +210,24 @@ export function TubeMapCanvas({
           ))}
         </g>
 
-        {/* Octilinear Heritage Lines */}
-        <NetworkLayer
-          lines={layout.lines}
-          enabledLines={enabledLines}
-          hideInactiveLines={hideInactiveLines}
-          hoveredLineId={hoveredLineId}
-          hoveredStationLineIds={hoveredStationLineIds}
-          selectedStationLineIds={selectedStationLineIds}
-          journeyLineIds={activeJourney?.lineIds || null}
-          isDark={isDark}
-          onHoverLine={onHoverLine}
-          onSelectLine={(lineId) => {
-            onHoverLine?.(lineId === hoveredLineId ? null : lineId);
-          }}
-        />
+        {/* Octilinear Heritage Lines (fade smoothly during Beck <-> MapLibre morph) */}
+        <g style={{ opacity: Math.max(0.15, 1 - morphProgress * 0.85) }}>
+          <NetworkLayer
+            lines={layout.lines}
+            enabledLines={enabledLines}
+            hideInactiveLines={hideInactiveLines}
+            hoveredLineId={hoveredLineId}
+            hoveredStationLineIds={hoveredStationLineIds}
+            selectedStationLineIds={selectedStationLineIds}
+            journeyLineIds={activeJourney?.lineIds || null}
+            colorblindMode={colorblindMode}
+            isDark={isDark}
+            onHoverLine={onHoverLine}
+            onSelectLine={(lineId) => {
+              onHoverLine?.(lineId === hoveredLineId ? null : lineId);
+            }}
+          />
+        </g>
 
         {/* Planned Journey Route Highlight Badges (Origin A, Destination B, Transfers) */}
         {activeJourney && (
@@ -279,6 +285,8 @@ export function TubeMapCanvas({
                 isDimmed={isDimmed}
                 isHovered={isHovered}
                 isSelected={isSelected}
+                isVisited={visitedIds?.has(station.listEntry)}
+                morphProgress={morphProgress}
                 isDark={isDark}
                 showLabels={showLabels}
                 onHover={handleStationHover}

@@ -115,9 +115,11 @@ const GeoMapCanvas = forwardRef(function GeoMapCanvas(
     selectedStation,
     activeJourney,
     isDark,
+    isLoadingData,
     onSelectStation,
     onClearSelection,
     onZoomChange,
+    onFetchCurrentBounds,
   },
   ref
 ) {
@@ -157,6 +159,17 @@ const GeoMapCanvas = forwardRef(function GeoMapCanvas(
         zoom: Math.max(mapRef.current.getZoom(), 11.5),
         duration: 750,
       });
+    },
+    getCurrentBbox: () => {
+      const map = mapRef.current;
+      if (!map) return null;
+      const b = map.getBounds();
+      return [
+        Number(b.getWest().toFixed(5)),
+        Number(b.getSouth().toFixed(5)),
+        Number(b.getEast().toFixed(5)),
+        Number(b.getNorth().toFixed(5)),
+      ];
     },
   }));
 
@@ -421,6 +434,31 @@ const GeoMapCanvas = forwardRef(function GeoMapCanvas(
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-tube-cream dark:bg-tube-slate">
       <div ref={containerRef} className="h-full w-full" aria-label="Geographic MapLibre NHLE map" />
+
+      {/* Floating "Fetch NHLE in This Map View" button */}
+      {onFetchCurrentBounds && (
+        <div className="pointer-events-auto fixed bottom-4 left-1/2 z-20 -translate-x-1/2">
+          <button
+            type="button"
+            disabled={isLoadingData}
+            onClick={() => {
+              const map = mapRef.current;
+              if (!map) return;
+              const b = map.getBounds();
+              onFetchCurrentBounds([
+                Number(b.getWest().toFixed(5)),
+                Number(b.getSouth().toFixed(5)),
+                Number(b.getEast().toFixed(5)),
+                Number(b.getNorth().toFixed(5)),
+              ]);
+            }}
+            className="focus-ring flex items-center gap-2 rounded-full border border-emerald-300/90 bg-white/95 px-4 py-2 text-xs font-bold text-emerald-900 shadow-chrome backdrop-blur-md transition hover:bg-emerald-50 disabled:opacity-60 dark:border-emerald-700/80 dark:bg-tube-panel/95 dark:text-emerald-200 dark:shadow-chromeDark dark:hover:bg-emerald-950/80"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            {isLoadingData ? 'Querying Historic England…' : 'Search NHLE in This Map View'}
+          </button>
+        </div>
+      )}
 
       {hoveredStation && (
         <div

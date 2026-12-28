@@ -247,15 +247,61 @@ export function buildHarQueryUrl({
 }
 
 /**
+ * Ray-casting point-in-ring test for spatial interchange merging on live NHLE queries.
+ */
+function pointInRing(lng, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0];
+    const yi = ring[i][1];
+    const xj = ring[j][0];
+    const yj = ring[j][1];
+    const intersect =
+      yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function pointInGeoJsonPolygon(lng, lat, geometry) {
+  if (!geometry || !geometry.coordinates) return false;
+  if (geometry.type === 'Polygon') {
+    const [outer, ...holes] = geometry.coordinates;
+    if (!outer || !pointInRing(lng, lat, outer)) return false;
+    return !holes.some((h) => pointInRing(lng, lat, h));
+  }
+  if (geometry.type === 'MultiPolygon') {
+    return geometry.coordinates.some((poly) => {
+      const [outer, ...holes] = poly;
+      if (!outer || !pointInRing(lng, lat, outer)) return false;
+      return !holes.some((h) => pointInRing(lng, lat, h));
+    });
+  }
+  return false;
+}
+
+/**
  * Fetch live records from Historic England's 2026 Heritage at Risk Register FeatureServer.
+ * Accepts either a preset `bboxId` OR an explicit `customBbox` (`[minLng, minLat, maxLng, maxLat]`).
  */
 export async function fetchLiveHeritageAtRisk({
   bboxId = 'central-london',
+  customBbox = null,
+  customLabel = '',
+  customCounty = 'England',
+  customRegion = 'England',
   keyword = '',
   maxTotal = 55,
   signal,
 } = {}) {
-  const area = NHLE_LIVE_BBOXES.find((b) => b.id === bboxId) || NHLE_LIVE_BBOXES[0];
+  const area = customBbox
+    ? {
+        label: customLabel || 'Current Map View',
+        county: customCounty,
+        region: customRegion,
+        bbox: customBbox,
+      }
+    : NHLE_LIVE_BBOXES.find((b) => b.id === bboxId) || NHLE_LIVE_BBOXES[0];
 
   let data = null;
   let lastErr = null;
@@ -341,16 +387,29 @@ export async function fetchLiveHeritageAtRisk({
 
 /**
  * Fetch live records from Historic England's NHLE FeatureServer across the selected
- * designation layers and bounding box, optionally cross-referencing live 2026 HAR status.
+ * designation layers and bounding box (preset `bboxId` OR explicit `customBbox`),
+ * spatially merging overlapping designations into authentic multi-line interchanges
+ * and cross-referencing live 2026 HAR status.
  */
 export async function fetchLiveNhleFeatureServer({
   bboxId = 'central-london',
+  customBbox = null,
+  customLabel = '',
+  customCounty = 'England',
+  customRegion = 'England',
   layerIds = ['grade-i', 'scheduled-monument', 'park-garden', 'world-heritage'],
   keyword = '',
   maxTotal = 65,
   signal,
 } = {}) {
-  const area = NHLE_LIVE_BBOXES.find((b) => b.id === bboxId) || NHLE_LIVE_BBOXES[0];
+  const area = customBbox
+    ? {
+        label: customLabel || 'Current Map View',
+        county: customCounty,
+        region: customRegion,
+        bbox: customBbox,
+      }
+    : NHLE_LIVE_BBOXES.find((b) => b.id === bboxId) || NHLE_LIVE_BBOXES[0];
   const selectedLayers = NHLE_LIVE_LAYERS.filter((l) => layerIds.includes(l.id));
   if (selectedLayers.length === 0) {
     throw new Error('Select at least one NHLE layer to query.');
@@ -383,6 +442,7 @@ export async function fetchLiveNhleFeatureServer({
   );
 
   const byListEntry = new Map();
+  const polygonEnclosures = []; // { desId, geometry } for spatial point-in-polygon interchange merging
   let succeededLayers = 0;
   let lastError = null;
 
@@ -396,6 +456,9 @@ export async function fetchLiveNhleFeatureServer({
 
     features.forEach((feat, idx) => {
       const props = feat.properties || feat.attributes || {};
+      if (feat.geometry && /Polygon/i.test(feat.geometry.type)) {
+        polygonEnclosures.push({ desId: layerConfig.id, geometry: feat.geometry });
+      }
       const coords = extractCentroid(feat.geometry);
       let lng = coords ? coords[0] : Number(props.Longitude ?? props.lng);
       let lat = coords ? coords[1] : Number(props.Latitude ?? props.lat);
@@ -471,6 +534,25 @@ export async function fetchLiveNhleFeatureServer({
     throw new Error(
       `No NHLE records matched in ${area.label}${keyword ? ` for “${keyword}”` : ''}. Try broadening the area or clearing the keyword.`
     );
+  }
+
+  // Spatial point-in-polygon interchange enrichment:
+  // If a Listed Building or Monument falls inside a returned Park & Garden, Battlefield,
+  // Scheduled Monument, or World Heritage Site polygon, attach that designation so true
+  // multi-designation interchange hubs appear automatically on live queries!
+  if (polygonEnclosures.length > 0) {
+    records = records.map((rec) => {
+      const desSet = new Set(rec.designations);
+      for (let i = 0; i < polygonEnclosures.length; i += 1) {
+        const enc = polygonEnclosures[i];
+        if (desSet.has(enc.desId)) continue;
+        if (pointInGeoJsonPolygon(rec.lng, rec.lat, enc.geometry)) {
+          desSet.add(enc.desId);
+        }
+      }
+      if (desSet.size === rec.designations.length) return rec;
+      return { ...rec, designations: Array.from(desSet) };
+    });
   }
 
   // Non-blocking enrichment: flag any fetched List Entries that appear on the live 2026 HAR Register
