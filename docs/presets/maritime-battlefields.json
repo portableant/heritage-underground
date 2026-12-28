@@ -106,7 +106,7 @@
     "summary": "A 70-gun Royal Navy third-rate ship of the line built at Deptford in 1679 and lost on the Goodwin Sands during the Great Storm of November 1703. Preserved in mobile sand sediments, the wreck yields exceptional maritime artefacts from Queen Anne’s Navy."
   },
   {
-    "listEntry": "1000080",
+    "listEntry": "1000075",
     "name": "Mary Rose Wreck Site",
     "shortName": "Mary Rose Wreck",
     "designations": [
@@ -119,7 +119,7 @@
     "district": "Portsmouth",
     "parish": "Offshore (The Solent)",
     "region": "South East",
-    "ngr": "TA 15931 78781",
+    "ngr": "SZ 63271 96418",
     "lat": 50.7667,
     "lng": -1.1025,
     "atRisk": false,
@@ -394,7 +394,7 @@
     "summary": "The largest battle ever fought in the English Civil Wars, pitting roughly 45,000 combined Parliamentarian and Scottish Covenanter troops against Prince Rupert’s Royalists across the open ditch line west of York, breaking Royalist control of northern England."
   },
   {
-    "listEntry": "1000075",
+    "listEntry": "1000080",
     "name": "Filey Bay Protected Wreck",
     "shortName": "Filey Bay Wreck",
     "designations": [
@@ -407,14 +407,14 @@
     "district": "East Riding of Yorkshire",
     "parish": "Offshore (Flamborough Head)",
     "region": "Yorkshire and the Humber",
-    "ngr": "TA 2580 7040",
+    "ngr": "TA 15931 78781",
     "lat": 54.19169,
     "lng": -0.22469,
     "atRisk": false,
     "summary": "Maritime heritage zone off the dramatic chalk cliffs of Flamborough Head, associated with the celebrated 1779 naval engagement between John Paul Jones’s Bonhomme Richard and HMS Serapis and protected North Sea historic wreck remains."
   },
   {
-    "listEntry": "1000102",
+    "listEntry": "1011362",
     "name": "English Lake District (Castlerigg Stone Circle)",
     "shortName": "Castlerigg & Lakes",
     "designations": [
@@ -428,7 +428,7 @@
     "district": "Cumberland",
     "parish": "St John’s Castlerigg",
     "region": "North West",
-    "ngr": "NY 2917 2362",
+    "ngr": "NY 29065 23599",
     "lat": 54.6037,
     "lng": -3.0981,
     "atRisk": false,

@@ -45,7 +45,7 @@ export const SAMPLE_NHLE_DATA = [
       'Encompassing the medieval Westminster Hall (1097), the Gothic Abbey Church of St Peter, and Charles Barry and Augustus Pugin’s monumental Gothic Revival Houses of Parliament (1840–70), Westminster forms the ceremonial and legislative heart of the United Kingdom beside the tidal River Thames.',
   },
   {
-    listEntry: '1011362',
+    listEntry: '1000102',
     name: 'Royal Botanic Gardens, Kew',
     shortName: 'Kew Gardens',
     designations: ['grade-i', 'park-garden', 'world-heritage'],
@@ -56,7 +56,7 @@ export const SAMPLE_NHLE_DATA = [
     district: 'Richmond upon Thames',
     parish: 'Non-Civil Parish',
     region: 'London',
-    ngr: 'NY 29065 23599',
+    ngr: 'TQ 17903 76184',
     lat: 51.4787,
     lng: -0.2956,
     atRisk: false,
@@ -201,7 +201,7 @@ export const SAMPLE_NHLE_DATA = [
 
   // === SOUTH EAST ===
   {
-    listEntry: '1000094',
+    listEntry: '1000093',
     name: 'Canterbury Cathedral & St Augustine’s Abbey',
     shortName: 'Canterbury Cathedral',
     designations: ['grade-i', 'scheduled-monument', 'world-heritage'],
@@ -212,7 +212,7 @@ export const SAMPLE_NHLE_DATA = [
     district: 'Canterbury',
     parish: 'Non-Civil Parish',
     region: 'South East',
-    ngr: 'SE 29728 69325',
+    ngr: 'TR 15427 57846',
     lat: 51.2798,
     lng: 1.0831,
     atRisk: false,
@@ -259,7 +259,7 @@ export const SAMPLE_NHLE_DATA = [
       'A 70-gun Royal Navy third-rate ship of the line built at Deptford in 1679 and lost on the Goodwin Sands during the Great Storm of November 1703. Preserved in mobile sand sediments, the wreck yields exceptional maritime artefacts from Queen Anne’s Navy.',
   },
   {
-    listEntry: '1000080',
+    listEntry: '1000075',
     name: 'Mary Rose Wreck Site',
     shortName: 'Mary Rose Wreck',
     designations: ['protected-wreck'],
@@ -270,7 +270,7 @@ export const SAMPLE_NHLE_DATA = [
     district: 'Portsmouth',
     parish: 'Offshore (The Solent)',
     region: 'South East',
-    ngr: 'TA 15931 78781',
+    ngr: 'SZ 63271 96418',
     lat: 50.7667,
     lng: -1.1025,
     atRisk: false,
@@ -880,7 +880,7 @@ export const SAMPLE_NHLE_DATA = [
 
   // === YORKSHIRE & THE HUMBER ===
   {
-    listEntry: '1000093',
+    listEntry: '1000094',
     name: 'Studley Royal Park & Fountains Abbey',
     shortName: 'Fountains Abbey',
     designations: ['grade-i', 'scheduled-monument', 'park-garden', 'world-heritage'],
@@ -891,7 +891,7 @@ export const SAMPLE_NHLE_DATA = [
     district: 'North Yorkshire',
     parish: 'Lindrick with Studley Royal',
     region: 'Yorkshire and the Humber',
-    ngr: 'SE 2746 6827',
+    ngr: 'SE 29728 69325',
     lat: 54.1098,
     lng: -1.5818,
     atRisk: false,
@@ -976,7 +976,7 @@ export const SAMPLE_NHLE_DATA = [
       'Boasting the longest country-house facade in England (185 metres), Henry Flitcroft’s grand Palladian East Front conceals an earlier Baroque West Front. Once devastated by post-war coal mining right up to its lawns, it is now undergoing one of Britain’s largest heritage restorations.',
   },
   {
-    listEntry: '1000075',
+    listEntry: '1000080',
     name: 'Filey Bay Protected Wreck',
     shortName: 'Filey Bay Wreck',
     designations: ['protected-wreck'],
@@ -987,7 +987,7 @@ export const SAMPLE_NHLE_DATA = [
     district: 'East Riding of Yorkshire',
     parish: 'Offshore (Flamborough Head)',
     region: 'Yorkshire and the Humber',
-    ngr: 'TA 2580 7040',
+    ngr: 'TA 15931 78781',
     lat: 54.19169,
     lng: -0.22469,
     atRisk: false,
@@ -1016,7 +1016,7 @@ export const SAMPLE_NHLE_DATA = [
       'Pioneered by Sir Bernard Lovell in 1945 and dominated by the 76-metre Grade I steerable parabolic Lovell Telescope (1957), Jodrell Bank is the world’s earliest surviving radio astronomy observatory still in active scientific operation, having tracked Sputnik 1 and Apollo 11.',
   },
   {
-    listEntry: '1000102',
+    listEntry: '1011362',
     name: 'English Lake District (Castlerigg Stone Circle)',
     shortName: 'Castlerigg & Lakes',
     designations: ['scheduled-monument', 'world-heritage'],
@@ -1027,7 +1027,7 @@ export const SAMPLE_NHLE_DATA = [
     district: 'Cumberland',
     parish: 'St John’s Castlerigg',
     region: 'North West',
-    ngr: 'NY 2917 2362',
+    ngr: 'NY 29065 23599',
     lat: 54.6037,
     lng: -3.0981,
     atRisk: false,
