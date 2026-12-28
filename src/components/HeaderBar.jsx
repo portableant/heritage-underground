@@ -56,11 +56,13 @@ export function HeaderBar({
             y="20.4"
             textAnchor="middle"
             fill="#FFFFFF"
+            textRendering="geometricPrecision"
             style={{
               fontSize: '7px',
               fontWeight: 800,
-              letterSpacing: '0.09em',
-              fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+              letterSpacing: '0.08em',
+              fontFamily:
+                '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
             }}
           >
             NHLE

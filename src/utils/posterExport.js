@@ -101,10 +101,8 @@ export function buildPosterSvg({
 <svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">
   <title>NHLE Heritage Underground — ${escapeXml(sourceLabel)}</title>
   <style>
-    .station-label-light { paint-order: stroke; stroke: #FAF8F3; stroke-width: 4.5px; stroke-linejoin: round; stroke-linecap: round; }
-    .station-label-dark { paint-order: stroke; stroke: #0B1220; stroke-width: 4.5px; stroke-linejoin: round; stroke-linecap: round; }
-    text { font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
-    .poster-title { font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-rendering: geometricPrecision; }
+    .poster-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: -0.02em; }
   </style>
 
   <!-- Full-bleed poster paper backdrop -->

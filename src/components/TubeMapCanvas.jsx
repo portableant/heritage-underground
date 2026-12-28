@@ -189,11 +189,13 @@ export function TubeMapCanvas({
                   x={river.labelPos.x}
                   y={river.labelPos.y}
                   fill={riverLabelFill}
+                  textRendering="geometricPrecision"
                   style={{
-                    fontFamily: 'ui-sans-serif, system-ui, -apple-system, sans-serif',
+                    fontFamily:
+                      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
                     fontSize: '10px',
                     fontWeight: 700,
-                    letterSpacing: '0.18em',
+                    letterSpacing: '0.16em',
                     fontStyle: 'italic',
                     userSelect: 'none',
                   }}

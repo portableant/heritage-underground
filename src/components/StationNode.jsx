@@ -25,6 +25,15 @@ export function StationNode({
   const ringStroke = isDark ? '#F8FAFC' : '#122036';
   const ringFill = isDark ? '#0B1220' : '#FFFFFF';
   const labelFill = isDark ? '#F1F5F9' : '#122036';
+  const haloStroke = isDark ? '#0B1220' : '#FAF8F3';
+
+  const labelStyle = {
+    fontFamily:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    fontSize: station.isInterchange ? '12.5px' : '11.5px',
+    fontWeight: station.isInterchange || isHovered || isSelected ? 700 : 600,
+    userSelect: 'none',
+  };
 
   const opacity = !isVisible ? 0.12 : isDimmed ? 0.22 : 1;
   const tickLen = 11.5;
@@ -169,33 +178,43 @@ export function StationNode({
       {/* Expanded invisible hit target for easy touch & mouse clicking */}
       <circle cx={station.x} cy={station.y} r={16} fill="transparent" />
 
-      {/* Station label (humanist sans-serif with crisp halo, collision-avoided) */}
+      {/* Station label: two-pass SVG halo + unstroked foreground prevents variable-font & paint-order breakdown */}
       {showLabels && station.label && (
-        <text
-          x={station.label.x}
-          y={station.label.y}
-          textAnchor={station.label.anchor}
-          fill={labelFill}
-          className={isDark ? 'station-label-dark' : 'station-label-light'}
-          style={{
-            fontFamily:
-              '"Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif',
-            fontSize: station.isInterchange ? '12.5px' : '11.4px',
-            fontWeight: station.isInterchange || isHovered || isSelected ? 700 : 600,
-            letterSpacing: '-0.01em',
-            userSelect: 'none',
-          }}
-        >
-          {station.label.lines.map((lineText, idx) => (
-            <tspan
-              key={idx}
-              x={station.label.x}
-              dy={idx === 0 ? 0 : 13.5}
-            >
-              {lineText}
-            </tspan>
-          ))}
-        </text>
+        <g textRendering="geometricPrecision">
+          <text
+            x={station.label.x}
+            y={station.label.y}
+            textAnchor={station.label.anchor}
+            fill="none"
+            stroke={haloStroke}
+            strokeWidth={3.8}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            strokeMiterlimit={2}
+            aria-hidden="true"
+            style={labelStyle}
+          >
+            {station.label.lines.map((lineText, idx) => (
+              <tspan key={idx} x={station.label.x} dy={idx === 0 ? 0 : 14}>
+                {lineText}
+              </tspan>
+            ))}
+          </text>
+          <text
+            x={station.label.x}
+            y={station.label.y}
+            textAnchor={station.label.anchor}
+            fill={labelFill}
+            stroke="none"
+            style={labelStyle}
+          >
+            {station.label.lines.map((lineText, idx) => (
+              <tspan key={idx} x={station.label.x} dy={idx === 0 ? 0 : 14}>
+                {lineText}
+              </tspan>
+            ))}
+          </text>
+        </g>
       )}
     </g>
   );

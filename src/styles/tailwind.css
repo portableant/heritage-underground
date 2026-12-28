@@ -18,23 +18,6 @@
   }
 }
 
-/* Crisp transit-map text halo so station labels remain legible over subtle grid/rivers */
-.station-label-light {
-  paint-order: stroke;
-  stroke: #FAF8F3;
-  stroke-width: 4.5px;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.station-label-dark {
-  paint-order: stroke;
-  stroke: #0B1220;
-  stroke-width: 4.5px;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
 /* Gentle pulsing Heritage at Risk halo */
 @keyframes riskPulse {
   0%, 100% {
