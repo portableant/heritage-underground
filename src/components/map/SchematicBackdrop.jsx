@@ -11,7 +11,7 @@ export function SchematicBackdrop({ layout, showGrid, palette }) {
     <>
       <defs>
         <pattern id="beck-grid-pattern" width="76" height="76" patternUnits="userSpaceOnUse">
-          <path d="M 76 0 L 0 0 0 76" fill="none" stroke={palette.gridStroke} strokeWidth="1" />
+          <path d="M 76 0 L 0 0 0 76" fill="none" stroke={palette.gridStroke} strokeWidth="2" />
         </pattern>
       </defs>
 

@@ -16,7 +16,7 @@ export function getSchematicPalette(isDark) {
         labelFill: '#F1F5F9',
         selectionStroke: '#38BDF8',
         hoverFill: 'rgba(56, 189, 248, 0.18)',
-        gridStroke: 'rgba(148, 163, 184, 0.07)',
+        gridStroke: 'rgba(148, 163, 184, 0.13)',
         riverStroke: '#173654',
         riverLabelFill: '#4B7AA6',
       }
@@ -28,7 +28,7 @@ export function getSchematicPalette(isDark) {
         labelFill: '#122036',
         selectionStroke: '#003688',
         hoverFill: 'rgba(0, 54, 136, 0.14)',
-        gridStroke: 'rgba(18, 32, 54, 0.055)',
+        gridStroke: 'rgba(18, 32, 54, 0.11)',
         riverStroke: '#CBE6F5',
         riverLabelFill: '#5395BA',
       };
