@@ -2,27 +2,23 @@ import React, { useMemo } from 'react';
 import { Route, ArrowUpDown, X, ArrowRight } from 'lucide-react';
 import { getLineColor } from '../utils/colours.js';
 import { CollapsibleSection } from './ui/CollapsibleSection.jsx';
-import { FORM_LABEL, PANEL_SELECT } from './ui/chromeStyles.js';
+import { FORM_LABEL } from './ui/chromeStyles.js';
+import { SelectDropdown } from './ui/SelectDropdown.jsx';
 
-function StationSelect({ id, label, placeholder, value, stations, onChange }) {
+function StationSelect({ id, label, placeholder, value, options, onChange }) {
   return (
     <div>
       <label htmlFor={id} className={FORM_LABEL}>
         {label}
       </label>
-      <select
+      <SelectDropdown
         id={id}
         value={value || ''}
-        onChange={(e) => onChange?.(e.target.value || null)}
-        className={PANEL_SELECT}
-      >
-        <option value="">{placeholder}</option>
-        {stations.map((s) => (
-          <option key={s.id} value={s.id}>
-            {s.name} ({s.county})
-          </option>
-        ))}
-      </select>
+        placeholder={placeholder}
+        options={options}
+        onChange={(val) => onChange?.(val || null)}
+        variant="panel"
+      />
     </div>
   );
 }
@@ -45,8 +41,16 @@ export function JourneyPlanner({
   onClear,
   onJumpToStation,
 }) {
-  const sortedStations = useMemo(
-    () => [...stations].sort((a, b) => a.name.localeCompare(b.name)),
+  const stationOptions = useMemo(
+    () =>
+      [...stations]
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((s) => ({
+          value: s.id,
+          label: s.name,
+          description: s.county,
+          selectedLabel: `${s.name} (${s.county})`,
+        })),
     [stations]
   );
 
@@ -67,46 +71,44 @@ export function JourneyPlanner({
         )
       }
     >
-      <div className="space-y-1.5">
+      <div className="space-y-2.5">
         <StationSelect
           id="journey-from-select"
           label="Origin Station (A)"
           placeholder="Choose starting heritage site…"
           value={fromId}
-          stations={sortedStations}
+          options={stationOptions}
           onChange={onFromChange}
         />
 
-        <div className="flex items-center justify-end gap-1.5">
-          {hasSelection && (
-            <>
-              <button
-                type="button"
-                onClick={onSwap}
-                title="Swap origin and destination"
-                className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold text-slate-500 hover:bg-slate-200 hover:text-tube-ink dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-              >
-                <ArrowUpDown className="h-3 w-3" />
-                Swap
-              </button>
-              <button
-                type="button"
-                onClick={onClear}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/60"
-              >
-                <X className="h-3 w-3" />
-                Clear
-              </button>
-            </>
-          )}
-        </div>
+        {hasSelection && (
+          <div className="flex items-center justify-end gap-1.5">
+            <button
+              type="button"
+              onClick={onSwap}
+              title="Swap origin and destination"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold text-slate-500 hover:bg-slate-200 hover:text-tube-ink dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              <ArrowUpDown className="h-3 w-3" />
+              Swap
+            </button>
+            <button
+              type="button"
+              onClick={onClear}
+              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/60"
+            >
+              <X className="h-3 w-3" />
+              Clear
+            </button>
+          </div>
+        )}
 
         <StationSelect
           id="journey-to-select"
           label="Destination Station (B)"
           placeholder="Choose destination heritage site…"
           value={toId}
-          stations={sortedStations}
+          options={stationOptions}
           onChange={onToChange}
         />
       </div>

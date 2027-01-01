@@ -16,16 +16,10 @@ export const MICRO_LABEL =
   'block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500';
 
 export const FORM_LABEL =
-  'mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400';
-
-export const RAIL_SELECT =
-  'focus-ring w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-semibold text-tube-ink disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100';
-
-export const PANEL_SELECT =
-  'focus-ring w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-tube-ink dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100';
+  'mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400';
 
 export const PANEL_INPUT =
-  'focus-ring w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-tube-ink placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100';
+  'focus-ring w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-xs text-tube-ink placeholder:text-slate-400 dark:border-slate-700/90 dark:bg-slate-900 dark:text-slate-100';
 
 export const ICON_BTN =
   'focus-ring rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-tube-ink dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white';

@@ -3,10 +3,12 @@ import { Radio, Loader2, Navigation, AlertTriangle } from 'lucide-react';
 import { getLineColor } from '../../utils/colours.js';
 import { NHLE_LIVE_BBOXES, NHLE_LIVE_LAYERS } from '../../utils/historicEnglandApi.js';
 import { CollapsibleSection } from '../ui/CollapsibleSection.jsx';
-import { FORM_LABEL, PANEL_SELECT, PANEL_INPUT } from '../ui/chromeStyles.js';
+import { FORM_LABEL, PANEL_INPUT } from '../ui/chromeStyles.js';
+import { SelectDropdown } from '../ui/SelectDropdown.jsx';
 
 const DEFAULT_LIVE_LAYERS = ['grade-i', 'scheduled-monument', 'park-garden', 'world-heritage'];
-const RADIUS_OPTIONS_KM = [2, 5, 10, 20];
+const RADIUS_OPTIONS = [2, 5, 10, 20].map((km) => ({ value: km, label: `${km} km` }));
+const BBOX_OPTIONS = NHLE_LIVE_BBOXES.map((b) => ({ value: b.id, label: b.label }));
 
 /**
  * Collapsible panel for UK Postcode/Town local tube maps and direct Historic England
@@ -88,18 +90,15 @@ export function LiveNhlePanel({
             placeholder="e.g. YO1 7HH, Bath, SW1A…"
             className={`${PANEL_INPUT} min-w-0 flex-1`}
           />
-          <select
-            aria-label="Search radius"
+          <SelectDropdown
+            ariaLabel="Search radius"
             value={postcodeRadiusKm}
-            onChange={(e) => setPostcodeRadiusKm(Number(e.target.value))}
-            className="focus-ring rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-tube-ink dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-          >
-            {RADIUS_OPTIONS_KM.map((km) => (
-              <option key={km} value={km}>
-                {km} km
-              </option>
-            ))}
-          </select>
+            options={RADIUS_OPTIONS}
+            onChange={(val) => setPostcodeRadiusKm(Number(val))}
+            variant="compact"
+            minMenuWidth={92}
+            className="shrink-0"
+          />
         </div>
         <button
           type="submit"
@@ -131,18 +130,13 @@ export function LiveNhlePanel({
           <label htmlFor="live-bbox-select" className={FORM_LABEL}>
             Area Bounding Box
           </label>
-          <select
+          <SelectDropdown
             id="live-bbox-select"
             value={liveBboxId}
-            onChange={(e) => setLiveBboxId(e.target.value)}
-            className={PANEL_SELECT}
-          >
-            {NHLE_LIVE_BBOXES.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.label}
-              </option>
-            ))}
-          </select>
+            options={BBOX_OPTIONS}
+            onChange={setLiveBboxId}
+            variant="panel"
+          />
         </div>
 
         <div>
