@@ -107,9 +107,6 @@ export function StationNode({
       }
       className="group cursor-pointer outline-none focus-visible:outline-none"
       style={{ opacity, transition: 'opacity 180ms ease' }}
-      onPointerDown={(e) => {
-        if (e.button === 0) e.stopPropagation();
-      }}
       onMouseEnter={(e) => isVisible && onHover?.(station, e)}
       onMouseLeave={() => onLeave?.()}
       onFocus={(e) => isVisible && onHover?.(station, e)}

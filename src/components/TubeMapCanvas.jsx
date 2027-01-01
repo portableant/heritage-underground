@@ -105,8 +105,8 @@ export function TubeMapCanvas({
 
   return (
     <div
-      ref={panZoom.containerRef}
-      className={`relative h-screen w-screen overflow-hidden touch-none ${
+      ref={panZoom.setContainerRef}
+      className={`relative h-screen w-screen overflow-hidden touch-none select-none ${
         panZoom.isDragging ? 'cursor-grabbing' : 'cursor-grab'
       } bg-tube-cream transition-colors duration-200 dark:bg-tube-slate`}
       onMouseMove={handleCanvasMouseMove}
@@ -123,7 +123,7 @@ export function TubeMapCanvas({
         id="nhle-schematic-svg"
         xmlns="http://www.w3.org/2000/svg"
         viewBox={panZoom.viewBoxString}
-        className="block h-full w-full"
+        className="block h-full w-full touch-none"
         role="img"
         aria-labelledby="nhle-map-title nhle-map-desc"
         preserveAspectRatio="xMidYMid meet"

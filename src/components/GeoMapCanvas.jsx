@@ -90,8 +90,13 @@ const GeoMapCanvas = forwardRef(function GeoMapCanvas(
       setStyleLoadedCount((c) => c + 1);
     });
 
+    let lastZoomPct = null;
     map.on('zoom', () => {
-      onZoomChange?.(Math.round((map.getZoom() / 6) * 100));
+      const pct = Math.round((map.getZoom() / 6) * 100);
+      if (pct !== lastZoomPct) {
+        lastZoomPct = pct;
+        onZoomChange?.(pct);
+      }
     });
 
     map.on('mouseenter', 'nhle-stations-dots', () => {
