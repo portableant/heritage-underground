@@ -1,5 +1,6 @@
 import React from 'react';
 import { getLineColor, getLinePattern } from '../utils/colours.js';
+import { SVG_FONT_STACK, getSchematicPalette } from './map/svgTheme.js';
 
 /**
  * Compute an offset terminus badge anchor just beyond the start or end point of a line.
@@ -37,7 +38,7 @@ export function NetworkLayer({
   onHoverLine,
   onSelectLine,
 }) {
-  const casingColor = isDark ? '#0B1220' : '#FAF8F3';
+  const { casing: casingColor } = getSchematicPalette(isDark);
 
   const hasActiveHighlight =
     Boolean(hoveredLineId) ||
@@ -52,32 +53,40 @@ export function NetworkLayer({
         const isEnabled = enabledLines.has(line.id);
         if (!isEnabled && hideInactiveLines) return null;
 
-        const isDirectlyHovered = hoveredLineId === line.id;
-        const isStationHovered = hoveredStationLineIds?.has(line.id);
-        const isJourneyLine = journeyLineIds?.has(line.id);
+        const isEmphasised =
+          hoveredLineId === line.id ||
+          hoveredStationLineIds?.has(line.id) ||
+          journeyLineIds?.has(line.id);
         const isSelectedConnected = selectedStationLineIds?.has(line.id);
-        const isEmphasised = isDirectlyHovered || isStationHovered || isJourneyLine;
 
-        let opacity = 1;
-        if (!isEnabled) {
-          opacity = 0.12;
-        } else if (hasActiveHighlight) {
-          opacity = isEmphasised ? 1 : 0.16;
-        }
+        const opacity = !isEnabled
+          ? 0.12
+          : hasActiveHighlight
+            ? isEmphasised
+              ? 1
+              : 0.16
+            : 1;
 
         const strokeColor = getLineColor(line.id, isDark);
         const strokeWidth = isEmphasised ? 8 : isSelectedConnected ? 6.8 : 5.8;
         const dashPattern = colorblindMode ? getLinePattern(line.id) : '';
         const endCapPos = showTerminusBadges && isEnabled ? terminusAnchor(line.points, true) : null;
 
+        const lineInteractionProps = {
+          className: 'cursor-pointer',
+          onMouseEnter: () => onHoverLine?.(line.id),
+          onMouseLeave: () => onHoverLine?.(null),
+          onClick: (e) => {
+            e.stopPropagation();
+            onSelectLine?.(line.id);
+          },
+        };
+
         return (
           <g
             key={line.id}
             data-line-id={line.id}
-            style={{
-              opacity,
-              transition: 'opacity 180ms ease, stroke-width 180ms ease',
-            }}
+            style={{ opacity, transition: 'opacity 180ms ease, stroke-width 180ms ease' }}
           >
             {/* Background casing gives authentic Harry Beck crisp separation at line crossings */}
             <path
@@ -119,13 +128,7 @@ export function NetworkLayer({
             {endCapPos && line.code && (
               <g
                 transform={`translate(${endCapPos.x.toFixed(1)}, ${endCapPos.y.toFixed(1)})`}
-                className="cursor-pointer"
-                onMouseEnter={() => onHoverLine?.(line.id)}
-                onMouseLeave={() => onHoverLine?.(null)}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSelectLine?.(line.id);
-                }}
+                {...lineInteractionProps}
               >
                 <rect
                   x={-16}
@@ -147,8 +150,7 @@ export function NetworkLayer({
                     fontSize: '8.5px',
                     fontWeight: 800,
                     letterSpacing: '0.04em',
-                    fontFamily:
-                      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+                    fontFamily: SVG_FONT_STACK,
                     userSelect: 'none',
                   }}
                 >
@@ -166,13 +168,7 @@ export function NetworkLayer({
                 strokeWidth={20}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="cursor-pointer"
-                onMouseEnter={() => onHoverLine?.(line.id)}
-                onMouseLeave={() => onHoverLine?.(null)}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSelectLine?.(line.id);
-                }}
+                {...lineInteractionProps}
               >
                 <title>{`${line.name} (${line.stationCount} sites)`}</title>
               </path>

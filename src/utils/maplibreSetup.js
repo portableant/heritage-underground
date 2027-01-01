@@ -13,4 +13,24 @@ if (typeof window !== 'undefined' && workerAssetUrl) {
   maplibregl.setWorkerUrl(resolvedWorkerUrl);
 }
 
+export const MAPLIBRE_STYLES = {
+  light: 'https://tiles.openfreemap.org/styles/positron',
+  dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+};
+
+export function getMapLibreStyle(isDark) {
+  return isDark ? MAPLIBRE_STYLES.dark : MAPLIBRE_STYLES.light;
+}
+
+export function getMapBbox(map) {
+  if (!map) return null;
+  const b = map.getBounds();
+  return [
+    Number(b.getWest().toFixed(5)),
+    Number(b.getSouth().toFixed(5)),
+    Number(b.getEast().toFixed(5)),
+    Number(b.getNorth().toFixed(5)),
+  ];
+}
+
 export { maplibregl };

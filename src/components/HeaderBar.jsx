@@ -9,6 +9,16 @@ import {
   Map as MapIcon,
   Network,
 } from 'lucide-react';
+import { CHROME_SURFACE } from './ui/chromeStyles.js';
+import { SegmentedControl } from './ui/SegmentedControl.jsx';
+import { SVG_FONT_STACK } from './map/svgTheme.js';
+
+const VIEW_MODE_OPTIONS = [
+  { value: 'beck', label: 'Beck', icon: Network, title: 'Harry Beck octilinear schematic map' },
+  { value: 'map', label: 'MapLibre', icon: MapIcon, title: 'Geographic MapLibre vector map' },
+];
+
+const HEADER_ACTION_BTN = `focus-ring flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 ${CHROME_SURFACE}`;
 
 /**
  * Minimal floating transit header with NHLE Underground roundel emblem,
@@ -31,7 +41,7 @@ export function HeaderBar({
   return (
     <header className="pointer-events-none fixed left-3 right-3 top-3 z-20 flex flex-wrap items-center justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
       {/* Brand & Roundel Pill */}
-      <div className="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white/92 px-3 py-2 shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/92 dark:shadow-chromeDark">
+      <div className={`pointer-events-auto flex items-center gap-2.5 px-3 py-2 ${CHROME_SURFACE}`}>
         <button
           type="button"
           onClick={onToggleFilter}
@@ -47,7 +57,7 @@ export function HeaderBar({
           <SlidersHorizontal className="h-4 w-4" />
         </button>
 
-        {/* Authentic London Underground–inspired NHLE Roundel */}
+        {/* Authentic London Underground-inspired NHLE Roundel */}
         <svg viewBox="0 0 44 36" className="h-7 w-9 shrink-0" aria-hidden="true">
           <circle cx="22" cy="18" r="13" fill="none" stroke="#DC241F" strokeWidth="5" />
           <rect x="2" y="13.5" width="40" height="9" rx="2.2" fill="#003688" />
@@ -61,8 +71,7 @@ export function HeaderBar({
               fontSize: '7px',
               fontWeight: 800,
               letterSpacing: '0.08em',
-              fontFamily:
-                '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+              fontFamily: SVG_FONT_STACK,
             }}
           >
             NHLE
@@ -81,50 +90,20 @@ export function HeaderBar({
         </div>
       </div>
 
-      {/* Center / Right Controls: Dual View Toggle, Stats, Search, Share, Upload */}
+      {/* Right Controls: Dual View Toggle, Stats, Search, Share, Upload */}
       <div className="pointer-events-auto flex items-center gap-2">
-        {/* Dual Mode Switcher: Beck Schematic <-> MapLibre Geographic */}
-        <div
-          role="radiogroup"
-          aria-label="Map projection view"
-          className="flex items-center rounded-2xl border border-slate-200/90 bg-white/92 p-1 shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/92 dark:shadow-chromeDark"
-        >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={viewMode === 'beck'}
-            onClick={() => onViewModeChange?.('beck')}
-            title="Harry Beck octilinear schematic map"
-            className={`focus-ring flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
-              viewMode === 'beck'
-                ? 'bg-tube-ink text-white shadow-sm dark:bg-sky-500 dark:text-slate-950'
-                : 'text-slate-600 hover:text-tube-ink dark:text-slate-300 dark:hover:text-white'
-            }`}
-          >
-            <Network className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Beck</span>
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={viewMode === 'map'}
-            onClick={() => onViewModeChange?.('map')}
-            title="Geographic MapLibre vector map"
-            className={`focus-ring flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
-              viewMode === 'map'
-                ? 'bg-tube-ink text-white shadow-sm dark:bg-sky-500 dark:text-slate-950'
-                : 'text-slate-600 hover:text-tube-ink dark:text-slate-300 dark:hover:text-white'
-            }`}
-          >
-            <MapIcon className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">MapLibre</span>
-          </button>
-        </div>
+        <SegmentedControl
+          ariaLabel="Map projection view"
+          value={viewMode}
+          options={VIEW_MODE_OPTIONS}
+          onChange={onViewModeChange}
+          variant="chrome"
+          hideLabelsOnMobile
+        />
 
-        {/* Live stats pill */}
         <div
           aria-label="Live map statistics"
-          className="hidden items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/90 px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/90 dark:text-slate-200 dark:shadow-chromeDark xl:flex"
+          className={`hidden items-center gap-3 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 xl:flex ${CHROME_SURFACE}`}
         >
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -151,12 +130,11 @@ export function HeaderBar({
           )}
         </div>
 
-        {/* Search Trigger */}
         <button
           type="button"
           onClick={onOpenSearch}
           title="Search stations (/ or Ctrl+K)"
-          className="focus-ring flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/92 px-3 py-2 text-xs font-semibold text-slate-600 shadow-chrome backdrop-blur-md transition hover:border-slate-300 hover:text-tube-ink dark:border-slate-700/80 dark:bg-tube-panel/92 dark:text-slate-300 dark:shadow-chromeDark dark:hover:border-slate-600 dark:hover:text-white"
+          className={`focus-ring flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-tube-ink dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white ${CHROME_SURFACE}`}
         >
           <Search className="h-3.5 w-3.5" />
           <span className="hidden md:inline">Search…</span>
@@ -165,24 +143,22 @@ export function HeaderBar({
           </kbd>
         </button>
 
-        {/* Share Deep-Link Button */}
         <button
           type="button"
           onClick={onCopyShareLink}
           title="Copy shareable link to current view & filters"
           aria-label="Copy shareable link"
-          className="focus-ring flex items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white/92 px-2.5 py-2 text-xs font-semibold text-slate-700 shadow-chrome backdrop-blur-md transition hover:bg-slate-50 dark:border-slate-700/80 dark:bg-tube-panel/92 dark:text-slate-200 dark:shadow-chromeDark dark:hover:bg-slate-800"
+          className={HEADER_ACTION_BTN}
         >
           <Share2 className="h-3.5 w-3.5" />
         </button>
 
-        {/* Data Import Trigger */}
         <button
           type="button"
           onClick={onTriggerUpload}
           title="Import NHLE JSON, GeoJSON, or CSV"
           aria-label="Import NHLE data file"
-          className="focus-ring hidden items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white/92 px-3 py-2 text-xs font-semibold text-slate-700 shadow-chrome backdrop-blur-md transition hover:bg-slate-50 dark:border-slate-700/80 dark:bg-tube-panel/92 dark:text-slate-200 dark:shadow-chromeDark dark:hover:bg-slate-800 sm:flex"
+          className={`hidden px-3 sm:flex ${HEADER_ACTION_BTN}`}
         >
           <Upload className="h-3.5 w-3.5" />
           <span className="hidden 2xl:inline">Load NHLE</span>

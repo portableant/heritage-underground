@@ -1,10 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { maplibregl } from '../utils/maplibreSetup.js';
+import { maplibregl, getMapLibreStyle } from '../utils/maplibreSetup.js';
 import { getLineColor } from '../utils/colours.js';
 import { fetchStationStatutoryPolygon } from '../utils/historicEnglandApi.js';
+import { getSchematicPalette } from './map/svgTheme.js';
 
-const LIGHT_STYLE = 'https://tiles.openfreemap.org/styles/positron';
-const DARK_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
+function extendBoundsFromCoords(bounds, arr) {
+  if (!Array.isArray(arr)) return;
+  if (typeof arr[0] === 'number' && typeof arr[1] === 'number') {
+    bounds.extend([arr[0], arr[1]]);
+  } else {
+    arr.forEach((child) => extendBoundsFromCoords(bounds, child));
+  }
+}
 
 /**
  * Compact MapLibre GL JS Geographic Locator embedded inside StationDrawer.
@@ -13,8 +20,6 @@ const DARK_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.
  */
 export default function StationMiniMap({ station, isDark }) {
   const containerRef = useRef(null);
-  const mapRef = useRef(null);
-  const markerRef = useRef(null);
   const [polygonStatus, setPolygonStatus] = useState('idle'); // 'idle' | 'loading' | 'loaded' | 'none'
 
   useEffect(() => {
@@ -22,26 +27,27 @@ export default function StationMiniMap({ station, isDark }) {
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: isDark ? DARK_STYLE : LIGHT_STYLE,
+      style: getMapLibreStyle(isDark),
       center: [station.lng, station.lat],
       zoom: 13.5,
       attributionControl: false,
       interactive: true,
     });
-
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-    mapRef.current = map;
 
     const color = getLineColor(station.primaryLineId, isDark);
+    const { ringFill } = getSchematicPalette(isDark);
     const el = document.createElement('div');
-    el.style.width = '14px';
-    el.style.height = '14px';
-    el.style.borderRadius = '9999px';
-    el.style.background = isDark ? '#0B1220' : '#FFFFFF';
-    el.style.border = `3.5px solid ${color}`;
-    el.style.boxShadow = '0 2px 6px rgba(0,0,0,0.35)';
+    Object.assign(el.style, {
+      width: '14px',
+      height: '14px',
+      borderRadius: '9999px',
+      background: ringFill,
+      border: `3.5px solid ${color}`,
+      boxShadow: '0 2px 6px rgba(0,0,0,0.35)',
+    });
 
-    markerRef.current = new maplibregl.Marker({ element: el })
+    const marker = new maplibregl.Marker({ element: el })
       .setLngLat([station.lng, station.lat])
       .addTo(map);
 
@@ -57,19 +63,13 @@ export default function StationMiniMap({ station, isDark }) {
           id: 'statutory-boundary-fill',
           type: 'fill',
           source: 'statutory-boundary',
-          paint: {
-            'fill-color': color,
-            'fill-opacity': 0.24,
-          },
+          paint: { 'fill-color': color, 'fill-opacity': 0.24 },
         });
         map.addLayer({
           id: 'statutory-boundary-line',
           type: 'line',
           source: 'statutory-boundary',
-          paint: {
-            'line-color': color,
-            'line-width': 2.2,
-          },
+          paint: { 'line-color': color, 'line-width': 2.2 },
         });
       }
 
@@ -78,22 +78,12 @@ export default function StationMiniMap({ station, isDark }) {
         const fc = await fetchStationStatutoryPolygon(station.listEntry, controller.signal);
         if (controller.signal.aborted) return;
 
-        if (fc && fc.features && fc.features.length > 0) {
-          const src = map.getSource('statutory-boundary');
-          if (src) src.setData(fc);
+        if (fc?.features?.length > 0) {
+          map.getSource('statutory-boundary')?.setData(fc);
           setPolygonStatus('loaded');
 
-          // Compute polygon bounding box so the full statutory footprint is framed
           const bounds = new maplibregl.LngLatBounds();
-          const extendCoords = (arr) => {
-            if (!Array.isArray(arr)) return;
-            if (typeof arr[0] === 'number' && typeof arr[1] === 'number') {
-              bounds.extend([arr[0], arr[1]]);
-            } else {
-              arr.forEach(extendCoords);
-            }
-          };
-          fc.features.forEach((f) => extendCoords(f.geometry?.coordinates));
+          fc.features.forEach((f) => extendBoundsFromCoords(bounds, f.geometry?.coordinates));
           if (!bounds.isEmpty()) {
             map.fitBounds(bounds, { padding: 26, maxZoom: 15.5, duration: 500 });
           }
@@ -107,9 +97,8 @@ export default function StationMiniMap({ station, isDark }) {
 
     return () => {
       controller.abort();
-      markerRef.current?.remove();
+      marker.remove();
       map.remove();
-      mapRef.current = null;
     };
   }, [station?.id, isDark]);
 

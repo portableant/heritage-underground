@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Map } from 'lucide-react';
 import { getLineColor, getLinePattern } from '../utils/colours.js';
+import { CHROME_SURFACE } from './ui/chromeStyles.js';
+import { getSchematicPalette } from './map/svgTheme.js';
 
 /**
  * Compact collapsible Harry Beck schematic key (lines, pattern swatches, single ticks,
@@ -16,11 +18,12 @@ export function LegendPanel({
   onToggleLine,
 }) {
   const [collapsed, setCollapsed] = useState(false);
+  const palette = getSchematicPalette(isDark);
 
   return (
     <section
       aria-label="Schematic map legend"
-      className="pointer-events-auto fixed bottom-3 left-3 z-20 hidden max-w-[270px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white/92 shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/92 dark:shadow-chromeDark md:block sm:bottom-4 sm:left-4"
+      className={`pointer-events-auto fixed bottom-3 left-3 z-20 hidden max-w-[270px] overflow-hidden md:block sm:bottom-4 sm:left-4 ${CHROME_SURFACE}`}
     >
       <button
         type="button"
@@ -37,7 +40,6 @@ export function LegendPanel({
 
       {!collapsed && (
         <div className="border-t border-slate-200/70 px-3.5 py-2.5 dark:border-slate-800">
-          {/* Active Lines */}
           <div className="grid grid-cols-1 gap-1">
             {lines.map((line) => {
               const active = enabledLines.has(line.id);
@@ -73,7 +75,7 @@ export function LegendPanel({
                           y1="4"
                           x2="22"
                           y2="4"
-                          stroke={isDark ? '#0B1220' : '#FAF8F3'}
+                          stroke={palette.casing}
                           strokeWidth="1.8"
                           strokeDasharray={dash}
                           strokeLinecap="round"
@@ -90,7 +92,6 @@ export function LegendPanel({
             })}
           </div>
 
-          {/* Schematic Symbol Key */}
           <div className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-slate-200/70 pt-2.5 text-[10px] font-semibold text-slate-600 dark:border-slate-800 dark:text-slate-300">
             <div className="flex items-center gap-1.5">
               <svg viewBox="0 0 22 14" className="h-3.5 w-5 shrink-0" aria-hidden="true">
@@ -106,8 +107,8 @@ export function LegendPanel({
                   cx="11"
                   cy="8"
                   r="5.5"
-                  fill={isDark ? '#0B1220' : '#FFFFFF'}
-                  stroke={isDark ? '#F8FAFC' : '#122036'}
+                  fill={palette.ringFill}
+                  stroke={palette.ringStroke}
                   strokeWidth="2.4"
                 />
                 <circle cx="11" cy="8" r="2" fill="#DC241F" />
@@ -136,7 +137,7 @@ export function LegendPanel({
                 <path
                   d="M 2 9 L 9 9 L 13 5 L 20 5"
                   fill="none"
-                  stroke={isDark ? '#173654' : '#CBE6F5'}
+                  stroke={palette.riverStroke}
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"

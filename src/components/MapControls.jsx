@@ -12,6 +12,21 @@ import {
   X,
   Eye,
 } from 'lucide-react';
+import { CHROME_SURFACE, CHROME_SURFACE_SOLID } from './ui/chromeStyles.js';
+
+const SHORTCUTS = [
+  ['/ or ⌘K', 'Focus station search'],
+  ['+ / -', 'Zoom in / Zoom out'],
+  ['0 or R', 'Fit network to screen'],
+  ['F', 'Toggle filter rail'],
+  ['Esc', 'Close drawer / clear highlight'],
+];
+
+const TOOLBAR_ACTION_BTN =
+  'focus-ring flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800';
+
+const ZOOM_ICON_BTN =
+  'focus-ring rounded-xl p-2 text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800';
 
 /**
  * Floating bottom-right map controls:
@@ -34,14 +49,55 @@ export function MapControls({
 }) {
   const [showShortcuts, setShowShortcuts] = useState(false);
 
+  const exportButtons = [
+    {
+      label: 'SVG',
+      icon: Download,
+      title: 'Download standalone SVG schematic',
+      ariaLabel: 'Export map as SVG',
+      onClick: onExportSvg,
+    },
+    {
+      label: 'PNG',
+      icon: ImageIcon,
+      title: 'Download high-resolution PNG image',
+      ariaLabel: 'Export map as PNG',
+      onClick: onExportPng,
+    },
+  ];
+
+  const toggleButtons = [
+    {
+      icon: Eye,
+      active: colorblindMode,
+      activeClass: 'bg-blue-100 text-blue-800 dark:bg-sky-900/60 dark:text-sky-300',
+      inactiveClass:
+        'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200',
+      title: colorblindMode
+        ? 'Disable colorblind-safe line patterns'
+        : 'Enable colorblind-safe dash/dot line patterns',
+      ariaLabel: 'Toggle colorblind-safe line patterns',
+      onClick: onToggleColorblind,
+    },
+    {
+      icon: Grid3X3,
+      active: showGrid,
+      activeClass: 'bg-slate-100 text-tube-ink dark:bg-slate-800 dark:text-sky-300',
+      inactiveClass:
+        'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200',
+      title: showGrid ? 'Hide drafting grid' : 'Show drafting grid',
+      ariaLabel: 'Toggle drafting grid',
+      onClick: onToggleGrid,
+    },
+  ];
+
   return (
     <div className="pointer-events-none fixed bottom-3 right-3 z-20 flex flex-col items-end gap-2 sm:bottom-4 sm:right-4">
-      {/* Keyboard Shortcuts Reference Popover */}
       {showShortcuts && (
         <div
           role="dialog"
           aria-label="Keyboard shortcuts"
-          className="pointer-events-auto mb-1 w-64 rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 text-xs shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/95 dark:shadow-chromeDark"
+          className={`pointer-events-auto mb-1 w-64 p-3.5 text-xs ${CHROME_SURFACE_SOLID}`}
         >
           <div className="mb-2 flex items-center justify-between">
             <span className="font-display text-sm font-bold tracking-tight text-tube-ink dark:text-slate-100">
@@ -57,13 +113,7 @@ export function MapControls({
             </button>
           </div>
           <ul className="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">
-            {[
-              ['/ or ⌘K', 'Focus station search'],
-              ['+ / -', 'Zoom in / Zoom out'],
-              ['0 or R', 'Fit network to screen'],
-              ['F', 'Toggle filter rail'],
-              ['Esc', 'Close drawer / clear highlight'],
-            ].map(([keys, desc]) => (
+            {SHORTCUTS.map(([keys, desc]) => (
               <li key={keys} className="flex items-center justify-between gap-2">
                 <span>{desc}</span>
                 <kbd className="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
@@ -76,63 +126,36 @@ export function MapControls({
       )}
 
       {/* Export & Display Bar */}
-      <div className="pointer-events-auto flex items-center gap-1 rounded-2xl border border-slate-200/90 bg-white/92 p-1 shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/92 dark:shadow-chromeDark">
-        <button
-          type="button"
-          onClick={onExportSvg}
-          title="Download standalone SVG schematic"
-          aria-label="Export map as SVG"
-          className="focus-ring flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
-          <Download className="h-3.5 w-3.5" />
-          <span>SVG</span>
-        </button>
-        <button
-          type="button"
-          onClick={onExportPng}
-          title="Download high-resolution PNG image"
-          aria-label="Export map as PNG"
-          className="focus-ring flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
-          <ImageIcon className="h-3.5 w-3.5" />
-          <span>PNG</span>
-        </button>
+      <div className={`pointer-events-auto flex items-center gap-1 p-1 ${CHROME_SURFACE}`}>
+        {exportButtons.map(({ label, icon: Icon, title, ariaLabel, onClick }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={onClick}
+            title={title}
+            aria-label={ariaLabel}
+            className={TOOLBAR_ACTION_BTN}
+          >
+            <Icon className="h-3.5 w-3.5" />
+            <span>{label}</span>
+          </button>
+        ))}
 
         <span className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
 
-        <button
-          type="button"
-          onClick={onToggleColorblind}
-          title={
-            colorblindMode
-              ? 'Disable colorblind-safe line patterns'
-              : 'Enable colorblind-safe dash/dot line patterns'
-          }
-          aria-label="Toggle colorblind-safe line patterns"
-          aria-pressed={colorblindMode}
-          className={`focus-ring rounded-xl p-1.5 transition ${
-            colorblindMode
-              ? 'bg-blue-100 text-blue-800 dark:bg-sky-900/60 dark:text-sky-300'
-              : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
-          }`}
-        >
-          <Eye className="h-4 w-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={onToggleGrid}
-          title={showGrid ? 'Hide drafting grid' : 'Show drafting grid'}
-          aria-label="Toggle drafting grid"
-          aria-pressed={showGrid}
-          className={`focus-ring rounded-xl p-1.5 transition ${
-            showGrid
-              ? 'bg-slate-100 text-tube-ink dark:bg-slate-800 dark:text-sky-300'
-              : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
-          }`}
-        >
-          <Grid3X3 className="h-4 w-4" />
-        </button>
+        {toggleButtons.map(({ icon: Icon, active, activeClass, inactiveClass, title, ariaLabel, onClick }) => (
+          <button
+            key={ariaLabel}
+            type="button"
+            onClick={onClick}
+            title={title}
+            aria-label={ariaLabel}
+            aria-pressed={active}
+            className={`focus-ring rounded-xl p-1.5 transition ${active ? activeClass : inactiveClass}`}
+          >
+            <Icon className="h-4 w-4" />
+          </button>
+        ))}
 
         <button
           type="button"
@@ -161,13 +184,13 @@ export function MapControls({
       </div>
 
       {/* Zoom & Fit Controls */}
-      <div className="pointer-events-auto flex items-center gap-1 rounded-2xl border border-slate-200/90 bg-white/92 p-1 shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/92 dark:shadow-chromeDark">
+      <div className={`pointer-events-auto flex items-center gap-1 p-1 ${CHROME_SURFACE}`}>
         <button
           type="button"
           onClick={onZoomOut}
           title="Zoom out (-)"
           aria-label="Zoom out"
-          className="focus-ring rounded-xl p-2 text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+          className={ZOOM_ICON_BTN}
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -184,7 +207,7 @@ export function MapControls({
           onClick={onZoomIn}
           title="Zoom in (+)"
           aria-label="Zoom in"
-          className="focus-ring rounded-xl p-2 text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+          className={ZOOM_ICON_BTN}
         >
           <Plus className="h-4 w-4" />
         </button>
