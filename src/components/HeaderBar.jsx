@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { CHROME_SURFACE } from './ui/chromeStyles.js';
 import { SegmentedControl } from './ui/SegmentedControl.jsx';
-import { SVG_FONT_STACK } from './map/svgTheme.js';
+import { BrandEmblem } from './ui/BrandEmblem.jsx';
 
 const VIEW_MODE_OPTIONS = [
   { value: 'beck', label: 'Beck', icon: Network, title: 'Harry Beck octilinear schematic map' },
@@ -23,8 +23,8 @@ const VIEW_MODE_OPTIONS = [
 const HEADER_ACTION_BTN = `focus-ring flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 ${CHROME_SURFACE}`;
 
 /**
- * Minimal floating transit header with NHLE Underground roundel emblem,
- * Beck Schematic <-> MapLibre Geographic view toggle, live stats pill,
+ * Minimal floating transit header with original octilinear NHLE heritage crest emblem,
+ * Beck Schematic <-> Split <-> MapLibre Geographic view toggle, live stats pill,
  * search trigger, share deep-link button, and Filter Rail toggle.
  */
 export function HeaderBar({
@@ -42,7 +42,7 @@ export function HeaderBar({
 }) {
   return (
     <header className="pointer-events-none fixed left-3 right-3 top-3 z-20 flex flex-wrap items-center justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
-      {/* Brand & Roundel Pill */}
+      {/* Brand & Heritage Crest Pill */}
       <div className={`pointer-events-auto flex items-center gap-2.5 px-3 py-2 ${CHROME_SURFACE}`}>
         <button
           type="button"
@@ -59,26 +59,7 @@ export function HeaderBar({
           <SlidersHorizontal className="h-4 w-4" />
         </button>
 
-        {/* Authentic London Underground-inspired NHLE Roundel */}
-        <svg viewBox="0 0 44 36" className="h-7 w-9 shrink-0" aria-hidden="true">
-          <circle cx="22" cy="18" r="13" fill="none" stroke="#DC241F" strokeWidth="5" />
-          <rect x="2" y="13.5" width="40" height="9" rx="2.2" fill="#003688" />
-          <text
-            x="22"
-            y="20.4"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            textRendering="geometricPrecision"
-            style={{
-              fontSize: '7px',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              fontFamily: SVG_FONT_STACK,
-            }}
-          >
-            NHLE
-          </text>
-        </svg>
+        <BrandEmblem className="h-8 w-8 shrink-0" />
 
         <div className="pr-1 leading-tight">
           <h1 className="font-display text-[15px] font-bold tracking-tight text-tube-ink dark:text-white sm:text-[17px]">

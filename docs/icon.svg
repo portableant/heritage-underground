@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#FAF8F3"/>
-  <circle cx="256" cy="256" r="158" fill="none" stroke="#DC241F" stroke-width="64"/>
-  <rect x="44" y="204" width="424" height="104" rx="24" fill="#003688"/>
-  <text x="256" y="276" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="76" font-weight="800" letter-spacing="8">NHLE</text>
+  <g transform="scale(10.6667)">
+    <rect x="2" y="2" width="44" height="44" rx="11" fill="#122036"/>
+    <rect x="3.2" y="3.2" width="41.6" height="41.6" rx="9.8" fill="none" stroke="#FAF8F3" stroke-opacity="0.16" stroke-width="1.2"/>
+    <path d="M 10 17.2 L 24 8.2 L 38 17.2 Z" fill="#FAF8F3"/>
+    <rect x="9.5" y="18.4" width="29" height="1.9" rx="0.95" fill="#FAF8F3"/>
+    <path d="M 12 21 H 36 V 37.5 H 30.5 V 29 A 6.5 6.5 0 0 0 17.5 29 V 37.5 H 12 Z" fill="#FAF8F3"/>
+    <rect x="9.5" y="38.2" width="29" height="2.2" rx="1.1" fill="#FAF8F3"/>
+    <line x1="6.5" y1="30.5" x2="41.5" y2="30.5" stroke="#122036" stroke-width="5.2" stroke-linecap="round"/>
+    <line x1="7" y1="30.5" x2="41" y2="30.5" stroke="#F59E0B" stroke-width="2.9" stroke-linecap="round"/>
+    <circle cx="24" cy="30.5" r="3.4" fill="#FAF8F3" stroke="#F59E0B" stroke-width="2.2"/>
+  </g>
 </svg>

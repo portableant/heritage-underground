@@ -9,6 +9,7 @@ import path from 'node:path';
 import { SAMPLE_NHLE_DATA } from '../src/utils/sampleNhleData.js';
 import { normaliseNhleRecord } from '../src/utils/nhleSchema.js';
 import { computeBeckSchematic } from '../src/utils/beckRouter.js';
+import { buildBrandEmblemGroupMarkup } from '../src/utils/brandEmblem.js';
 import { DESIGNATION_LINES, getLineColor } from '../src/utils/colours.js';
 
 const recs = SAMPLE_NHLE_DATA.map((r, i) => normaliseNhleRecord(r, i));
@@ -142,12 +143,8 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     <rect x="720" y="0" width="240" height="7" fill="#D49200" />
     <rect x="960" y="0" width="240" height="7" fill="#751056" />
 
-    <!-- Authentic NHLE Underground Roundel Emblem -->
-    <g transform="translate(60, 56)">
-      <circle cx="42" cy="36" r="28" fill="none" stroke="#DC241F" stroke-width="11" />
-      <rect x="2" y="25.5" width="80" height="21" rx="4.5" fill="#003688" />
-      <text x="42" y="40.5" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="800" letter-spacing="1.6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">NHLE</text>
-    </g>
+    <!-- Original Octilinear NHLE Heritage Crest Emblem -->
+    ${buildBrandEmblemGroupMarkup({ x: 60, y: 52, size: 78 })}
 
     <!-- Kicker Badge -->
     <rect x="160" y="75" width="234" height="28" rx="14" fill="#EEF2F9" stroke="#D3DDF0" stroke-width="1.2" />

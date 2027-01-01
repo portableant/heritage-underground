@@ -3,7 +3,7 @@
  *
  * Wraps the live filtered SVG schematic inside a clean A3/A2-proportioned print poster
  * complete with:
- * - Authentic Harry Beck Title Cartouche with NHLE Roundel emblem
+ * - Editorial Title Cartouche with original octilinear NHLE heritage crest emblem
  * - Active dataset, layout mode, and site count subtitle
  * - Crisp North compass indicator
  * - Embedded active Heritage Line & Symbol Key legend
@@ -11,6 +11,7 @@
  */
 
 import { getLineColor } from './colours.js';
+import { buildBrandEmblemGroupMarkup } from './brandEmblem.js';
 
 function escapeXml(str) {
   return String(str || '')
@@ -146,12 +147,8 @@ export function buildPosterSvg({
   <rect x="${framePad}" y="${framePad}" width="${mapW}" height="${headerH}" rx="16" fill="${cardBg}" />
   <line x1="${framePad}" y1="${framePad + headerH}" x2="${framePad + mapW}" y2="${framePad + headerH}" stroke="${border}" stroke-width="1.5" />
 
-  <!-- NHLE Roundel Emblem -->
-  <g transform="translate(${framePad + 28}, ${framePad + 26})">
-    <circle cx="30" cy="30" r="21" fill="none" stroke="#DC241F" stroke-width="8" />
-    <rect x="2" y="22.5" width="56" height="15" rx="3.5" fill="#003688" />
-    <text x="30" y="33.5" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" letter-spacing="1.2">NHLE</text>
-  </g>
+  <!-- Original Octilinear NHLE Heritage Crest Emblem -->
+  ${buildBrandEmblemGroupMarkup({ x: framePad + 28, y: framePad + 26, size: 60 })}
 
   <!-- Title & Live Stats Subtitle -->
   <text x="${framePad + 104}" y="${framePad + 54}" fill="${ink}" font-size="30" font-weight="700" class="poster-title">
