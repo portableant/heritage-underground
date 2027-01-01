@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { getLineColor, RISK_COLORS } from '../utils/colours.js';
 import { SVG_FONT_STACK, getSchematicPalette } from './map/svgTheme.js';
 
@@ -58,7 +58,7 @@ function StationLabel({ label, isInterchange, isEmphasised, palette }) {
  * - Multi-designation / overlapping sites: classic black-bordered white interchange roundel ring
  * - Heritage at Risk: pulsing amber/red halo + distinct hazard diamond outline
  */
-export function StationNode({
+export const StationNode = memo(function StationNode({
   station,
   isVisible,
   isDimmed,
@@ -233,4 +233,4 @@ export function StationNode({
       )}
     </g>
   );
-}
+});

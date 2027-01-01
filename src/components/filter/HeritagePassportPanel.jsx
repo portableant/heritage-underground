@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Award, Download } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { Award, Download, Upload } from 'lucide-react';
 import { getLineColor } from '../../utils/colours.js';
 import { CollapsibleSection } from '../ui/CollapsibleSection.jsx';
 
@@ -13,9 +13,11 @@ export function HeritagePassportPanel({
   visitedIds,
   isDark,
   onExportPassport,
+  onImportPassport,
   onClearPassport,
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const importInputRef = useRef(null);
 
   const visitedInCurrent = useMemo(() => {
     if (!visitedIds || visitedIds.size === 0) return 0;
@@ -71,16 +73,40 @@ export function HeritagePassportPanel({
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-2 pt-1">
+      <input
+        ref={importInputRef}
+        type="file"
+        accept=".json,application/json"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) {
+            onImportPassport?.(file);
+            e.target.value = '';
+          }
+        }}
+      />
+
+      <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1">
         <button
           type="button"
           onClick={onExportPassport}
           disabled={totalSaved === 0}
-          className="focus-ring inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="focus-ring inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
         >
           <Download className="h-3 w-3" />
-          Export JSON
+          Export
         </button>
+        {onImportPassport && (
+          <button
+            type="button"
+            onClick={() => importInputRef.current?.click()}
+            className="focus-ring inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            <Upload className="h-3 w-3" />
+            Import
+          </button>
+        )}
         {totalSaved > 0 && (
           <button
             type="button"

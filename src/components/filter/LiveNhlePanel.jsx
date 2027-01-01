@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Radio, Loader2, Navigation, AlertTriangle } from 'lucide-react';
+import { Radio, Loader2, Navigation, AlertTriangle, LocateFixed } from 'lucide-react';
 import { getLineColor } from '../../utils/colours.js';
 import { NHLE_LIVE_BBOXES, NHLE_LIVE_LAYERS } from '../../utils/historicEnglandApi.js';
 import { CollapsibleSection } from '../ui/CollapsibleSection.jsx';
@@ -20,13 +20,45 @@ export function LiveNhlePanel({
   onFetchLiveNhle,
   onFetchLiveHar,
   onFetchByPostcode,
+  onFetchNearMe,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [postcodeQuery, setPostcodeQuery] = useState('');
   const [postcodeRadiusKm, setPostcodeRadiusKm] = useState(5);
+  const [locating, setLocating] = useState(false);
+  const [geoError, setGeoError] = useState(null);
   const [liveBboxId, setLiveBboxId] = useState('central-london');
   const [liveKeyword, setLiveKeyword] = useState('');
   const [liveLayerIds, setLiveLayerIds] = useState(() => new Set(DEFAULT_LIVE_LAYERS));
+
+  const handleUseMyLocation = () => {
+    setGeoError(null);
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setGeoError('Geolocation is not supported by this browser.');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLocating(false);
+        onFetchNearMe?.({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          radiusKm: postcodeRadiusKm,
+          layerIds: Array.from(liveLayerIds),
+        });
+      },
+      (err) => {
+        setLocating(false);
+        setGeoError(
+          err.code === 1
+            ? 'Location permission denied. Enter a UK postcode instead.'
+            : 'Could not determine your location. Try entering a UK postcode.'
+        );
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+    );
+  };
 
   const toggleLiveLayer = (id) => {
     setLiveLayerIds((prev) => {
@@ -100,23 +132,52 @@ export function LiveNhlePanel({
             className="shrink-0"
           />
         </div>
-        <button
-          type="submit"
-          disabled={isLoadingData || !postcodeQuery.trim()}
-          className="focus-ring flex w-full items-center justify-center gap-1.5 rounded-lg bg-tube-ink px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-        >
-          {isLoadingData ? (
-            <>
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Building Local Map…
-            </>
-          ) : (
-            <>
-              <Navigation className="h-3.5 w-3.5" />
-              Generate Local Tube Map
-            </>
+        <div className="grid grid-cols-1 gap-1.5">
+          <button
+            type="submit"
+            disabled={isLoadingData || !postcodeQuery.trim()}
+            className="focus-ring flex w-full items-center justify-center gap-1.5 rounded-lg bg-tube-ink px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+          >
+            {isLoadingData ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                Building Local Map…
+              </>
+            ) : (
+              <>
+                <Navigation className="h-3.5 w-3.5" />
+                Generate Local Tube Map
+              </>
+            )}
+          </button>
+
+          {onFetchNearMe && (
+            <button
+              type="button"
+              disabled={isLoadingData || locating}
+              onClick={handleUseMyLocation}
+              className="focus-ring flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-300/90 bg-white px-3 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-50 dark:border-emerald-700/70 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-emerald-950/60"
+            >
+              {locating ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  Locating…
+                </>
+              ) : (
+                <>
+                  <LocateFixed className="h-3.5 w-3.5" />
+                  Use My Location ({postcodeRadiusKm} km)
+                </>
+              )}
+            </button>
           )}
-        </button>
+
+          {geoError && (
+            <p className="text-[10.5px] font-medium text-rose-600 dark:text-rose-400">
+              {geoError}
+            </p>
+          )}
+        </div>
       </form>
 
       {/* Preset Bounding Box + Live FeatureServer Form */}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { getLineColor, getLinePattern } from '../utils/colours.js';
 import { SVG_FONT_STACK, getSchematicPalette } from './map/svgTheme.js';
 
@@ -24,7 +24,7 @@ function terminusAnchor(points, atEnd = false) {
  * crisp line casing at crossings, hover corridor highlighting, optional colorblind-safe
  * pattern overlays, and TfL-style terminus badges.
  */
-export function NetworkLayer({
+export const NetworkLayer = memo(function NetworkLayer({
   lines,
   enabledLines,
   hideInactiveLines,
@@ -37,6 +37,7 @@ export function NetworkLayer({
   isDark,
   onHoverLine,
   onSelectLine,
+  onDoubleClickLine,
 }) {
   const { casing: casingColor } = getSchematicPalette(isDark);
 
@@ -79,6 +80,10 @@ export function NetworkLayer({
           onClick: (e) => {
             e.stopPropagation();
             onSelectLine?.(line.id);
+          },
+          onDoubleClick: (e) => {
+            e.stopPropagation();
+            onDoubleClickLine?.(line.id);
           },
         };
 
@@ -178,4 +183,4 @@ export function NetworkLayer({
       })}
     </g>
   );
-}
+});

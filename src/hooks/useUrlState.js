@@ -13,7 +13,14 @@ export function readUrlState() {
   return {
     preset: params.get('preset') || undefined,
     mode: params.get('mode') === 'period' ? 'period' : params.get('mode') === 'designation' ? 'designation' : undefined,
-    view: params.get('view') === 'map' ? 'map' : params.get('view') === 'beck' ? 'beck' : undefined,
+    view:
+      params.get('view') === 'map'
+        ? 'map'
+        : params.get('view') === 'split'
+          ? 'split'
+          : params.get('view') === 'beck'
+            ? 'beck'
+            : undefined,
     theme: params.get('theme') === 'dark' ? 'dark' : params.get('theme') === 'light' ? 'light' : undefined,
     station: params.get('station') || undefined,
     risk: params.get('risk') === '1',

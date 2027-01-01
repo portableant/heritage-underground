@@ -11,6 +11,7 @@ import {
   Keyboard,
   X,
   Eye,
+  Sliders,
 } from 'lucide-react';
 import { CHROME_SURFACE, CHROME_SURFACE_SOLID } from './ui/chromeStyles.js';
 
@@ -46,6 +47,7 @@ export function MapControls({
   onToggleColorblind,
   onExportSvg,
   onExportPng,
+  onOpenPosterStudio,
 }) {
   const [showShortcuts, setShowShortcuts] = useState(false);
 
@@ -140,6 +142,18 @@ export function MapControls({
             <span>{label}</span>
           </button>
         ))}
+
+        {onOpenPosterStudio && (
+          <button
+            type="button"
+            onClick={onOpenPosterStudio}
+            title="Customize poster title, paper size & resolution"
+            aria-label="Open Poster Export Studio"
+            className="focus-ring rounded-xl p-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-tube-ink dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <Sliders className="h-3.5 w-3.5" />
+          </button>
+        )}
 
         <span className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
 

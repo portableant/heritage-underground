@@ -36,6 +36,12 @@
   animation: riskPulse 2.4s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .risk-halo-pulse {
+    animation: none;
+  }
+}
+
 /* Subtle custom scrollbars for drawers & filter rail */
 .tube-scroll::-webkit-scrollbar {
   width: 6px;

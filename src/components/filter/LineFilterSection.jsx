@@ -1,5 +1,5 @@
 import React from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Crosshair } from 'lucide-react';
 import { getLineColor } from '../../utils/colours.js';
 import { SECTION_HEADING } from '../ui/chromeStyles.js';
 
@@ -16,6 +16,7 @@ export function LineFilterSection({
   isDark,
   onToggleLine,
   onSoloLine,
+  onFocusLine,
   onEnableAllLines,
   onDisableAllLines,
   onToggleHideInactive,
@@ -85,7 +86,18 @@ export function LineFilterSection({
                 </span>
               </label>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
+                {line.stationCount > 0 && onFocusLine && (
+                  <button
+                    type="button"
+                    onClick={() => onFocusLine(line.id)}
+                    title={`Zoom to ${line.name}`}
+                    aria-label={`Zoom to ${line.name}`}
+                    className="hidden rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-tube-ink group-hover:inline-flex dark:hover:bg-slate-700 dark:hover:text-white"
+                  >
+                    <Crosshair className="h-3 w-3" />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => onSoloLine(line.id)}

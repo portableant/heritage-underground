@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { X, Layers, Clock } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { CHROME_SURFACE_SOLID, SECTION_HEADING } from './ui/chromeStyles.js';
 import { SegmentedControl } from './ui/SegmentedControl.jsx';
 import { JourneyPlanner } from './JourneyPlanner.jsx';
@@ -36,6 +37,7 @@ export function FilterRail({
   enabledLines,
   onToggleLine,
   onSoloLine,
+  onFocusLine,
   onEnableAllLines,
   onDisableAllLines,
   hideInactiveLines,
@@ -59,6 +61,7 @@ export function FilterRail({
   onFetchLiveNhle,
   onFetchLiveHar,
   onFetchByPostcode,
+  onFetchNearMe,
   onTriggerUpload,
   onResetSample,
   journeyOpen,
@@ -66,14 +69,23 @@ export function FilterRail({
   journeyFromId,
   journeyToId,
   activeJourney,
+  journeyPickingTarget,
   onJourneyFromChange,
   onJourneyToChange,
+  onToggleJourneyPickTarget,
   onJourneySwap,
   onJourneyClear,
+  onExportGpx,
   visitedIds,
   onExportPassport,
+  onImportPassport,
   onClearPassport,
 }) {
+  const railRef = useRef(null);
+  const isMobileOverlay =
+    isOpen && typeof window !== 'undefined' && window.innerWidth < 1024;
+  useFocusTrap(railRef, isMobileOverlay);
+
   if (!isOpen) return null;
 
   return (
@@ -85,6 +97,7 @@ export function FilterRail({
       />
 
       <aside
+        ref={railRef}
         aria-label="Map filters and station search"
         className={`fixed bottom-3 left-3 top-[68px] z-30 flex w-[calc(100vw-24px)] max-w-[336px] flex-col overflow-hidden sm:bottom-4 sm:left-4 sm:top-[76px] ${CHROME_SURFACE_SOLID}`}
       >
@@ -140,6 +153,7 @@ export function FilterRail({
             isDark={isDark}
             onToggleLine={onToggleLine}
             onSoloLine={onSoloLine}
+            onFocusLine={onFocusLine}
             onEnableAllLines={onEnableAllLines}
             onDisableAllLines={onDisableAllLines}
             onToggleHideInactive={onToggleHideInactive}
@@ -166,12 +180,15 @@ export function FilterRail({
             fromId={journeyFromId}
             toId={journeyToId}
             journey={activeJourney}
+            pickingTarget={journeyPickingTarget}
             isDark={isDark}
             onFromChange={onJourneyFromChange}
             onToChange={onJourneyToChange}
+            onTogglePickTarget={onToggleJourneyPickTarget}
             onSwap={onJourneySwap}
             onClear={onJourneyClear}
             onJumpToStation={onJumpToStation}
+            onExportGpx={onExportGpx}
           />
 
           <PresetPackSelect
@@ -186,6 +203,7 @@ export function FilterRail({
             onFetchLiveNhle={onFetchLiveNhle}
             onFetchLiveHar={onFetchLiveHar}
             onFetchByPostcode={onFetchByPostcode}
+            onFetchNearMe={onFetchNearMe}
           />
 
           <HeritagePassportPanel
@@ -194,6 +212,7 @@ export function FilterRail({
             visitedIds={visitedIds}
             isDark={isDark}
             onExportPassport={onExportPassport}
+            onImportPassport={onImportPassport}
             onClearPassport={onClearPassport}
           />
 

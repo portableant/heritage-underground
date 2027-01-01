@@ -60,6 +60,9 @@ const GeoMapCanvas = forwardRef(function GeoMapCanvas(
       const visible = layout.stations.filter((s) => visibleStationIds.has(s.id));
       fitToStations(visible.length > 0 ? visible : layout.stations, true);
     },
+    fitToStations: (stationsSubset) => {
+      if (stationsSubset?.length > 0) fitToStations(stationsSubset, true);
+    },
     flyToStation: (station) => {
       if (!station || !mapRef.current) return;
       mapRef.current.flyTo({

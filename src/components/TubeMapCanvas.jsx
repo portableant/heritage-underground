@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { NetworkLayer } from './NetworkLayer.jsx';
 import { StationNode } from './StationNode.jsx';
 import { getSchematicPalette } from './map/svgTheme.js';
@@ -35,14 +35,28 @@ export function TubeMapCanvas({
   onHoverStation,
   onSelectStation,
   onDoubleClickStation,
+  onFocusLine,
   onClearSelection,
   onDropFile,
 }) {
   const [isDragOver, setIsDragOver] = useState(false);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
-  const hoveredStationLineIds = hoveredStation ? new Set(hoveredStation.activeLineIds) : null;
-  const selectedStationLineIds = selectedStation ? new Set(selectedStation.activeLineIds) : null;
+  const hoveredStationLineIds = useMemo(
+    () => (hoveredStation ? new Set(hoveredStation.activeLineIds) : null),
+    [hoveredStation]
+  );
+  const selectedStationLineIds = useMemo(
+    () => (selectedStation ? new Set(selectedStation.activeLineIds) : null),
+    [selectedStation]
+  );
+  const palette = useMemo(() => getSchematicPalette(isDark), [isDark]);
+
+  const handleStationLeave = useCallback(() => onHoverStation?.(null), [onHoverStation]);
+  const handleSelectLine = useCallback(
+    (lineId) => onHoverLine?.(lineId === hoveredLineId ? null : lineId),
+    [onHoverLine, hoveredLineId]
+  );
 
   const handleStationHover = useCallback(
     (station, event) => {
@@ -86,7 +100,6 @@ export function TubeMapCanvas({
   const hasHighlight =
     Boolean(hoveredLineId) || Boolean(hoveredStation) || Boolean(activeJourney);
   const showLabels = panZoom.zoomPercent >= 55;
-  const palette = getSchematicPalette(isDark);
 
   const isStationDimmed = (station, isVisible, isHovered) => {
     if (!hasHighlight || !isVisible) return false;
@@ -152,7 +165,8 @@ export function TubeMapCanvas({
             colorblindMode={colorblindMode}
             isDark={isDark}
             onHoverLine={onHoverLine}
-            onSelectLine={(lineId) => onHoverLine?.(lineId === hoveredLineId ? null : lineId)}
+            onSelectLine={handleSelectLine}
+            onDoubleClickLine={onFocusLine}
           />
         </g>
 
@@ -180,7 +194,7 @@ export function TubeMapCanvas({
                 isDark={isDark}
                 showLabels={showLabels}
                 onHover={handleStationHover}
-                onLeave={() => onHoverStation?.(null)}
+                onLeave={handleStationLeave}
                 onSelect={onSelectStation}
                 onDoubleClick={onDoubleClickStation}
               />

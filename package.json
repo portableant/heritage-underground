@@ -13,6 +13,7 @@
     "build": "vite build",
     "build:docs": "vite build",
     "preview": "vite preview --outDir docs",
+    "test": "node --test tests/*.test.js",
     "prepare-nhle": "node scripts/prepare-nhle.js",
     "build:presets": "node scripts/build-presets.js",
     "build:og": "node scripts/generate-og-image.js",

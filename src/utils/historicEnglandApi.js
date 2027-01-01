@@ -7,6 +7,7 @@
  * - HAR 2026: Historic England Heritage at Risk Register 2026 points/FeatureServer/0
  */
 
+import { createSessionCache } from './sessionCache.js';
 import { normaliseNhleRecord, osgbToWgs84 } from './nhleSchema.js';
 
 export const ARCGIS_ORG_BASE =
@@ -598,7 +599,7 @@ export async function fetchLiveNhleFeatureServer({
   };
 }
 
-const polygonCache = new Map();
+const polygonCache = createSessionCache('statutory-polygon', 60);
 
 /**
  * Fetch Historic England's official statutory polygon footprint for a given NHLE List Entry Number.
@@ -609,7 +610,8 @@ export async function fetchStationStatutoryPolygon(listEntry, signal) {
   const num = Number(listEntry);
   if (!Number.isFinite(num)) return null;
   const cacheKey = String(num);
-  if (polygonCache.has(cacheKey)) return polygonCache.get(cacheKey);
+  const cached = polygonCache.get(cacheKey);
+  if (cached.hit) return cached.value;
 
   const polygonLayers = [6, 7, 10, 8, 9, 3];
   const results = await Promise.allSettled(

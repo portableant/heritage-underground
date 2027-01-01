@@ -1,21 +1,44 @@
 import React, { useMemo } from 'react';
-import { Route, ArrowUpDown, X, ArrowRight } from 'lucide-react';
+import { Route, ArrowUpDown, X, ArrowRight, Download, ExternalLink, Crosshair } from 'lucide-react';
 import { getLineColor } from '../utils/colours.js';
+import {
+  downloadJourneyGpx,
+  buildGoogleMapsJourneyUrl,
+} from '../utils/itineraryExport.js';
 import { CollapsibleSection } from './ui/CollapsibleSection.jsx';
 import { FORM_LABEL } from './ui/chromeStyles.js';
 import { SelectDropdown } from './ui/SelectDropdown.jsx';
 
-function StationSelect({ id, label, placeholder, value, options, onChange }) {
+function StationSelect({ id, label, placeholder, value, options, isPicking, onTogglePick, onChange }) {
   return (
     <div>
-      <label htmlFor={id} className={FORM_LABEL}>
-        {label}
-      </label>
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <label htmlFor={id} className={`${FORM_LABEL} mb-0`}>
+          {label}
+        </label>
+        {onTogglePick && (
+          <button
+            type="button"
+            onClick={onTogglePick}
+            title={isPicking ? 'Cancel picking on map' : `Click a station on the map to set ${label}`}
+            className={`focus-ring inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold transition ${
+              isPicking
+                ? 'bg-indigo-600 text-white dark:bg-indigo-400 dark:text-slate-950'
+                : 'text-indigo-700 hover:bg-indigo-100/80 dark:text-indigo-300 dark:hover:bg-indigo-950/70'
+            }`}
+          >
+            <Crosshair className="h-2.5 w-2.5" />
+            {isPicking ? 'Picking…' : 'Pick on map'}
+          </button>
+        )}
+      </div>
       <SelectDropdown
         id={id}
         value={value || ''}
         placeholder={placeholder}
         options={options}
+        searchable
+        searchPlaceholder="Filter heritage stations…"
         onChange={(val) => onChange?.(val || null)}
         variant="panel"
       />
@@ -34,12 +57,15 @@ export function JourneyPlanner({
   fromId,
   toId,
   journey,
+  pickingTarget,
   isDark,
   onFromChange,
   onToChange,
+  onTogglePickTarget,
   onSwap,
   onClear,
   onJumpToStation,
+  onExportGpx,
 }) {
   const stationOptions = useMemo(
     () =>
@@ -78,6 +104,8 @@ export function JourneyPlanner({
           placeholder="Choose starting heritage site…"
           value={fromId}
           options={stationOptions}
+          isPicking={pickingTarget === 'from'}
+          onTogglePick={onTogglePickTarget ? () => onTogglePickTarget('from') : undefined}
           onChange={onFromChange}
         />
 
@@ -109,6 +137,8 @@ export function JourneyPlanner({
           placeholder="Choose destination heritage site…"
           value={toId}
           options={stationOptions}
+          isPicking={pickingTarget === 'to'}
+          onTogglePick={onTogglePickTarget ? () => onTogglePickTarget('to') : undefined}
           onChange={onToChange}
         />
       </div>
@@ -173,6 +203,29 @@ export function JourneyPlanner({
                 </li>
               ))}
             </ol>
+
+            {/* Real-world Itinerary Export: GPX & Google Maps Multi-Stop */}
+            <div className="grid grid-cols-2 gap-1.5 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  if (downloadJourneyGpx(journey)) onExportGpx?.();
+                }}
+                className="focus-ring inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[10.5px] font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <Download className="h-3 w-3" />
+                Export GPX
+              </button>
+              <a
+                href={buildGoogleMapsJourneyUrl(journey) || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring inline-flex items-center justify-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-1.5 text-[10.5px] font-bold text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 dark:hover:bg-indigo-950"
+              >
+                Google Maps
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
         ) : (
           <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">

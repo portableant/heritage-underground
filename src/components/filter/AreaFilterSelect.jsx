@@ -42,6 +42,8 @@ export function AreaFilterSelect({ selectedArea, onSelectedAreaChange, facets })
         onChange={onSelectedAreaChange}
         options={ALL_OPTION}
         groups={groups}
+        searchable
+        searchPlaceholder="Filter regions, counties…"
         variant="rail"
       />
     </div>

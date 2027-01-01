@@ -245,7 +245,11 @@ export function normaliseNhleRecord(raw, index = 0) {
   ).trim();
 
   const dateText = String(raw.dateText ?? raw.ListDate ?? raw.date ?? raw.Date ?? '').trim();
-  const period = normalisePeriod(raw.period ?? raw.Period ?? raw.era, dateText);
+  const rawSummary = String(
+    raw.summary ?? raw.Summary ?? raw.description ?? raw.Description ?? ''
+  ).trim();
+  const rawPeriodInput = raw.period ?? raw.Period ?? raw.era;
+  const period = normalisePeriod(rawPeriodInput, dateText || (rawPeriodInput ? '' : `${name} ${rawSummary}`));
 
   let lat = Number(raw.lat ?? raw.latitude ?? raw.Latitude ?? raw.LAT);
   let lng = Number(raw.lng ?? raw.lon ?? raw.longitude ?? raw.Longitude ?? raw.LNG);

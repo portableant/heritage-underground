@@ -8,7 +8,9 @@
  * Results are cached in memory per List Entry Number so re-opening a station is instant.
  */
 
-const mediaCache = new Map();
+import { createSessionCache } from './sessionCache.js';
+
+const mediaCache = createSessionCache('station-media', 120);
 
 function buildCommonsThumbUrl(fileTitle, width = 640) {
   const cleanName = String(fileTitle || '')
@@ -95,8 +97,9 @@ async function queryWikipediaFallback(siteName, signal) {
 export async function fetchStationMedia(station, signal) {
   if (!station) return null;
   const cacheKey = `${station.listEntry}::${station.name}`;
-  if (mediaCache.has(cacheKey)) {
-    return mediaCache.get(cacheKey);
+  const cached = mediaCache.get(cacheKey);
+  if (cached.hit) {
+    return cached.value;
   }
 
   let result = null;

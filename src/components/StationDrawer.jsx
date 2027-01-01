@@ -18,6 +18,7 @@ import { LineBadge } from './ui/LineBadge.jsx';
 import { StationMediaFigure } from './drawer/StationMediaFigure.jsx';
 import { StationMetadataGrid } from './drawer/StationMetadataGrid.jsx';
 import { StationConnectionsList } from './drawer/StationConnectionsList.jsx';
+import { StationVisitNotes } from './drawer/StationVisitNotes.jsx';
 
 const StationMiniMap = lazy(() => import('./StationMiniMap.jsx'));
 
@@ -32,7 +33,9 @@ export function StationDrawer({
   station,
   isDark,
   isVisited,
+  visitMeta,
   onToggleVisited,
+  onUpdateVisitMeta,
   onClose,
   onSelectStation,
   onZoomToStation,
@@ -83,6 +86,16 @@ export function StationDrawer({
       className="fixed bottom-0 left-0 right-0 z-30 flex max-h-[82vh] flex-col overflow-hidden rounded-t-2xl border-t border-slate-200/90 bg-white/97 shadow-chrome backdrop-blur-md dark:border-slate-700/80 dark:bg-tube-panel/97 dark:shadow-chromeDark sm:bottom-4 sm:left-auto sm:right-4 sm:top-[76px] sm:max-h-none sm:w-[404px] sm:rounded-2xl sm:border"
     >
       <div className="h-1.5 w-full shrink-0" style={{ backgroundColor: primaryColor }} />
+
+      {/* Mobile bottom-sheet dismiss handle */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Dismiss station drawer"
+        className="flex w-full justify-center py-1.5 sm:hidden"
+      >
+        <span className="h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600" />
+      </button>
 
       <div className="flex items-start justify-between gap-2 border-b border-slate-200/80 px-5 py-3.5 dark:border-slate-800">
         <div className="min-w-0">
@@ -239,6 +252,14 @@ export function StationDrawer({
             </a>
           </div>
         </div>
+
+        {isVisited && (
+          <StationVisitNotes
+            listEntry={station.listEntry}
+            visitMeta={visitMeta}
+            onUpdateVisitMeta={onUpdateVisitMeta}
+          />
+        )}
 
         <StationConnectionsList
           connections={station.connections}

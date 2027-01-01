@@ -267,6 +267,18 @@ export function usePanZoom({
     zoomAtClientPoint(1 / 1.35, rect.left + rect.width / 2, rect.top + rect.height / 2, true);
   }, [zoomAtClientPoint]);
 
+  const panToPoint = useCallback(
+    (svgX, svgY) => {
+      cancelAnimation();
+      setViewBox((prev) => ({
+        ...prev,
+        x: svgX - prev.w / 2,
+        y: svgY - prev.h / 2,
+      }));
+    },
+    [cancelAnimation]
+  );
+
   const zoomToPoint = useCallback(
     (svgX, svgY, targetZoom = 2.15) => {
       const aspect = getAspectRatio();
@@ -541,6 +553,7 @@ export function usePanZoom({
     isDragging,
     zoomIn,
     zoomOut,
+    panToPoint,
     zoomToPoint,
     fitToBounds,
     bind: {

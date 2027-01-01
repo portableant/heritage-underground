@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { UploadCloud } from 'lucide-react';
 import { SVG_FONT_STACK } from './svgTheme.js';
 
@@ -6,7 +6,7 @@ import { SVG_FONT_STACK } from './svgTheme.js';
  * SVG drafting grid, backdrop fill, and stylized rivers (Thames, Severn, Humber)
  * for the Harry Beck schematic canvas.
  */
-export function SchematicBackdrop({ layout, showGrid, palette }) {
+export const SchematicBackdrop = memo(function SchematicBackdrop({ layout, showGrid, palette }) {
   return (
     <>
       <defs>
@@ -69,12 +69,12 @@ export function SchematicBackdrop({ layout, showGrid, palette }) {
       </g>
     </>
   );
-}
+});
 
 /**
  * Origin (A) and Destination (B) route pin badges on the schematic canvas.
  */
-export function JourneyEndpointPins({ activeJourney }) {
+export const JourneyEndpointPins = memo(function JourneyEndpointPins({ activeJourney }) {
   if (!activeJourney) return null;
 
   const pins = [
@@ -102,7 +102,7 @@ export function JourneyEndpointPins({ activeJourney }) {
       )}
     </g>
   );
-}
+});
 
 /**
  * Full-screen dropzone overlay shown when dragging an NHLE JSON/GeoJSON/CSV file onto the canvas.

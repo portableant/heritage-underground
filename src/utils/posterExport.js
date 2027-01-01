@@ -21,6 +21,12 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+const PAPER_RATIOS = {
+  auto: null,
+  'a3-landscape': 420 / 297,
+  'a2-portrait': 420 / 594,
+};
+
 /**
  * Build a complete, print-ready standalone SVG poster document.
  */
@@ -32,18 +38,38 @@ export function buildPosterSvg({
   sourceLabel,
   stats,
   isDark,
+  customTitle = 'NHLE Heritage Underground',
+  paperFormat = 'auto',
+  includeLegend = true,
+  includeGrid = true,
 }) {
   if (!svgEl || !layout) return null;
 
   const b = layout.bounds;
-  const mapW = Math.max(960, Math.round(b.maxX - b.minX + 100));
-  const mapH = Math.max(680, Math.round(b.maxY - b.minY + 100));
+  const rawW = Math.max(960, Math.round(b.maxX - b.minX + 100));
+  const rawH = Math.max(680, Math.round(b.maxY - b.minY + 100));
 
   const headerH = 112;
-  const footerH = 128;
+  const footerH = includeLegend ? 128 : 44;
   const framePad = 28;
+
+  let mapW = rawW;
+  let mapH = rawH;
+  const targetRatio = PAPER_RATIOS[paperFormat] || null;
+  if (targetRatio) {
+    const outerOverheadH = headerH + footerH + framePad * 2;
+    const outerOverheadW = framePad * 2;
+    const currentRatio = (mapW + outerOverheadW) / (mapH + outerOverheadH);
+    if (currentRatio < targetRatio) {
+      mapW = Math.round(targetRatio * (mapH + outerOverheadH) - outerOverheadW);
+    } else {
+      mapH = Math.round((mapW + outerOverheadW) / targetRatio - outerOverheadH);
+    }
+  }
+
   const totalW = mapW + framePad * 2;
   const totalH = headerH + mapH + footerH + framePad * 2;
+  const posterTitle = (customTitle || 'NHLE Heritage Underground').trim();
 
   const bg = isDark ? '#0B1220' : '#FAF8F3';
   const cardBg = isDark ? '#121B2E' : '#FFFFFF';
@@ -55,13 +81,18 @@ export function buildPosterSvg({
   const clone = svgEl.cloneNode(true);
   clone.removeAttribute('class');
   clone.removeAttribute('id');
+  if (!includeGrid) {
+    const gridRect = clone.querySelector('rect[fill="url(#beck-grid-pattern)"]');
+    if (gridRect) gridRect.remove();
+  }
   clone.setAttribute('x', String(framePad));
   clone.setAttribute('y', String(framePad + headerH));
   clone.setAttribute('width', String(mapW));
   clone.setAttribute('height', String(mapH));
+  clone.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   clone.setAttribute(
     'viewBox',
-    `${(b.minX - 50).toFixed(1)} ${(b.minY - 50).toFixed(1)} ${mapW} ${mapH}`
+    `${(b.minX - 50).toFixed(1)} ${(b.minY - 50).toFixed(1)} ${rawW} ${rawH}`
   );
 
   const serializer = new XMLSerializer();
@@ -124,7 +155,7 @@ export function buildPosterSvg({
 
   <!-- Title & Live Stats Subtitle -->
   <text x="${framePad + 104}" y="${framePad + 54}" fill="${ink}" font-size="30" font-weight="700" class="poster-title">
-    NHLE Heritage Underground
+    ${escapeXml(posterTitle)}
   </text>
   <text x="${framePad + 104}" y="${framePad + 82}" fill="${muted}" font-size="13.5" font-weight="600">
     ${escapeXml(sourceLabel)} · Grouped ${mode === 'period' ? 'by Historical Period' : 'by Statutory Designation'} · ${stats.visibleStations} sites · ${stats.interchanges} interchanges${stats.atRisk > 0 ? ` · ${stats.atRisk} Heritage at Risk` : ''}
@@ -145,9 +176,11 @@ export function buildPosterSvg({
   <rect x="${framePad}" y="${framePad + headerH + mapH}" width="${mapW}" height="${footerH}" rx="0" fill="${cardBg}" />
   <line x1="${framePad}" y1="${framePad + headerH + mapH}" x2="${framePad + mapW}" y2="${framePad + headerH + mapH}" stroke="${border}" stroke-width="1.5" />
 
-  ${legendItemsMarkup}
+  ${includeLegend ? legendItemsMarkup : ''}
 
-  <!-- Schematic Symbol Key -->
+  ${
+    includeLegend
+      ? `<!-- Schematic Symbol Key -->
   <g transform="translate(${symX}, ${symY})">
     <line x1="0" y1="6" x2="22" y2="6" stroke="#003688" stroke-width="4" stroke-linecap="round" />
     <line x1="11" y1="6" x2="11" y2="-3" stroke="#003688" stroke-width="4" stroke-linecap="round" />
@@ -161,7 +194,9 @@ export function buildPosterSvg({
     <rect x="4" y="47" width="14" height="14" rx="2" fill="none" stroke="#DC2626" stroke-width="2" transform="rotate(45 11 54)" />
     <circle cx="11" cy="54" r="3" fill="#D97706" />
     <text x="30" y="58" fill="${ink}" font-size="11.5" font-weight="700">Heritage at Risk</text>
-  </g>
+  </g>`
+      : ''
+  }
 
   <!-- Historic England OGL v3.0 Attribution -->
   <text x="${framePad + 24}" y="${framePad + headerH + mapH + footerH - 14}" fill="${muted}" font-size="10.5" font-weight="500">

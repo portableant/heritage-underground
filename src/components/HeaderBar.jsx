@@ -8,6 +8,7 @@ import {
   Share2,
   Map as MapIcon,
   Network,
+  Columns2,
 } from 'lucide-react';
 import { CHROME_SURFACE } from './ui/chromeStyles.js';
 import { SegmentedControl } from './ui/SegmentedControl.jsx';
@@ -15,6 +16,7 @@ import { SVG_FONT_STACK } from './map/svgTheme.js';
 
 const VIEW_MODE_OPTIONS = [
   { value: 'beck', label: 'Beck', icon: Network, title: 'Harry Beck octilinear schematic map' },
+  { value: 'split', label: 'Split', icon: Columns2, title: 'Side-by-side Beck vs. MapLibre curtain compare' },
   { value: 'map', label: 'MapLibre', icon: MapIcon, title: 'Geographic MapLibre vector map' },
 ];
 
