@@ -110,3 +110,42 @@ test('computeBeckSchematic separates overlapping parallel corridors and avoids l
     }
   }
 });
+
+test('computeBeckSchematic preserves relative geographic N/S and E/W ordering', () => {
+  const layout = computeBeckSchematic(sampleRecords, 'designation');
+  const lats = layout.stations.map((s) => s.lat);
+  const lngs = layout.stations.map((s) => s.lng);
+  const latSpan = Math.max(...lats) - Math.min(...lats);
+  const lngSpan = Math.max(...lngs) - Math.min(...lngs);
+
+  const battersea = layout.stations.find((s) => s.name.toLowerCase().includes('battersea'));
+  assert.ok(battersea, 'Expected Battersea station in sample dataset');
+
+  for (const other of layout.stations) {
+    if (other.id === battersea.id) continue;
+    if (other.lat < battersea.lat - 0.01) {
+      assert.ok(
+        other.gy >= battersea.gy,
+        `Expected ${other.name} (south of Battersea) not to sit above Battersea`
+      );
+    }
+  }
+
+  let nsInversions = 0;
+  let ewInversions = 0;
+  for (let i = 0; i < layout.stations.length; i += 1) {
+    for (let j = i + 1; j < layout.stations.length; j += 1) {
+      const a = layout.stations[i];
+      const b = layout.stations[j];
+      if (Math.abs(a.lat - b.lat) > latSpan * 0.01) {
+        if ((a.lat > b.lat && a.gy > b.gy) || (a.lat < b.lat && a.gy < b.gy)) nsInversions += 1;
+      }
+      if (Math.abs(a.lng - b.lng) > lngSpan * 0.01) {
+        if ((a.lng > b.lng && a.gx < b.gx) || (a.lng < b.lng && a.gx > b.gx)) ewInversions += 1;
+      }
+    }
+  }
+
+  assert.equal(nsInversions, 0, `Expected zero significant N/S inversions, got ${nsInversions}`);
+  assert.equal(ewInversions, 0, `Expected zero significant E/W inversions, got ${ewInversions}`);
+});
