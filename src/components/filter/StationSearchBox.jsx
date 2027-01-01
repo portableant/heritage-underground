@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
 import { getLineColor } from '../../utils/colours.js';
 import { SECTION_HEADING } from '../ui/chromeStyles.js';
@@ -8,12 +8,12 @@ import { SECTION_HEADING } from '../ui/chromeStyles.js';
  */
 export function StationSearchBox({
   searchInputRef,
-  searchQuery,
-  onSearchChange,
   stations,
   isDark,
   onJumpToStation,
 }) {
+  const [searchQuery, setSearchQuery] = useState('');
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
@@ -42,7 +42,7 @@ export function StationSearchBox({
           id="nhle-station-search"
           type="text"
           value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
+          onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Name, NHLE #, county, parish…"
           autoComplete="off"
           className="focus-ring w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-8 pr-8 text-xs font-medium text-tube-ink placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-500"
@@ -50,7 +50,7 @@ export function StationSearchBox({
         {searchQuery && (
           <button
             type="button"
-            onClick={() => onSearchChange('')}
+            onClick={() => setSearchQuery('')}
             aria-label="Clear search"
             className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
           >
@@ -73,7 +73,7 @@ export function StationSearchBox({
                     type="button"
                     onClick={() => {
                       onJumpToStation(s);
-                      onSearchChange('');
+                      setSearchQuery('');
                     }}
                     className="flex w-full items-start justify-between gap-2 border-b border-slate-100 px-3 py-2 text-left transition last:border-b-0 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/80"
                   >

@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+
 /**
  * Shareable Deep-Link URL Hash State Helpers
  * Encodes active preset, schematic mode, Beck/MapLibre view, theme, filters,
@@ -72,4 +74,46 @@ export function writeUrlState({
 export function getShareableUrl() {
   if (typeof window === 'undefined') return '';
   return window.location.href;
+}
+
+/**
+ * Keeps the browser URL hash synchronized with shareable application state.
+ */
+export function useUrlStateSync({
+  preset,
+  mode,
+  view,
+  isDark,
+  stationId,
+  atRiskOnly,
+  interchangesOnly,
+  selectedArea,
+  journeyFromId,
+  journeyToId,
+}) {
+  useEffect(() => {
+    writeUrlState({
+      preset,
+      mode,
+      view,
+      isDark,
+      stationId,
+      atRiskOnly,
+      interchangesOnly,
+      selectedArea,
+      journeyFromId,
+      journeyToId,
+    });
+  }, [
+    preset,
+    mode,
+    view,
+    isDark,
+    stationId,
+    atRiskOnly,
+    interchangesOnly,
+    selectedArea,
+    journeyFromId,
+    journeyToId,
+  ]);
 }

@@ -26,60 +26,20 @@ const MODE_OPTIONS = [
 export function FilterRail({
   isOpen,
   onClose,
-  searchInputRef,
-  searchQuery,
-  onSearchChange,
-  stations,
-  onJumpToStation,
-  mode,
-  onModeChange,
-  lines,
-  enabledLines,
-  onToggleLine,
-  onSoloLine,
-  onFocusLine,
-  onEnableAllLines,
-  onDisableAllLines,
-  hideInactiveLines,
-  onToggleHideInactive,
-  atRiskOnly,
-  onToggleAtRiskOnly,
-  interchangesOnly,
-  onToggleInterchangesOnly,
-  selectedArea,
-  onSelectedAreaChange,
-  facets,
   isDark,
+  searchInputRef,
+  stations,
+  lines,
+  facets,
   hoveredLineId,
   onHoverLine,
-  activePresetId,
-  isCustomData,
-  isLoadingData,
-  sourceLabel,
-  sourceType,
-  onSelectPreset,
-  onFetchLiveNhle,
-  onFetchLiveHar,
-  onFetchByPostcode,
-  onFetchNearMe,
-  onTriggerUpload,
-  onResetSample,
-  journeyOpen,
-  onToggleJourneyOpen,
-  journeyFromId,
-  journeyToId,
-  activeJourney,
-  journeyPickingTarget,
-  onJourneyFromChange,
-  onJourneyToChange,
-  onToggleJourneyPickTarget,
-  onJourneySwap,
-  onJourneyClear,
-  onExportGpx,
-  visitedIds,
-  onExportPassport,
-  onImportPassport,
-  onClearPassport,
+  onJumpToStation,
+  onFocusLine,
+  onModeChange,
+  filters,
+  dataset,
+  journey,
+  passport,
 }) {
   const railRef = useRef(null);
   const isMobileOverlay =
@@ -106,7 +66,7 @@ export function FilterRail({
             <h2 className="font-display text-sm font-bold tracking-tight text-tube-ink dark:text-slate-100">
               Network Controls
             </h2>
-            {sourceType === 'live' && (
+            {dataset.sourceType === 'live' && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Live API
@@ -126,8 +86,6 @@ export function FilterRail({
         <div className="tube-scroll flex-1 space-y-4 overflow-y-auto px-4 py-3.5">
           <StationSearchBox
             searchInputRef={searchInputRef}
-            searchQuery={searchQuery}
-            onSearchChange={onSearchChange}
             stations={stations}
             isDark={isDark}
             onJumpToStation={onJumpToStation}
@@ -137,7 +95,7 @@ export function FilterRail({
             <span className={`mb-1.5 block ${SECTION_HEADING}`}>Schematic Lines Mode</span>
             <SegmentedControl
               ariaLabel="Schematic lines grouping"
-              value={mode}
+              value={filters.mode}
               options={MODE_OPTIONS}
               onChange={onModeChange}
               variant="inset"
@@ -145,82 +103,82 @@ export function FilterRail({
           </div>
 
           <LineFilterSection
-            mode={mode}
+            mode={filters.mode}
             lines={lines}
-            enabledLines={enabledLines}
-            hideInactiveLines={hideInactiveLines}
+            enabledLines={filters.enabledLines}
+            hideInactiveLines={filters.hideInactiveLines}
             hoveredLineId={hoveredLineId}
             isDark={isDark}
-            onToggleLine={onToggleLine}
-            onSoloLine={onSoloLine}
+            onToggleLine={filters.toggleLine}
+            onSoloLine={filters.soloLine}
             onFocusLine={onFocusLine}
-            onEnableAllLines={onEnableAllLines}
-            onDisableAllLines={onDisableAllLines}
-            onToggleHideInactive={onToggleHideInactive}
+            onEnableAllLines={filters.enableAllLines}
+            onDisableAllLines={filters.disableAllLines}
+            onToggleHideInactive={() => filters.setHideInactiveLines((v) => !v)}
             onHoverLine={onHoverLine}
           />
 
           <HighlightFiltersSection
-            atRiskOnly={atRiskOnly}
-            onToggleAtRiskOnly={onToggleAtRiskOnly}
-            interchangesOnly={interchangesOnly}
-            onToggleInterchangesOnly={onToggleInterchangesOnly}
+            atRiskOnly={filters.atRiskOnly}
+            onToggleAtRiskOnly={() => filters.setAtRiskOnly((v) => !v)}
+            interchangesOnly={filters.interchangesOnly}
+            onToggleInterchangesOnly={() => filters.setInterchangesOnly((v) => !v)}
           />
 
           <AreaFilterSelect
-            selectedArea={selectedArea}
-            onSelectedAreaChange={onSelectedAreaChange}
+            selectedArea={filters.selectedArea}
+            onSelectedAreaChange={filters.setSelectedArea}
             facets={facets}
           />
 
           <JourneyPlanner
-            isOpen={journeyOpen}
-            onToggleOpen={onToggleJourneyOpen}
+            isOpen={journey.isOpen}
+            onToggleOpen={journey.toggleOpen}
             stations={stations}
-            fromId={journeyFromId}
-            toId={journeyToId}
-            journey={activeJourney}
-            pickingTarget={journeyPickingTarget}
+            fromId={journey.fromId}
+            toId={journey.toId}
+            journey={journey.active}
+            pickingTarget={journey.pickingTarget}
             isDark={isDark}
-            onFromChange={onJourneyFromChange}
-            onToChange={onJourneyToChange}
-            onTogglePickTarget={onToggleJourneyPickTarget}
-            onSwap={onJourneySwap}
-            onClear={onJourneyClear}
+            onFromChange={journey.setFromId}
+            onToChange={journey.setToId}
+            onTogglePickTarget={journey.onTogglePickTarget}
+            onSwap={journey.swap}
+            onClear={journey.clear}
             onJumpToStation={onJumpToStation}
-            onExportGpx={onExportGpx}
+            onExportGpx={journey.onExportGpx}
           />
 
           <PresetPackSelect
-            activePresetId={activePresetId}
-            isLoadingData={isLoadingData}
-            onSelectPreset={onSelectPreset}
+            activePresetId={dataset.activePresetId}
+            isLoadingData={dataset.isLoading}
+            onSelectPreset={dataset.selectPreset}
           />
 
           <LiveNhlePanel
             isDark={isDark}
-            isLoadingData={isLoadingData}
-            onFetchLiveNhle={onFetchLiveNhle}
-            onFetchLiveHar={onFetchLiveHar}
-            onFetchByPostcode={onFetchByPostcode}
-            onFetchNearMe={onFetchNearMe}
+            isLoadingData={dataset.isLoading}
+            onFetchLiveNhle={dataset.fetchLiveNhle}
+            onFetchLiveHar={dataset.fetchLiveHar}
+            onFetchByPostcode={dataset.fetchByPostcode}
+            onFetchNearMe={dataset.fetchNearMe}
           />
 
           <HeritagePassportPanel
             stations={stations}
             lines={lines}
-            visitedIds={visitedIds}
+            visitedIds={passport.visitedIds}
             isDark={isDark}
-            onExportPassport={onExportPassport}
-            onImportPassport={onImportPassport}
-            onClearPassport={onClearPassport}
+            onExportPassport={passport.onExport}
+            onImportPassport={passport.onImport}
+            onClearPassport={passport.onClear}
           />
 
           <DatasetUploadCard
-            sourceLabel={sourceLabel}
-            isCustomData={isCustomData}
-            onTriggerUpload={onTriggerUpload}
-            onResetSample={onResetSample}
+            sourceLabel={dataset.sourceLabel}
+            isCustomData={dataset.isCustomData}
+            onTriggerUpload={dataset.triggerUpload}
+            onResetSample={dataset.resetSample}
           />
         </div>
       </aside>

@@ -2,28 +2,30 @@ import { useState, useMemo, useCallback } from 'react';
 import { getLinesForMode, PERIOD_LINES } from '../utils/colours.js';
 
 /**
- * Encapsulates schematic layout mode, line toggles, timeline scrubber state,
- * area/risk/interchange filters, visible station derivation, and live stats.
+ * Encapsulates line toggles, timeline scrubber state, area/risk/interchange
+ * filters, visible station derivation, and live stats for the active schematic mode.
  */
-export function useMapFilters(initialUrl, stations) {
-  const [mode, setMode] = useState(() => initialUrl.mode || 'designation');
+export function useMapFilters(initialUrl, stations, mode, setMode) {
   const [timelineEraIndex, setTimelineEraIndex] = useState(PERIOD_LINES.length - 1);
   const [timelinePlaying, setTimelinePlaying] = useState(false);
 
   const [enabledLines, setEnabledLines] = useState(
-    () => new Set(getLinesForMode(initialUrl.mode || 'designation').map((l) => l.id))
+    () => new Set(getLinesForMode(mode).map((l) => l.id))
   );
   const [hideInactiveLines, setHideInactiveLines] = useState(false);
   const [atRiskOnly, setAtRiskOnly] = useState(() => Boolean(initialUrl.risk));
   const [interchangesOnly, setInterchangesOnly] = useState(() => Boolean(initialUrl.hubs));
   const [selectedArea, setSelectedArea] = useState(() => initialUrl.area || 'all');
 
-  const handleModeChange = useCallback((nextMode) => {
-    setMode(nextMode);
-    setTimelinePlaying(false);
-    setTimelineEraIndex(PERIOD_LINES.length - 1);
-    setEnabledLines(new Set(getLinesForMode(nextMode).map((l) => l.id)));
-  }, []);
+  const handleModeChange = useCallback(
+    (nextMode) => {
+      setMode(nextMode);
+      setTimelinePlaying(false);
+      setTimelineEraIndex(PERIOD_LINES.length - 1);
+      setEnabledLines(new Set(getLinesForMode(nextMode).map((l) => l.id)));
+    },
+    [setMode]
+  );
 
   const handleTimelineEraChange = useCallback((nextOrUpdater) => {
     setTimelineEraIndex((prev) => {
